@@ -196,12 +196,12 @@ function mealChecks(st, withLink) {
     ${withLink ? '<a class="textlink" href="#/food">Meal ideas</a>' : ''}</div>`;
 }
 
-function postureTick(st) {
+function postureTick(st, withLink) {
   return `<div class="card nightcard${st.posture ? ' done' : ''}"><div class="row between"><div><b class="kicker">Optional · ${esc(POSTURE.mins)}</b>
     <div class="cardtitle" style="margin-top:4px">${esc(POSTURE.title)}</div>
     <div class="muted small">Prone cobra + thoracic foam roll.</div></div>
     <button class="tick nighttick" data-act="posture" aria-pressed="${st.posture}" aria-label="${st.posture ? 'Done. Tap to undo' : 'Mark posture reset done'}">✓︎</button></div>
-    <a class="textlink" href="#/mobility">Open Mobility</a></div>`;
+    ${withLink ? '<a class="textlink" href="#/mobility">Open Mobility</a>' : ''}</div>`;
 }
 function mobilityTick(st) {
   return `<div class="card nightcard${st.mobility ? ' done' : ''}"><div class="row between"><div><b class="kicker">Daily · ${esc(MOBILITY.surf.mins)}</b>
@@ -252,7 +252,7 @@ function renderToday() {
     ${body}
     ${mealChecks(st, true)}
     ${mobilityTick(st)}
-    ${postureTick(st)}
+    ${postureTick(st, true)}
     ${nightlyTick(ds)}`;
 }
 
@@ -387,7 +387,7 @@ function renderMobility(key) {
   view().innerHTML = `<h1>Mobility</h1>
     <div class="subt">Short daily work, plus a routine when you want more.</div>
     ${mobilityTick(st)}
-    ${postureTick(st)}
+    ${postureTick(st, false)}
     ${nightlyTick(ds)}
     <div class="card"><b class="kicker">${esc(POSTURE.title)}</b><ol class="bul small">${POSTURE.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>
     <div class="card"><b class="kicker">${esc(NIGHTLY.title)}</b><div class="small" style="margin-top:6px">${esc(NIGHTLY.cue)}</div></div>
@@ -539,7 +539,7 @@ document.addEventListener('click', e => {
   else if (act === 'shift') { saveDay({ mode: 'shift', shift: b.dataset.v, surf: false }); routeKeep(); }
   else if (act === 'surf') { saveDay({ mode: 'off', surf: b.dataset.v === '1' }); routeKeep(); }
   else if (act === 'posture') { saveDay({ posture: !dayState().posture }); routeKeep(); }
-  else if (act === 'mobility' || act === 'mobility-done') { saveDay({ mobility: act === 'mobility-done' ? true : !dayState().mobility }); routeKeep(); }
+  else if (act === 'mobility' || act === 'mobility-done') { saveDay({ mobility: act === 'mobility-done' ? true : !dayState().mobility }); if (act === 'mobility-done') toast('Surf mobility done'); routeKeep(); }
   else if (act === 'nightly') { const ds = todayStr(); setNightly(ds, !nightlyDone(ds)); routeKeep(); }
   else if (act === 'timer-skip') stopRest();
   else if (act === 'timer-add') { if (timer) { timer.end += Number(b.dataset.v) * 1000; timer.total = Math.max(timer.total, (timer.end - Date.now()) / 1000); save(LS.timer, timer); runTimer(); } }

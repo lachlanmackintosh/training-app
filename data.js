@@ -266,7 +266,7 @@ const RULES = [
   'Push every working set close to failure. Control the lowering.',
   'Surfing is your cardio.',
   'Protein first at every meal. 80/20 whole foods.',
-  'No tracking numbers. Eat the meals, tick the boxes.',
+  'No nutrition tracking. Use the kitchen portions, eat the meals, tick the boxes.',
   'This is a 5-year plan. Keep it simple enough to last.',
   'Blood-pressure-friendly caffeine and hydration: coffee in the first half of the day or shift, water as the default drink.',
   'On a shift day, eat for the shift. Gym waits for a day off.',
