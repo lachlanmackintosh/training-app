@@ -103,37 +103,37 @@ const MEAL_IDEAS = {
   m1: {
     label: 'Brekky',
     ideas: [
-      { name: 'Eggs, Sourdough & Fruit', detail: 'Eggs cooked with spinach and tomatoes, sourdough toast, and kiwi or orange.' },
-      { name: 'Greek Yoghurt Bowl', detail: 'Thick Greek yoghurt with mixed berries, pumpkin or chia seeds, cinnamon, and a light drizzle of honey.' },
-      { name: 'Lean Beef & Egg Scramble', detail: 'Extra-lean beef mince scrambled with eggs, spinach, and herbs.' }
+      { name: 'Eggs, Sourdough & Fruit', detail: '3 eggs + 2 slices sourdough + big handful spinach/tomatoes + 1 kiwi or orange.' },
+      { name: 'Greek Yoghurt Bowl', detail: '250 g thick Greek yoghurt + 1 cup mixed berries + 1 tbsp pumpkin/chia seeds + cinnamon + light drizzle honey.' },
+      { name: 'Lean Beef & Egg Scramble', detail: '150 g extra-lean beef mince + 2 eggs + spinach and herbs.' }
     ]
   },
   m2: {
     label: 'Lunch',
     note: 'Batch-cook and pack for a shift.',
     ideas: [
-      { name: 'Lean Beef Mince & Rice Bowl', detail: 'Extra-lean beef mince, rice, broccoli or greens, capsicum, herbs and spices.' },
-      { name: 'Chicken, Potato & Greens', detail: 'Grilled or baked chicken, roasted potatoes or sweet potato, green beans or broccoli, olive oil and lemon.' },
-      { name: 'Salmon or Tuna Bowl', detail: 'Baked salmon, or tinned salmon or tuna in olive oil, with rice, cucumber, leafy greens, and a little avocado.' }
+      { name: 'Lean Beef Mince & Rice Bowl', detail: '200 g extra-lean beef mince + 1 cup cooked rice + 2 cups broccoli/greens and capsicum + herbs/spices.' },
+      { name: 'Chicken, Potato & Greens', detail: '200 g chicken breast or thigh + 2 medium potatoes or sweet potato + 2 cups greens + olive oil and lemon.' },
+      { name: 'Salmon or Tuna Bowl', detail: '180 g salmon, or a large tin of salmon or tuna, + 1 cup cooked rice + cucumber, leafy greens and ¼ avocado.' }
     ]
   },
   m3: {
     label: 'Dinner',
     ideas: [
-      { name: 'Steak, Potatoes & Greens', detail: 'Lean rump or sirloin steak, potatoes or sweet potato, steamed greens.' },
-      { name: 'Beef Mince & Veg Skillet', detail: 'Extra-lean beef mince with onion, garlic, zucchini, and spinach over rice or mash.' },
-      { name: 'Chicken or Fish Traybake', detail: 'Chicken, salmon or white fish roasted with sweet potato, carrots, zucchini, and greens.' }
+      { name: 'Steak, Potatoes & Greens', detail: '200–220 g lean rump or sirloin + 2 medium potatoes or sweet potato + 2 cups steamed greens.' },
+      { name: 'Beef Mince & Veg Skillet', detail: '200 g extra-lean beef mince + zucchini, spinach, onion and garlic over 1 cup cooked rice or mash.' },
+      { name: 'Chicken or Fish Traybake', detail: '200 g chicken or fish + sweet potato, carrots, zucchini and greens.' }
     ]
   },
   snack: {
     label: 'Optional snack',
     ideas: [
-      { name: 'Fresh fruit', detail: 'Kiwi, orange, banana, or berries.' },
-      { name: 'Boiled eggs', detail: 'Two boiled eggs.' },
-      { name: 'Greek yoghurt', detail: 'A small bowl.' },
-      { name: 'Beef biltong or jerky', detail: 'A clean, simple serve.' },
-      { name: 'Sardines or tuna', detail: 'A small tin.' },
-      { name: 'Raw almonds or macadamias', detail: 'A small handful.' }
+      { name: 'Fresh fruit', detail: '1–2 pieces: kiwi, orange, banana, or berries.' },
+      { name: 'Boiled eggs', detail: '2 boiled eggs.' },
+      { name: 'Greek yoghurt', detail: '150 g Greek yoghurt.' },
+      { name: 'Beef biltong or jerky', detail: '30–40 g clean beef biltong.' },
+      { name: 'Sardines or tuna', detail: '1 small tin.' },
+      { name: 'Raw almonds or macadamias', detail: 'Small handful (20–25 g).' }
     ]
   }
 };

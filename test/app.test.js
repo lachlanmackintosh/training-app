@@ -50,11 +50,16 @@ t('food meals are Brekky, Lunch, Dinner with three options each', () => {
   assert.ok(M.m1.ideas[0].name === 'Eggs, Sourdough & Fruit');
   assert.ok(M.m2.ideas[2].name === 'Salmon or Tuna Bowl');
   assert.ok(M.m3.ideas[0].name === 'Steak, Potatoes & Greens');
+  assert.ok(/3 eggs/.test(M.m1.ideas[0].detail) && /250 g/.test(M.m1.ideas[1].detail));
+  assert.ok(/200 g extra-lean beef mince/.test(M.m2.ideas[0].detail));
+  assert.ok(/2 boiled eggs/.test(M.snack.ideas[1].detail));
+  const blob = JSON.stringify(M);
+  assert.ok(!/kcal|protein_g|macros?/i.test(blob));
 });
 
 t('service worker cache is the simplified build', () => {
   const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
-  assert.ok(sw.indexOf("baki-v39-food") !== -1);
+  assert.ok(sw.indexOf("baki-v40-portions") !== -1);
   assert.ok(sw.indexOf('./data.js') !== -1);
   assert.ok(sw.indexOf('./food-plan.js') === -1);
   assert.ok(sw.indexOf('./food-log.js') === -1);
