@@ -11,6 +11,8 @@ Workout logs stay in `lockie.log.v1` on the phone, so older set history still sh
 
 Each Train and Mobility exercise has a Demo button. The YouTube player loads only after that tap, with an Open in YouTube fallback.
 
+Mobility includes Mike Holland’s 13 min Morning Routine, with Morning Slaps one tap from the top of the tab.
+
 On iPhone: open in Safari → Share → Add to Home Screen, then launch from the icon.
 
 ```bash

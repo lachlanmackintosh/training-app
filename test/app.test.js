@@ -37,7 +37,10 @@ t('three rotating sessions with six exercises each', () => {
 
 t('mobility keeps surf, hips, shoulders and recovery without neck work', () => {
   const M = g('MOBILITY');
-  assert.ok(M.surf && M.hips && M.shoulders && M.recover);
+  assert.ok(M.surf && M.hips && M.shoulders && M.recover && M.holland);
+  assert.strictEqual(M.holland.moves.length, 10);
+  assert.strictEqual(M.holland.moves[9][0], 'Morning Slaps (Upper Body Tapping)');
+  assert.strictEqual(M.holland.moves[9][1], 180);
   assert.ok(!M.thu);
   const names = Object.values(M).flatMap(s => s.moves.map(x => x[0])).join(' ');
   assert.ok(!/chin tuck|neck CAR|levator/i.test(names));
@@ -100,6 +103,13 @@ t('every Train and Mobility exercise has a YouTube demo id', () => {
   check('Prone cobra hold');
   check('Foam roller T-spine extension');
   check('Long foam roller chest opener');
+  check('Mike Holland Morning Routine');
+  check('Morning Slaps (Upper Body Tapping)');
+  assert.strictEqual(V['Mike Holland Morning Routine'].id, '2cGkDnj7b6g');
+  assert.strictEqual(V['Mike Holland Morning Routine'].start, 0);
+  assert.strictEqual(V['Lymphatic Hops'].start, 27);
+  assert.strictEqual(V['Morning Slaps (Upper Body Tapping)'].id, '2cGkDnj7b6g');
+  assert.strictEqual(V['Morning Slaps (Upper Body Tapping)'].start, 609);
   assert.ok(V['Leg Press or Hack Squat'].alts.includes('Hack Squat'));
   assert.ok(V['Leg Press or Split Squat'].alts.includes('Split Squat'));
   assert.ok(V['Trap Bar Deadlift'].alts.includes('45° Back Extension'));
@@ -112,6 +122,9 @@ t('demo player stays lazy and uses nocookie embeds', () => {
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   assert.ok(app.includes('youtube-nocookie.com/embed/'));
   assert.ok(app.includes('rel=0&playsinline=1'));
+  assert.ok(app.includes("'&start=' + v.start") || app.includes('&start='));
+  assert.ok(app.includes("'&t=' + v.start + 's'") || app.includes('&t='));
+  assert.ok(app.includes('v.start != null'));
   assert.ok(app.includes('Open in YouTube') || html.includes('Open in YouTube'));
   assert.ok(html.includes('id="demo"'));
   assert.ok(html.includes('target="_blank"'));
@@ -122,7 +135,7 @@ t('demo player stays lazy and uses nocookie embeds', () => {
 
 t('service worker cache is the simplified build', () => {
   const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
-  assert.ok(sw.indexOf("baki-v45-demo-videos") !== -1);
+  assert.ok(sw.indexOf("baki-v46-holland-morning") !== -1);
   assert.ok(sw.indexOf('./img/Leg_Extension/0.svg') !== -1);
   assert.ok(sw.indexOf('./data.js') !== -1);
   assert.ok(sw.indexOf('./food-plan.js') === -1);

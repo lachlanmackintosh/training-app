@@ -621,5 +621,10 @@ body.sheet-on{overflow:hidden}
 .demo-sheet .btn{margin-top:12px}
 #demo-alts{margin-top:12px}
 #demo.sheet-wrap{background:rgba(4,8,10,.62)}
+.btn .di{width:18px;height:18px;display:block}
+.hollandrow{display:flex;align-items:flex-start;gap:8px}
+.hollandrow .check{flex:1;min-width:0;border-bottom:0;padding:2px 0;min-height:0}
+.hollandrow .demobtn{margin-top:6px;flex:none}
+.hollandlist li.done b{color:var(--muted)}
 
 .stag{display:block;font-size:.75em;font-weight:600;margin:1px 0}.stag.in{color:#3a9a6a}.stag.out{color:#8a8a8a}.stag.frozen{color:#4a7fb5}

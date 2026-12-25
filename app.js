@@ -47,7 +47,8 @@ function dayState(ds = todayStr()) {
     meals: Object.assign({ m1: false, m2: false, m3: false, snack: false }, cur.meals || {}),
     posture: !!cur.posture,
     mobility: !!cur.mobility,
-    basics: Object.assign({ water: false, electrolytes: false, creatine: false, magnesium: false }, cur.basics || {})
+    basics: Object.assign({ water: false, electrolytes: false, creatine: false, magnesium: false }, cur.basics || {}),
+    holland: Object.assign({}, cur.holland || {})
   };
 }
 const nightlyDone = ds => !!load(LS.nightly, {})[ds];
@@ -208,10 +209,10 @@ function demoRow(names, labelled) {
 
 let demoPick = null;
 function ytWatch(v) {
-  return 'https://www.youtube.com/watch?v=' + v.id + (v.start ? '&t=' + v.start + 's' : '');
+  return 'https://www.youtube.com/watch?v=' + v.id + (v.start != null ? '&t=' + v.start + 's' : '');
 }
 function ytEmbed(v) {
-  return 'https://www.youtube-nocookie.com/embed/' + v.id + '?rel=0&playsinline=1' + (v.start ? '&start=' + v.start : '');
+  return 'https://www.youtube-nocookie.com/embed/' + v.id + '?rel=0&playsinline=1' + (v.start != null ? '&start=' + v.start : '');
 }
 function closeDemo() {
   const sheet = $('#demo');
@@ -272,6 +273,14 @@ function mobilityTick(st) {
     <button class="tick nighttick" data-act="mobility" aria-pressed="${st.mobility}" aria-label="${st.mobility ? 'Done. Tap to undo' : 'Mark surf mobility done'}">✓︎</button></div>
     <a class="textlink" href="#/mobility/surf">Start surf mobility</a></div>`;
 }
+function hollandTick() {
+  const mo = MOBILITY.holland;
+  return `<div class="card hero"><b class="kicker">Morning · ${esc(mo.mins)}</b>
+    <div class="cardtitle" style="margin-top:4px">${esc(mo.name)}</div>
+    <div class="muted small">Nine one-minute moves, then 3 min Morning Slaps. Handy on a busy shift morning.</div>
+    <a class="btn" style="margin-top:14px" href="#/mobility/holland">Start morning routine</a>
+    <div class="demorow">${demoBtn(mo.follow, 'Full Follow-Along Video')}${demoBtn('Morning Slaps (Upper Body Tapping)', 'Morning Slaps')}</div></div>`;
+}
 function nightlyTick(ds) {
   const on = nightlyDone(ds);
   return `<div class="card nightcard${on ? ' done' : ''}"><div class="row between"><div><b class="kicker">Tonight · ${esc(NIGHTLY.mins)}</b>
@@ -314,6 +323,7 @@ function renderToday() {
     ${modeToggle(st)}
     ${body}
     ${mealChecks(st, true)}
+    ${hollandTick()}
     ${mobilityTick(st)}
     ${postureTick(st, true)}
     ${nightlyTick(ds)}`;
@@ -438,9 +448,24 @@ function renderFood() {
 }
 
 const moveTime = ([, s, sides]) => `${s >= 60 ? (s % 60 ? `${Math.floor(s / 60)} min ${s % 60} s` : `${s / 60} min`) : `${s} s`}${sides ? ' · both sides' : ''}`;
+function hollandMove(x, done) {
+  const name = x[0], on = !!done[name];
+  return `<li class="${on ? 'done' : ''}"><div class="hollandrow">
+      <label class="check"><input type="checkbox" data-act="holland" data-v="${esc(name)}" ${on ? 'checked' : ''}><span><b>${esc(name)}</b><div class="muted small">${esc(moveTime(x))}</div><div class="small" style="margin-top:4px">${esc((MOB[name] && MOB[name].cue) || '')}</div></span></label>
+      ${demoBtn(name)}
+    </div></li>`;
+}
 function renderMobility(key) {
   if (key) {
     const mo = MOBILITY[key]; if (!mo) return go('#/mobility');
+    if (key === 'holland') {
+      const done = dayState().holland;
+      view().innerHTML = `<div class="topbar"><a class="back" href="#/mobility" aria-label="Back">‹</a><div style="flex:1"><h1 style="font-size:22px;margin:0">${esc(mo.name)}</h1><div class="subt">${esc(mo.mins)} · 9 moves + Morning Slaps</div></div></div>
+        <div class="note">One minute each, then 3 min Morning Slaps. Stay loose, breathe, and follow Mike Holland’s video.</div>
+        <button type="button" class="btn" data-act="demo" data-v="${esc(mo.follow)}">${PLAY_ICON}Full Follow-Along Video</button>
+        <div class="card"><ol class="moblist hollandlist">${mo.moves.map(x => hollandMove(x, done)).join('')}</ol></div>`;
+      return;
+    }
     view().innerHTML = `<div class="topbar"><a class="back" href="#/mobility" aria-label="Back">‹</a><div style="flex:1"><h1 style="font-size:22px;margin:0">${esc(mo.name)}</h1><div class="subt">${esc(mo.mins)} · follow the list</div></div></div>
       <div class="note">Breathe slowly. Mild tension is enough. Never force a stretch.</div>
       <div class="card"><ol class="moblist">${mo.moves.map(x => `<li><div class="row between wrap"><b>${esc(x[0])}</b>${demoBtn(x[0])}</div><div class="muted small">${esc(moveTime(x))}</div><div class="small" style="margin-top:4px">${esc((MOB[x[0]] && MOB[x[0]].cue) || '')}</div></li>`).join('')}</ol></div>
@@ -450,6 +475,7 @@ function renderMobility(key) {
   const st = dayState(), ds = todayStr();
   view().innerHTML = `<h1>Mobility</h1>
     <div class="subt">Short daily work, plus a routine when you want more.</div>
+    ${hollandTick()}
     ${mobilityTick(st)}
     ${postureTick(st, false)}
     ${nightlyTick(ds)}
@@ -578,6 +604,9 @@ document.addEventListener('change', e => {
   }
   if (t.dataset && t.dataset.act === 'basic') {
     const st = dayState(); st.basics[t.dataset.v] = t.checked; saveDay({ basics: st.basics }); routeKeep();
+  }
+  if (t.dataset && t.dataset.act === 'holland') {
+    const st = dayState(); st.holland[t.dataset.v] = t.checked; saveDay({ holland: st.holland }); routeKeep();
   }
 });
 document.addEventListener('click', e => {
