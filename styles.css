@@ -596,6 +596,9 @@ body.sheet-on{overflow:hidden}
 
 /* nightly foam roll (Coach Kyle) */
 .nighttick{flex-shrink:0}
+.mealopt{padding:12px 0;border-top:1px solid var(--line)}
+.mealopt:first-of-type{border-top:0;margin-top:8px}
+.mealopt b{display:block;font-size:16px;letter-spacing:-.01em}
 .nightcard.done .nighttick{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 
 .stag{display:block;font-size:.75em;font-weight:600;margin:1px 0}.stag.in{color:#3a9a6a}.stag.out{color:#8a8a8a}.stag.frozen{color:#4a7fb5}

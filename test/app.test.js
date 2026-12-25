@@ -40,9 +40,21 @@ t('mobility keeps surf, hips, shoulders and recovery without neck work', () => {
   assert.ok(g('BASICS').map(b => b.id).join() === 'water,electrolytes,creatine,magnesium');
 });
 
+t('food meals are Brekky, Lunch, Dinner with three options each', () => {
+  const M = g('MEAL_IDEAS');
+  assert.strictEqual(M.m1.label, 'Brekky');
+  assert.strictEqual(M.m2.label, 'Lunch');
+  assert.strictEqual(M.m3.label, 'Dinner');
+  for (const id of ['m1', 'm2', 'm3']) assert.strictEqual(M[id].ideas.length, 3, id);
+  assert.ok(M.snack.ideas.length >= 5 && M.snack.ideas.length <= 6);
+  assert.ok(M.m1.ideas[0].name === 'Eggs, Sourdough & Fruit');
+  assert.ok(M.m2.ideas[2].name === 'Salmon or Tuna Bowl');
+  assert.ok(M.m3.ideas[0].name === 'Steak, Potatoes & Greens');
+});
+
 t('service worker cache is the simplified build', () => {
   const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
-  assert.ok(sw.indexOf("baki-v38-mobility") !== -1);
+  assert.ok(sw.indexOf("baki-v39-food") !== -1);
   assert.ok(sw.indexOf('./data.js') !== -1);
   assert.ok(sw.indexOf('./food-plan.js') === -1);
   assert.ok(sw.indexOf('./food-log.js') === -1);

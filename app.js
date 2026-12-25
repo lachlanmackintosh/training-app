@@ -189,7 +189,7 @@ function modeToggle(st) {
 }
 
 function mealChecks(st, withLink) {
-  const row = (id, slot) => `<label class="check${st.meals[id] ? ' on' : ''}"><input type="checkbox" data-act="meal" data-v="${id}" ${st.meals[id] ? 'checked' : ''}><span><b>${esc(slot.label)}</b><div class="muted small">${esc(slot.ideas[0])}</div></span></label>`;
+  const row = (id, slot) => `<label class="check${st.meals[id] ? ' on' : ''}"><input type="checkbox" data-act="meal" data-v="${id}" ${st.meals[id] ? 'checked' : ''}><span><b>${esc(slot.label)}</b><div class="muted small">${esc(slot.ideas[0].name)}</div></span></label>`;
   return `<div class="card"><b class="kicker">Today’s meals</b>
     ${row('m1', MEAL_IDEAS.m1)}${row('m2', MEAL_IDEAS.m2)}${row('m3', MEAL_IDEAS.m3)}${row('snack', MEAL_IDEAS.snack)}
     ${withLink ? '<a class="textlink" href="#/food">Meal ideas</a>' : ''}</div>`;
@@ -330,10 +330,14 @@ function renderWorkout(n) {
 }
 
 function mealIdeasHtml() {
-  return ['m1', 'm2', 'm3', 'snack'].map(id => {
+  const meals = ['m1', 'm2', 'm3'].map(id => {
     const sl = MEAL_IDEAS[id];
-    return `<div class="card"><b class="kicker">${esc(sl.label)}</b><div class="muted small">Pick one. Swap freely.</div><ul class="bul">${sl.ideas.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
+    return `<div class="card"><b class="kicker">${esc(sl.label)}</b><div class="muted small">${esc(sl.note || 'Pick one.')}</div>
+      ${sl.ideas.map(x => `<div class="mealopt"><b>${esc(x.name)}</b><div class="muted small">${esc(x.detail)}</div></div>`).join('')}</div>`;
   }).join('');
+  const snacks = MEAL_IDEAS.snack;
+  return meals + `<div class="card"><b class="kicker">Simple quality snacks</b><div class="muted small">Optional add-ins. Keep it to one if you are genuinely hungry.</div>
+    <ul class="bul">${snacks.ideas.map(x => `<li><b>${esc(x.name)}</b> — ${esc(x.detail)}</li>`).join('')}</ul></div>`;
 }
 
 function renderFood() {

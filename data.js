@@ -101,29 +101,49 @@ const SHIFT_GUIDE = {
 
 const MEAL_IDEAS = {
   m1: {
-    label: 'Meal 1',
-    ideas: ['Eggs + sourdough + fruit', 'Greek yoghurt + berries + honey', 'Lean beef or egg scramble']
+    label: 'Brekky',
+    ideas: [
+      { name: 'Eggs, Sourdough & Fruit', detail: 'Eggs cooked with spinach and tomatoes, sourdough toast, and kiwi or orange.' },
+      { name: 'Greek Yoghurt Bowl', detail: 'Thick Greek yoghurt with mixed berries, pumpkin or chia seeds, cinnamon, and a light drizzle of honey.' },
+      { name: 'Lean Beef & Egg Scramble', detail: 'Extra-lean beef mince scrambled with eggs, spinach, and herbs.' }
+    ]
   },
   m2: {
-    label: 'Meal 2',
-    ideas: ['Lean beef mince bowl with rice and veg', 'Chicken with roasted veg and potatoes', 'Salmon or tuna bowl']
+    label: 'Lunch',
+    note: 'Batch-cook and pack for a shift.',
+    ideas: [
+      { name: 'Lean Beef Mince & Rice Bowl', detail: 'Extra-lean beef mince, rice, broccoli or greens, capsicum, herbs and spices.' },
+      { name: 'Chicken, Potato & Greens', detail: 'Grilled or baked chicken, roasted potatoes or sweet potato, green beans or broccoli, olive oil and lemon.' },
+      { name: 'Salmon or Tuna Bowl', detail: 'Baked salmon, or tinned salmon or tuna in olive oil, with rice, cucumber, leafy greens, and a little avocado.' }
+    ]
   },
   m3: {
-    label: 'Meal 3',
-    ideas: ['Steak + potatoes or rice + greens', 'Chicken + potatoes or rice + greens', 'Fish + potatoes or rice + greens']
+    label: 'Dinner',
+    ideas: [
+      { name: 'Steak, Potatoes & Greens', detail: 'Lean rump or sirloin steak, potatoes or sweet potato, steamed greens.' },
+      { name: 'Beef Mince & Veg Skillet', detail: 'Extra-lean beef mince with onion, garlic, zucchini, and spinach over rice or mash.' },
+      { name: 'Chicken or Fish Traybake', detail: 'Chicken, salmon or white fish roasted with sweet potato, carrots, zucchini, and greens.' }
+    ]
   },
   snack: {
     label: 'Optional snack',
-    ideas: ['Fruit', 'Boiled eggs', 'Biltong or Greek yoghurt — only if genuinely hungry']
+    ideas: [
+      { name: 'Fresh fruit', detail: 'Kiwi, orange, banana, or berries.' },
+      { name: 'Boiled eggs', detail: 'Two boiled eggs.' },
+      { name: 'Greek yoghurt', detail: 'A small bowl.' },
+      { name: 'Beef biltong or jerky', detail: 'A clean, simple serve.' },
+      { name: 'Sardines or tuna', detail: 'A small tin.' },
+      { name: 'Raw almonds or macadamias', detail: 'A small handful.' }
+    ]
   }
 };
 
 const DAY_OFF_FOOD = {
   title: 'Day off',
   lines: [
-    'Meal 1 after you wake, protein first.',
-    'Meal 2 around the middle of the day.',
-    'Meal 3 in the evening.',
+    'Brekky after you wake, protein first.',
+    'Lunch around the middle of the day.',
+    'Dinner in the evening.',
     'Optional snack only if genuinely hungry.',
     'Coffee in the morning. Water as the default drink.'
   ]
@@ -131,8 +151,8 @@ const DAY_OFF_FOOD = {
 
 const FOOD_CUES = [
   'Lean protein first at every meal.',
-  'Whole foods, seasonal veg and fruit, spices over heavy sauces.',
-  'Easy swaps: eggs for yoghurt, chicken for beef, rice for potatoes, tuna for salmon.',
+  'Whole foods: fruit, veg, potatoes or rice, olive oil, herbs and spices.',
+  'Pick one option per meal. Lunch is built to batch-cook and pack.',
   'Watch sneaky liquid extras: multiple milky coffees or juice.',
   'Pack meals before a shift. Keep a water bottle on you.'
 ];
