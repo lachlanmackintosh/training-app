@@ -164,6 +164,8 @@ function scaleKitchen(text, mult) {
   out = out.replace(new RegExp('\\b(' + many + ') (big |small )?handful\\b', 'g'), '$1 $2handfuls');
   out = out.replace(new RegExp('\\b(' + many + ') kiwi or orange\\b', 'g'), '$1 kiwis or oranges');
   out = out.replace(new RegExp('\\b(' + many + ') avocado\\b', 'g'), '$1 avocados');
+  out = out.replace(/\bsweet potato\b/g, 'sweet potatoes');
+  out = out.replace(/\b1 sweet potatoes\b/g, '1 sweet potato');
   return out.replace(/\s+/g, ' ').trim();
 }
 

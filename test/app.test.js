@@ -67,6 +67,7 @@ t('portion multiplier scales kitchen quantities cleanly', () => {
   assert.strictEqual(scale('cucumber, leafy greens and ¼ avocado.', 4), 'cucumber, leafy greens and 1 avocado.');
   assert.strictEqual(scale('200–220 g lean rump or sirloin', 3), '600–660 g lean rump or sirloin');
   assert.ok(!/\d\.\d{3,}/.test(scale(M.m2.ideas[2].detail, 3)));
+  assert.ok(/4 medium potatoes or sweet potatoes/.test(scale(M.m2.ideas[1].detail, 2)));
 });
 
 t('service worker cache is the simplified build', () => {
