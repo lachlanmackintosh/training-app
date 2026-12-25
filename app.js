@@ -7,7 +7,8 @@ const LS = {
   settings: 'lockie.settings.v1',
   timer: 'lockie.timer.v1',
   day: 'lockie.day.v1',
-  rotation: 'lockie.rotation.v1'
+  rotation: 'lockie.rotation.v1',
+  nightly: 'lockie.nightly.v1'
 };
 try { ['lockie.gemini.key', 'lockie.ai.chat.v1', 'lockie.ai.speak.v1', 'lockie.ai.undo.v1', 'lockie.openai.key', 'lockie.openai.model'].forEach(k => localStorage.removeItem(k)); } catch (e) { /* storage blocked */ }
 
@@ -43,8 +44,16 @@ function dayState(ds = todayStr()) {
     shift: ['day', 'arvo', 'night'].includes(cur.shift) ? cur.shift : 'day',
     surf: !!cur.surf,
     meals: Object.assign({ m1: false, m2: false, m3: false, snack: false }, cur.meals || {}),
-    posture: !!cur.posture
+    posture: !!cur.posture,
+    mobility: !!cur.mobility,
+    basics: Object.assign({ water: false, electrolytes: false, creatine: false, magnesium: false }, cur.basics || {})
   };
+}
+const nightlyDone = ds => !!load(LS.nightly, {})[ds];
+function setNightly(ds, on) {
+  const all = load(LS.nightly, {}); if (on) all[ds] = Date.now(); else delete all[ds];
+  const keys = Object.keys(all).sort(); while (keys.length > 120) delete all[keys.shift()];
+  save(LS.nightly, all);
 }
 function saveDay(patch, ds = todayStr()) {
   const all = load(LS.day, {});
@@ -191,7 +200,27 @@ function postureTick(st) {
     <div class="cardtitle" style="margin-top:4px">${esc(POSTURE.title)}</div>
     <div class="muted small">Prone cobra + thoracic foam roll.</div></div>
     <button class="tick nighttick" data-act="posture" aria-pressed="${st.posture}" aria-label="${st.posture ? 'Done. Tap to undo' : 'Mark posture reset done'}">✓︎</button></div>
-    <a class="textlink" href="#/more/posture">How to</a></div>`;
+    <a class="textlink" href="#/mobility">Open Mobility</a></div>`;
+}
+function mobilityTick(st) {
+  return `<div class="card nightcard${st.mobility ? ' done' : ''}"><div class="row between"><div><b class="kicker">Daily · ${esc(MOBILITY.surf.mins)}</b>
+    <div class="cardtitle" style="margin-top:4px">${esc(MOBILITY.surf.name)}</div>
+    <div class="muted small">World’s greatest stretch, open book, squat, slow pop-ups.</div></div>
+    <button class="tick nighttick" data-act="mobility" aria-pressed="${st.mobility}" aria-label="${st.mobility ? 'Done. Tap to undo' : 'Mark surf mobility done'}">✓︎</button></div>
+    <a class="textlink" href="#/mobility/surf">Start surf mobility</a></div>`;
+}
+function nightlyTick(ds) {
+  const on = nightlyDone(ds);
+  return `<div class="card nightcard${on ? ' done' : ''}"><div class="row between"><div><b class="kicker">Tonight · ${esc(NIGHTLY.mins)}</b>
+    <div class="cardtitle" style="margin-top:4px">${esc(NIGHTLY.title)}</div>
+    <div class="muted small">Long foam roller, chest open, slow breaths.</div></div>
+    <button class="tick nighttick" data-act="nightly" aria-pressed="${on}" aria-label="${on ? 'Done tonight. Tap to undo' : 'Mark foam roll done tonight'}">✓︎</button></div>
+    <a class="textlink" href="#/mobility">How to</a></div>`;
+}
+function basicsChecks(st) {
+  return `<div class="card"><b class="kicker">Daily basics</b>
+    ${BASICS.map(b => `<label class="check${st.basics[b.id] ? ' on' : ''}"><input type="checkbox" data-act="basic" data-v="${b.id}" ${st.basics[b.id] ? 'checked' : ''}><span><b>${esc(b.label)}</b><div class="muted small">${esc(b.hint)}</div></span></label>`).join('')}
+  </div>`;
 }
 
 function renderToday() {
@@ -221,7 +250,9 @@ function renderToday() {
     ${modeToggle(st)}
     ${body}
     ${mealChecks(st, true)}
-    ${postureTick(st)}`;
+    ${mobilityTick(st)}
+    ${postureTick(st)}
+    ${nightlyTick(ds)}`;
 }
 
 function renderTrain() {
@@ -301,30 +332,51 @@ function renderWorkout(n) {
 function mealIdeasHtml() {
   return ['m1', 'm2', 'm3', 'snack'].map(id => {
     const sl = MEAL_IDEAS[id];
-    return `<div class="card"><b class="kicker">${esc(sl.label)}</b><ul class="bul">${sl.ideas.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
+    return `<div class="card"><b class="kicker">${esc(sl.label)}</b><div class="muted small">Pick one. Swap freely.</div><ul class="bul">${sl.ideas.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
   }).join('');
 }
 
 function renderFood() {
   const st = dayState();
-  const shiftBlock = st.mode === 'shift' ? (() => {
+  const hydro = HYDRATION[st.mode === 'shift' ? st.shift : 'off'];
+  const timing = st.mode === 'shift' ? (() => {
     const g = SHIFT_GUIDE[st.shift];
     return `<div class="card hero"><div class="muted small">${esc(g.hours)}</div><h2 style="margin:4px 0 8px">${esc(g.title)} food</h2>
-      <ul class="bul">${g.lines.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
-      <div class="card"><b class="kicker">Shift checklist</b><ul class="bul">
-        <li>Pack meals before the shift.</li>
-        <li>Keep a water bottle on you.</li>
-        ${st.shift === 'night' ? '<li>No coffee in the second half of night shift.</li>' : st.shift === 'arvo' ? '<li>Cut caffeine before mid-shift.</li>' : '<li>Keep coffee to the morning.</li>'}
-      </ul></div>`;
-  })() : `<div class="card hero"><h2 style="margin:0 0 8px">Day off</h2><div class="muted small">Three meals. Optional snack only if genuinely hungry. Protein first.</div></div>`;
+      <ul class="bul">${g.lines.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
+  })() : `<div class="card hero"><h2 style="margin:0 0 8px">${esc(DAY_OFF_FOOD.title)}</h2>
+      <ul class="bul">${DAY_OFF_FOOD.lines.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
   view().innerHTML = `<h1>Food</h1>
     <div class="subt">Plain meals. No tracking.</div>
     ${modeToggle(st)}
-    ${shiftBlock}
+    ${timing}
+    <div class="card"><b class="kicker">Hydration and caffeine</b><ul class="bul">${hydro.map(x => `<li>${esc(x)}</li>`).join('')}<li>Pack meals before a shift.</li></ul></div>
     ${mealChecks(st)}
-    <h2>Meal ideas</h2>
+    ${basicsChecks(st)}
+    <h2>Meal ideas and swaps</h2>
     ${mealIdeasHtml()}
     <div class="card"><b class="kicker">Keep it simple</b><ul class="bul">${FOOD_CUES.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
+}
+
+const moveTime = ([, s, sides]) => `${s >= 60 ? (s % 60 ? `${Math.floor(s / 60)} min ${s % 60} s` : `${s / 60} min`) : `${s} s`}${sides ? ' · both sides' : ''}`;
+function renderMobility(key) {
+  if (key) {
+    const mo = MOBILITY[key]; if (!mo) return go('#/mobility');
+    view().innerHTML = `<div class="topbar"><a class="back" href="#/mobility" aria-label="Back">‹</a><div style="flex:1"><h1 style="font-size:22px;margin:0">${esc(mo.name)}</h1><div class="subt">${esc(mo.mins)} · follow the list</div></div></div>
+      <div class="note">Breathe slowly. Mild tension is enough. Never force a stretch.</div>
+      <div class="card"><ol class="moblist">${mo.moves.map(x => `<li><b>${esc(x[0])}</b><div class="muted small">${esc(moveTime(x))}</div><div class="small" style="margin-top:4px">${esc((MOB[x[0]] && MOB[x[0]].cue) || '')}</div></li>`).join('')}</ol></div>
+      ${key === 'surf' ? `<button class="btn" data-act="mobility-done">Mark surf mobility done</button>` : ''}`;
+    return;
+  }
+  const st = dayState(), ds = todayStr();
+  view().innerHTML = `<h1>Mobility</h1>
+    <div class="subt">Short daily work, plus a routine when you want more.</div>
+    ${mobilityTick(st)}
+    ${postureTick(st)}
+    ${nightlyTick(ds)}
+    <div class="card"><b class="kicker">${esc(POSTURE.title)}</b><ol class="bul small">${POSTURE.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>
+    <div class="card"><b class="kicker">${esc(NIGHTLY.title)}</b><div class="small" style="margin-top:6px">${esc(NIGHTLY.cue)}</div></div>
+    <h2>Pick a routine</h2>
+    <div class="card"><ul class="list">${MOB_ORDER.map(k => `<li><a class="item" href="#/mobility/${k}"><span><b>${esc(MOBILITY[k].name)}</b><br><span class="muted small">${esc(MOBILITY[k].mins)}</span></span><span class="muted small">›</span></a></li>`).join('')}</ul></div>`;
 }
 
 function historyDays() {
@@ -365,10 +417,7 @@ function renderMore(page, arg) {
     return;
   }
   if (page === 'posture') {
-    view().innerHTML = `<div class="topbar"><a class="back" href="#/more" aria-label="Back">‹</a><h1 style="font-size:22px;margin:0">${esc(POSTURE.title)}</h1></div>
-      <div class="card"><div class="muted small">${esc(POSTURE.mins)} · optional</div>
-      <ol class="bul">${POSTURE.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>`;
-    return;
+    return go('#/mobility');
   }
   if (page === 'data') {
     view().innerHTML = `<div class="topbar"><a class="back" href="#/more" aria-label="Back">‹</a><h1 style="font-size:22px;margin:0">Data</h1></div>
@@ -383,7 +432,7 @@ function renderMore(page, arg) {
     <div class="card"><ul class="list">
       <li><a class="item" href="#/more/history"><span>History</span><span class="muted small">›</span></a></li>
       <li><a class="item" href="#/more/rules"><span>Simple Rules</span><span class="muted small">›</span></a></li>
-      <li><a class="item" href="#/more/posture"><span>Posture Reset</span><span class="muted small">›</span></a></li>
+      <li><a class="item" href="#/mobility"><span>Mobility and Posture Reset</span><span class="muted small">›</span></a></li>
       <li><a class="item" href="#/more/data"><span>Data Export / Reset</span><span class="muted small">›</span></a></li>
     </ul></div>
     <div class="card small muted">Works offline once installed: Safari → Share → Add to Home Screen. Exercise images from free-exercise-db.</div>`;
@@ -445,6 +494,9 @@ document.addEventListener('change', e => {
   if (t.dataset && t.dataset.act === 'meal') {
     const st = dayState(); st.meals[t.dataset.v] = t.checked; saveDay({ meals: st.meals }); routeKeep();
   }
+  if (t.dataset && t.dataset.act === 'basic') {
+    const st = dayState(); st.basics[t.dataset.v] = t.checked; saveDay({ basics: st.basics }); routeKeep();
+  }
 });
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b) return;
@@ -470,6 +522,8 @@ document.addEventListener('click', e => {
   else if (act === 'shift') { saveDay({ mode: 'shift', shift: b.dataset.v, surf: false }); routeKeep(); }
   else if (act === 'surf') { saveDay({ mode: 'off', surf: b.dataset.v === '1' }); routeKeep(); }
   else if (act === 'posture') { saveDay({ posture: !dayState().posture }); routeKeep(); }
+  else if (act === 'mobility' || act === 'mobility-done') { saveDay({ mobility: act === 'mobility-done' ? true : !dayState().mobility }); routeKeep(); }
+  else if (act === 'nightly') { const ds = todayStr(); setNightly(ds, !nightlyDone(ds)); routeKeep(); }
   else if (act === 'timer-skip') stopRest();
   else if (act === 'timer-add') { if (timer) { timer.end += Number(b.dataset.v) * 1000; timer.total = Math.max(timer.total, (timer.end - Date.now()) / 1000); save(LS.timer, timer); runTimer(); } }
   else if (act === 'export') exportLog();
@@ -483,10 +537,11 @@ function routeKeep() { const y = scrollY; route.keep = true; route(); scrollTo(0
 function route() {
   const h = location.hash.replace(/^#\/?/, '') || 'today';
   const [p, a, b] = h.split('/');
-  const tab = { today: 'today', home: 'today', train: 'train', program: 'train', workout: 'train', food: 'food', more: 'more', history: 'more', rules: 'more' }[p] || 'today';
+  const tab = { today: 'today', home: 'today', train: 'train', program: 'train', workout: 'train', mobility: 'mobility', food: 'food', more: 'more', history: 'more', rules: 'more' }[p] || 'today';
   document.querySelectorAll('.tabs a').forEach(el => el.classList.toggle('on', el.dataset.tab === tab));
   if (p === 'workout') renderWorkout(a);
   else if (p === 'train' || p === 'program') renderTrain();
+  else if (p === 'mobility') renderMobility(a);
   else if (p === 'food') renderFood();
   else if (p === 'more') renderMore(a, b);
   else if (p === 'history') renderHistory(a ? decodeURIComponent(a) : null);

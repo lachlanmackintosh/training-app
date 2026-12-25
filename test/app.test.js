@@ -31,9 +31,18 @@ t('three rotating sessions with six exercises each', () => {
   assert.strictEqual(S[3].exercises[5].parts[0], 'Farmer Carry');
 });
 
+t('mobility keeps surf, hips, shoulders and recovery without neck work', () => {
+  const M = g('MOBILITY');
+  assert.ok(M.surf && M.hips && M.shoulders && M.recover);
+  assert.ok(!M.thu);
+  const names = Object.values(M).flatMap(s => s.moves.map(x => x[0])).join(' ');
+  assert.ok(!/chin tuck|neck CAR|levator/i.test(names));
+  assert.ok(g('BASICS').map(b => b.id).join() === 'water,electrolytes,creatine,magnesium');
+});
+
 t('service worker cache is the simplified build', () => {
   const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
-  assert.ok(sw.indexOf("baki-v37-simple") !== -1);
+  assert.ok(sw.indexOf("baki-v38-mobility") !== -1);
   assert.ok(sw.indexOf('./data.js') !== -1);
   assert.ok(sw.indexOf('./food-plan.js') === -1);
   assert.ok(sw.indexOf('./food-log.js') === -1);
@@ -55,8 +64,8 @@ t('UI files have no nutrition numbers or removed training modes', () => {
     for (const re of banned) assert.ok(!re.test(txt), f + ' matched ' + re);
   }
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-  assert.ok(html.includes('Today') && html.includes('Train') && html.includes('Food') && html.includes('More'));
-  assert.ok(!html.includes('HIIT') && !html.includes('Mobility'));
+  assert.ok(html.includes('Today') && html.includes('Train') && html.includes('Mobility') && html.includes('Food') && html.includes('More'));
+  assert.ok(!html.includes('HIIT'));
 });
 
 process.exitCode = fail;

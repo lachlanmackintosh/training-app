@@ -1,7 +1,7 @@
 {
   "name": "Lockie Training",
   "short_name": "Lockie",
-  "description": "Simple machine gym sessions, shift-day food, and a 4-on / 4-off roster.",
+  "description": "Simple machine gym sessions, mobility, shift-day food, and a 4-on / 4-off roster.",
   "lang": "en-AU",
   "start_url": "./index.html#/today",
   "scope": "./",

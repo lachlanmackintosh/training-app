@@ -110,20 +110,99 @@ const MEAL_IDEAS = {
   },
   m3: {
     label: 'Meal 3',
-    ideas: ['Steak, chicken or fish + potatoes or rice + greens']
+    ideas: ['Steak + potatoes or rice + greens', 'Chicken + potatoes or rice + greens', 'Fish + potatoes or rice + greens']
   },
   snack: {
     label: 'Optional snack',
-    ideas: ['Fruit, boiled eggs, biltong, or Greek yoghurt — only if genuinely hungry']
+    ideas: ['Fruit', 'Boiled eggs', 'Biltong or Greek yoghurt — only if genuinely hungry']
   }
+};
+
+const DAY_OFF_FOOD = {
+  title: 'Day off',
+  lines: [
+    'Meal 1 after you wake, protein first.',
+    'Meal 2 around the middle of the day.',
+    'Meal 3 in the evening.',
+    'Optional snack only if genuinely hungry.',
+    'Coffee in the morning. Water as the default drink.'
+  ]
 };
 
 const FOOD_CUES = [
   'Lean protein first at every meal.',
   'Whole foods, seasonal veg and fruit, spices over heavy sauces.',
+  'Easy swaps: eggs for yoghurt, chicken for beef, rice for potatoes, tuna for salmon.',
   'Watch sneaky liquid extras: multiple milky coffees or juice.',
-  'Pack meals before a shift. Drink water through the day.'
+  'Pack meals before a shift. Keep a water bottle on you.'
 ];
+
+const HYDRATION = {
+  day: ['Water through the shift.', 'Coffee in the morning only.'],
+  arvo: ['Water through the shift.', 'Cut caffeine before mid-shift.'],
+  night: ['Water through the shift.', 'No coffee in the second half of night shift.'],
+  off: ['Water through the day.', 'Coffee in the morning.']
+};
+
+const BASICS = [
+  { id: 'water', label: 'Water', hint: 'Bottle with you. Sip through the day or shift.' },
+  { id: 'electrolytes', label: 'Electrolytes', hint: 'Handy on long shifts, after surf, or when you sweat a lot.' },
+  { id: 'creatine', label: 'Creatine', hint: 'Daily habit. Mix it in water and tick it off.' },
+  { id: 'magnesium', label: 'Magnesium', hint: 'Evening habit, especially after nights or hard sessions.' }
+];
+
+const MOB = {
+  'Cat-cow': { img: 'Cat_Stretch', cue: 'On hands and knees. Breathe in, drop the belly and look up. Breathe out, round the back. Slow.' },
+  '90/90 hip switch': { cue: 'Sit with both knees bent at 90°. Rotate both knees to the other side and back, chest tall.' },
+  'Couch stretch': { cue: 'Back knee against a wall or couch, shin up the wall, front foot forward. Squeeze the bum and stay tall.' },
+  'Hip CARs': { cue: 'On hands and knees, or standing holding a wall. Draw the biggest, slowest circle you can with the knee.' },
+  'Deep squat hold': { cue: 'Feet shoulder width, toes out a little. Sit as low as you can, heels down. Chest tall, breathe.' },
+  'Frog stretch': { cue: 'On all fours, knees wide. Rock the hips back slowly until the inner thighs stretch.' },
+  'Pigeon stretch': { cue: 'Front shin across in front of you, back leg long. Stay tall or fold forward over the front leg.' },
+  'Cossack squat': { cue: 'Wide stance. Sit into one hip, other leg straight, toes up. Shift across. Hold a post if needed.' },
+  'Half-kneeling hip flexor stretch': { img: 'Kneeling_Hip_Flexor', cue: 'Kneel on one knee. Squeeze the back-leg glute and tuck the pelvis under, then shift forward a little.' },
+  "World's greatest stretch": { img: 'Worlds_Greatest_Stretch', cue: 'Big lunge, hands inside the front foot. Drop the elbow, then rotate and reach that arm to the ceiling.' },
+  'Pancake stretch': { img: 'The_Straddle', cue: 'Legs wide, knees pointing up. Sit tall, hinge forward from the hips. Sit on a cushion if the back rounds.' },
+  'Kneeling hamstring stretch': { cue: 'Half-kneel, front leg straight, toes up. Back flat, hinge from the hips until the hamstring stretches.' },
+  'Strap hamstring stretch': { img: 'Lying_Hamstring', cue: 'Lie on your back, strap or towel around one foot. Pull the straight leg up. Other leg flat.' },
+  'Shoulder CARs': { cue: 'Stand tall. Slowly draw the biggest circle you can with a straight arm, body still. Both ways.' },
+  'Thread the needle': { cue: 'On all fours. Slide one arm under the body, rest the shoulder down, then open and reach that arm up.' },
+  'Open book': { cue: 'Lie on your side, knees bent, arms together. Open the top arm across, eyes follow the hand. Knees stay together.' },
+  'Bench lat stretch': { cue: 'Kneel in front of a bench, elbows on it. Sit the hips back and drop the chest.' },
+  'Stick shoulder pass-through': { cue: 'Wide grip on a broomstick, arms straight. Lift it over the head and behind, then back.' },
+  'Foam roller T-spine extension': { cue: 'Roller across the upper back, hands support the head. Arch back over it and breathe out. Not on the lower back.' },
+  'Doorway pec stretch': { img: 'One_Arm_Against_Wall', cue: 'Forearm on the door frame, elbow at shoulder height. Step through until the chest stretches.' },
+  'Prone Y-T-W': { cue: 'Lie face down, thumbs up. Lift the arms into a Y, then a T, then a W. Shoulder blades down and back.' },
+  'Band pull-apart': { cue: 'Arms straight at chest height. Pull the band apart until it touches the chest. Slow return.' },
+  'Wall angel': { cue: 'Back, head and hips on the wall, arms in a W. Slide the arms up and down slowly. Ribs down.' },
+  'Knee-to-wall ankle mobilisation': { cue: 'Foot a hand’s width from the wall. Drive the knee forward, heel stays down. Rock in and out.' },
+  'Ankle CARs': { img: 'Ankle_Circles', cue: 'Sit, or stand on one leg. Draw slow, big circles with the foot, shin still.' },
+  'Goblet squat pry': { img: 'Goblet_Squat', cue: 'Hold a kettlebell at the chest and squat deep. Ease the knees out with the elbows. Breathe.' },
+  "Child's pose": { img: 'Childs_Pose', cue: 'Kneel, big toes together, knees wide. Sit back on the heels and reach the arms forward.' },
+  'Supine twist': { cue: 'Lie on your back, one knee across the body, other leg long. Arms out wide, shoulders down.' },
+  'Downward dog': { cue: 'Hands and feet on the floor, hips high. Bend the knees as needed to keep the back long.' },
+  'Crocodile breathing': { cue: 'Lie face down, forehead on the hands. Breathe slowly into the belly so the lower back rises.' },
+  'Happy baby': { cue: 'Lie on your back, hold the outsides of the feet, knees wide. Gently draw the knees down.' },
+  'Sphinx pose': { cue: 'Lie face down, forearms under the shoulders. Lift the chest gently, shoulders down.' },
+  'Inchworm': { img: 'Inchworm', cue: 'Stand, bend down and take the hands out to a plank. Bring the feet in toward the hands.' },
+  'Semi-supine rest': { cue: 'Lie on your back, knees bent, feet flat, a book under the head. Let the back lengthen and rest.' },
+  'Cobra to downward dog': { cue: 'Lie face down, press into a gentle cobra, then push the hips up and back. Slow and smooth.' },
+  'Slow pop-up': { cue: 'Lie flat, hands under the chest. In one move, pop to surf stance. Land quietly, no knee down.' },
+  'Prone cobra hold': { cue: 'Lie face down, arms by the sides. Squeeze the shoulder blades back and down, lift the chest a few centimetres. Breathe and hold.' },
+  'Long foam roller chest opener': { cue: 'Lie lengthways on a long foam roller, head and tailbone on it, knees bent. Arms out, palms up. Slow breaths.' }
+};
+
+const MOBILITY = {
+  surf: { name: 'Surf mobility', mins: 'about 10 min', daily: true, moves: [["World's greatest stretch", 60, 'sides'], ['Open book', 120, 'sides'], ['Cobra to downward dog', 90], ['90/90 hip switch', 90, 'sides'], ['Deep squat hold', 60], ['Shoulder CARs', 60, 'sides'], ['Slow pop-up', 90]] },
+  hips: { name: 'Hips', mins: 'about 15 min', moves: [['Cat-cow', 60], ['90/90 hip switch', 120], ['Half-kneeling hip flexor stretch', 120, 'sides'], ['Couch stretch', 120, 'sides'], ['Hip CARs', 120, 'sides'], ['Deep squat hold', 90], ['Doorway pec stretch', 60], ['Semi-supine rest', 120]] },
+  shoulders: { name: 'Shoulders + T-spine', mins: 'about 15 min', moves: [['Shoulder CARs', 120, 'sides'], ['Foam roller T-spine extension', 90], ['Open book', 120, 'sides'], ['Thread the needle', 120, 'sides'], ['Bench lat stretch', 90], ['Stick shoulder pass-through', 60], ['Doorway pec stretch', 90, 'sides'], ['Prone Y-T-W', 90], ['Band pull-apart', 60], ['Semi-supine rest', 90]] },
+  hams: { name: 'Hips + hamstrings', mins: 'about 15 min', moves: [['Cat-cow', 60], ['Strap hamstring stretch', 120, 'sides'], ['Kneeling hamstring stretch', 120, 'sides'], ['Pancake stretch', 120], ['Frog stretch', 90], ['Pigeon stretch', 120, 'sides'], ['Cossack squat', 90], ['Wall angel', 60], ['Semi-supine rest', 90]] },
+  flow: { name: 'Full-body flow', mins: 'about 15 min', moves: [['Cat-cow', 60], ['Inchworm', 60], ["World's greatest stretch", 120, 'sides'], ['Downward dog', 60], ['90/90 hip switch', 90], ['Thread the needle', 90, 'sides'], ['Deep squat hold', 90], ['Shoulder CARs', 90, 'sides'], ['Hip CARs', 90, 'sides'], ['Wall angel', 60], ['Semi-supine rest', 90]] },
+  ankles: { name: 'Ankles + squat depth', mins: 'about 12 min', moves: [['Ankle CARs', 90, 'sides'], ['Knee-to-wall ankle mobilisation', 120, 'sides'], ['Goblet squat pry', 120], ['Deep squat hold', 120], ['Frog stretch', 90], ['Couch stretch', 90, 'sides'], ['Foam roller T-spine extension', 60], ['Semi-supine rest', 90]] },
+  recover: { name: 'Recovery flow', mins: 'about 12 min', moves: [['Crocodile breathing', 90], ['Cat-cow', 60], ["Child's pose", 90], ['Sphinx pose', 60], ['Supine twist', 120, 'sides'], ['Happy baby', 60], ['Pigeon stretch', 120, 'sides'], ['Strap hamstring stretch', 90, 'sides'], ['Semi-supine rest', 180]] }
+};
+const MOB_ORDER = ['surf', 'hips', 'shoulders', 'hams', 'flow', 'ankles', 'recover'];
+const NIGHTLY = { title: 'Foam roll before bed', mins: '5+ min', cue: MOB['Long foam roller chest opener'].cue };
 
 const RULES = [
   'Three full-body gym sessions on days off. Rotate Session 1 → 2 → 3, then back to 1.',
