@@ -246,7 +246,17 @@ const MOB = {
   'Cobra to downward dog': { cue: 'Lie face down, press into a gentle cobra, then push the hips up and back. Slow and smooth.' },
   'Slow pop-up': { cue: 'Lie flat, hands under the chest. In one move, pop to surf stance. Land quietly, no knee down.' },
   'Prone cobra hold': { cue: 'Lie face down, arms by the sides. Squeeze the shoulder blades back and down, lift the chest a few centimetres. Breathe and hold.' },
-  'Long foam roller chest opener': { cue: 'Lie lengthways on a long foam roller, head and tailbone on it, knees bent. Arms out, palms up. Slow breaths.' }
+  'Long foam roller chest opener': { cue: 'Lie lengthways on a long foam roller, head and tailbone on it, knees bent. Arms out, palms up. Slow breaths.' },
+  'Lymphatic Hops': { cue: 'Light bounce on the balls of the feet. Shake the wrists and arms loose to wake up circulation.' },
+  'Body Waves': { cue: 'Fluid spinal wave from knees through hips, chest and neck. Bounce. Don’t force.' },
+  'Arm Swings': { cue: 'Relaxed rhythmic swings opening the chest and shoulders. Exhale to drop tension.' },
+  'Trunk Twists': { cue: 'Loose rotational twists. Let the arms slap lightly around the ribs and lower back.' },
+  'Dead Arms': { cue: 'Completely relaxed arms, driven from hip and torso rotation, to reset the nervous system.' },
+  'Golf Swings': { cue: 'Rotational swings with a strong exhale on the swing-through for thoracic mobility.' },
+  'Marches': { cue: 'Crisp high-knee marches with opposite arm drive to wake up the hips and coordination.' },
+  'Ballet Squats': { cue: 'Wide-stance smooth squats opening groin, hips and ankles. Steady breath.' },
+  'Horse Stance': { cue: 'Grounded wide isometric hold. Tall spine, slow nasal breaths.' },
+  'Body Slaps / Tapping': { cue: 'Brisk open-palm slaps and tapping across chest, shoulders, arms, ribs and lower back to wake up blood flow and energy.' }
 };
 
 const MOBILITY = {
@@ -256,9 +266,10 @@ const MOBILITY = {
   hams: { name: 'Hips + hamstrings', mins: 'about 15 min', moves: [['Cat-cow', 60], ['Strap hamstring stretch', 120, 'sides'], ['Kneeling hamstring stretch', 120, 'sides'], ['Pancake stretch', 120], ['Frog stretch', 90], ['Pigeon stretch', 120, 'sides'], ['Cossack squat', 90], ['Wall angel', 60], ['Semi-supine rest', 90]] },
   flow: { name: 'Full-body flow', mins: 'about 15 min', moves: [['Cat-cow', 60], ['Inchworm', 60], ["World's greatest stretch", 120, 'sides'], ['Downward dog', 60], ['90/90 hip switch', 90], ['Thread the needle', 90, 'sides'], ['Deep squat hold', 90], ['Shoulder CARs', 90, 'sides'], ['Hip CARs', 90, 'sides'], ['Wall angel', 60], ['Semi-supine rest', 90]] },
   ankles: { name: 'Ankles + squat depth', mins: 'about 12 min', moves: [['Ankle CARs', 90, 'sides'], ['Knee-to-wall ankle mobilisation', 120, 'sides'], ['Goblet squat pry', 120], ['Deep squat hold', 120], ['Frog stretch', 90], ['Couch stretch', 90, 'sides'], ['Foam roller T-spine extension', 60], ['Semi-supine rest', 90]] },
-  recover: { name: 'Recovery flow', mins: 'about 12 min', moves: [['Crocodile breathing', 90], ['Cat-cow', 60], ["Child's pose", 90], ['Sphinx pose', 60], ['Supine twist', 120, 'sides'], ['Happy baby', 60], ['Pigeon stretch', 120, 'sides'], ['Strap hamstring stretch', 90, 'sides'], ['Semi-supine rest', 180]] }
+  recover: { name: 'Recovery flow', mins: 'about 12 min', moves: [['Crocodile breathing', 90], ['Cat-cow', 60], ["Child's pose", 90], ['Sphinx pose', 60], ['Supine twist', 120, 'sides'], ['Happy baby', 60], ['Pigeon stretch', 120, 'sides'], ['Strap hamstring stretch', 90, 'sides'], ['Semi-supine rest', 180]] },
+  holland: { name: 'Morning Slaps', mins: '13 min', sub: "Mike Holland's full 13-min routine · lymphatic hops, mobility & slaps", daily: true, follow: 'Morning Slaps follow-along', moves: [['Lymphatic Hops', 60], ['Body Waves', 60], ['Arm Swings', 60], ['Trunk Twists', 60], ['Dead Arms', 60], ['Golf Swings', 60], ['Marches', 60], ['Ballet Squats', 60], ['Horse Stance', 60], ['Body Slaps / Tapping', 180]] }
 };
-const MOB_ORDER = ['surf', 'hips', 'shoulders', 'hams', 'flow', 'ankles', 'recover'];
+const MOB_ORDER = ['holland', 'surf', 'hips', 'shoulders', 'hams', 'flow', 'ankles', 'recover'];
 const NIGHTLY = { title: 'Foam roll before bed', mins: '5+ min', cue: MOB['Long foam roller chest opener'].cue };
 
 const RULES = [
@@ -281,4 +292,80 @@ const POSTURE = {
     'Prone cobra: lie face down, arms by your sides. Squeeze the shoulder blades back and down, lift the chest a few centimetres, thumbs out. Neck long, look at the floor. Breathe and hold, or do a few slow reps.',
     'Thoracic foam roll: roller across the upper back, hands behind the head, gently extend over the roller. Keep the ribs down. A few slow breaths on each spot.'
   ]
+};
+
+/* Demo videos. Each ID was checked with YouTube oEmbed (HTTP 200 + title match)
+   and a youtube-nocookie embed load. Players mount only after a Demo tap. */
+const VIDEO = {
+  'Leg Press or Hack Squat': { id: 'IZxyjW7MPJQ', title: 'How To: Seated Leg Press (Cybex)', ch: 'ScottHermanFitness', alts: ['Hack Squat'] },
+  'Hack Squat': { id: '0tn5K9NlCfo', title: 'Hack Squat | Exercise Guide', ch: 'Bodybuilding.com' },
+  'Chest-Supported Machine Row': { id: '4dvA2Lq2eGM', title: 'How To: Neutral Grip Chest Supported Row Machine', ch: 'Fitness Lab' },
+  'Machine Incline Press': { id: 'ocWA1FA6AkI', title: 'How To: Hammer Strength Incline Chest Press Machine', ch: "Gold's Gym Newburgh/Middletown" },
+  'Seated Leg Curl': { id: 'ELOCsoDSmrg', title: 'How To: Seated Leg Curl (Cybex)', ch: 'ScottHermanFitness' },
+  'Lat Pulldown': { id: 'lueEJGjTuPQ', title: 'Wide-Grip Lat Pulldown | Back Exercise Guide', ch: 'Bodybuilding.com' },
+  'Cable Lateral Raise': { id: 'mak2T0SFh8Y', title: 'How to: Cable Lateral Raise | Execution Series | PhysiqueDevelopment.com', ch: 'Physique Development' },
+  'Trap Bar Deadlift': { id: 'WzvsIU9FW60', title: 'Trap Bar Deadlifts (How to)', ch: 'Trainer Hub', alts: ['45° Back Extension', 'Machine RDL'] },
+  '45° Back Extension': { id: 'ph3pddpKzzw', title: 'How to Do Back Extensions', ch: 'LIVESTRONG' },
+  'Machine RDL': { id: '5bJEigM5iVg', title: 'FIX Your RDL Form! (Ultimate Romanian Deadlift Tutorial)', ch: 'Squat University' },
+  'Machine Shoulder Press': { id: 'LsXqydtXMos', title: "Gold's Gym Workout Tutorials ⎮ Shoulder Press Machine", ch: 'The Gym at Milford & Norton' },
+  'Seated Cable Row': { id: '7o2oolbmzeI', title: 'How To: Seated Cable Low-Row || PERFECT FORM', ch: 'ScottHermanFitness' },
+  'Leg Extension': { id: 'YyvSfVjQeL0', title: 'How To: Leg Extension (Cybex)', ch: 'ScottHermanFitness' },
+  'Machine Chest Press': { id: 'sqNwDkUU_Ps', title: 'How To Use The Chest Press Machine', ch: 'PureGym' },
+  'Cable Crunch': { id: '3qjoXDTuyOE', title: 'Cable Crunch - Abs / Core Exercise - Bodybuilding.com', ch: 'Bodybuilding.com' },
+  'Pull-Ups': { id: 'SNj2kLhMV70', title: 'How To Do A Proper Pull Up', ch: 'Dan Jeong' },
+  'Leg Press or Split Squat': { id: 'IZxyjW7MPJQ', title: 'How To: Seated Leg Press (Cybex)', ch: 'ScottHermanFitness', alts: ['Split Squat'] },
+  'Split Squat': { id: '2C-uNgKwPLE', title: 'How To: Bulgarian Split Squat', ch: 'ScottHermanFitness' },
+  'Face Pull': { id: 'rep-qVOkqgk', title: 'How To: Face Pull', ch: 'ScottHermanFitness' },
+  'Cable Curl': { id: 'AsAVbj7puKo', title: 'How To: Outside Grip Cable EZ-Curls (LF Cable)', ch: 'ScottHermanFitness' },
+  'Rope Pushdown': { id: 'vB5OHsJ3EME', title: 'How To: Rope Push-Down', ch: 'ScottHermanFitness' },
+  'Farmer Carry': { id: 'NH7Xv-7NQNQ', title: 'How To Perform Farmer Carry Exercise Tutorial', ch: 'Buff Dudes Workouts' },
+  'Cat-cow': { id: '1Y0YjXS9sKI', title: 'How to Do a Cat Cow Stretch: A Guide from Physical Therapists', ch: 'Hinge Health' },
+  '90/90 hip switch': { id: 'm51AZSXMvEA', title: '90 90 Hip Switch', ch: 'The Active Life' },
+  'Couch stretch': { id: 'Fg-lwNBzVV8', title: 'Couch Stretch', ch: "Men's Health" },
+  'Hip CARs': { id: 'hRMrq6G81p8', title: 'Controlled Articular Rotations (CARs) for Your Hips', ch: 'Cleveland Clinic' },
+  'Deep squat hold': { id: 'IHApHfNA2Ag', title: 'How to Do a Deep Squat According to Physical Therapists', ch: 'Hinge Health' },
+  'Frog stretch': { id: '7d-4CkcXWVU', title: 'Frog Stretch', ch: 'SOFLETE' },
+  'Pigeon stretch': { id: 'lqCqETr7Q0g', title: 'How to Do a Pigeon Pose: A Guide from Physical Therapists', ch: 'Hinge Health' },
+  'Cossack squat': { id: 'tpczTeSkHz0', title: 'How to Cossack Squat Mobility Exercise: Tutorial & Progressions', ch: 'FitnessFAQs' },
+  'Half-kneeling hip flexor stretch': { id: 'gqoPYLUgP48', title: 'Bulletproof Step-by-step Guide to the Half Kneeling Hip Flexor Stretch', ch: '[P]rehab' },
+  "World's greatest stretch": { id: '-CiWQ2IvY34', title: "The World's Greatest Stretch (Mobility Exercise) by Squat University", ch: 'Squat University' },
+  'Pancake stretch': { id: 'b0kCd4L20V8', title: 'Full Guide: How to Pancake Stretch (Beginner to Advanced)', ch: 'Kevin Cha | About Wellness' },
+  'Kneeling hamstring stretch': { id: 'MiAXGtx_J0M', title: 'How to do a Kneeling Hamstring stretch', ch: 'Medibank' },
+  'Strap hamstring stretch': { id: 'Il1L75v6gq0', title: 'Hamstring Stretch with a Strap, Supine - Ask Doctor Jo', ch: 'AskDoctorJo' },
+  'Shoulder CARs': { id: 'CLWFwun1BfQ', title: 'Controlled Articular Rotations (CARs) - Shoulder', ch: 'Tangelo - Seattle Chiropractor + Rehab' },
+  'Thread the needle': { id: 'SkQhKf74nZk', title: 'How to Do a Thread the Needle Stretch: A Guide from Physical Therapists', ch: 'Hinge Health' },
+  'Open book': { id: 'OW6YHlxY6JI', title: 'Open Book Stretch - Physical Therapy Exercises', ch: 'TSAOG Orthopaedics & Spine' },
+  'Bench lat stretch': { id: '6Fc0u9xPkL8', title: 'The Bench Stretch - The Ultimate Lat and Thoracic Spine Mobility Exercise', ch: 'The Barbell Physio' },
+  'Stick shoulder pass-through': { id: 'rVBdvlriNlw', title: 'Shoulder Dislocates with a stick or PVC pipe', ch: 'Tom Morrison' },
+  'Foam roller T-spine extension': { id: 'SQF-0s1CckA', title: 'Thoracic Spine Mobility using a Foam Roller', ch: '[P]rehab' },
+  'Doorway pec stretch': { id: 'M850sCj9LHQ', title: 'How to Do a Doorway Pec Stretch Exercise | 90 Degrees Abduction | MedBridge', ch: 'Medbridge' },
+  'Prone Y-T-W': { id: 'QdGTI4Lshg4', title: 'Prone Y T W', ch: 'The Active Life' },
+  'Band pull-apart': { id: 'smSSXITNpCI', title: 'How To Do Band Pull Aparts', ch: 'Rogue Fitness' },
+  'Wall angel': { id: 'cvx06snMQ3A', title: 'Wall Angel', ch: 'Rehab My Patient' },
+  'Knee-to-wall ankle mobilisation': { id: 'ElrpduJn92Y', title: 'Knee To Wall Exercise for Ankle Mobility', ch: 'Dr. Jess Harvey, Osteopath & Health Coach' },
+  'Ankle CARs': { id: 'BDNGAnp7u7s', title: 'Controlled Articular Rotations (CARs) - Ankle', ch: 'Tangelo - Seattle Chiropractor + Rehab' },
+  'Goblet squat pry': { id: 'TcXOrjCAyPg', title: 'Kettlebell Prying Goblet Squat | StrongFirst', ch: 'StrongFirst' },
+  "Child's pose": { id: 'nMp3MlTz9fA', title: "How to do a child's pose stretch", ch: 'Medibank' },
+  'Supine twist': { id: 'mNdJti7ZwKI', title: 'Supine Spinal Twist for Spine Mobility', ch: 'Vive Health' },
+  'Downward dog': { id: 'sd-Fn6xpyeg', title: 'Yoga For Men | How To Do a Downward Dog For Inflexible Beginners', ch: 'Body By Yoga' },
+  'Crocodile breathing': { id: '8AL2DyYpBFc', title: 'How To Do Crocodile Breathing - Tangelo Health', ch: 'Tangelo - Seattle Chiropractor + Rehab' },
+  'Happy baby': { id: 'DsuQQMzFU-4', title: 'How to Do the Happy Baby Pose: A Guide from Physical Therapists', ch: 'Hinge Health' },
+  'Sphinx pose': { id: '-J9zcJYACrk', title: 'Sphinx Pose for Spine Health', ch: 'BioSpine Institute' },
+  'Inchworm': { id: 'VSp0z7Mp5IU', title: 'How to Do an Inchworm | Abs Workout', ch: 'Howcast' },
+  'Semi-supine rest': { id: 'NhxMNou1Tfo', title: 'Alexander Technique | Active Rest (Lying down in Semi Supine)', ch: 'Alexander Technique' },
+  'Cobra to downward dog': { id: 'Pro1dTNYcZo', title: 'Cobra to downward dog', ch: 'Health by Science' },
+  'Slow pop-up': { id: 'k-AkoZP8MKw', title: 'How to Practice you Take Offs at home | How to Surf | The Standard Pop Up and more.', ch: 'Barefoot Surf' },
+  'Prone cobra hold': { id: '5YHUiyDcBjE', title: 'Prone Cobra Exercise', ch: 'Sevrin Baker' },
+  'Long foam roller chest opener': { id: 'zB3LbbtJMcU', start: 66, title: 'The 10 minute foam roller spinal stretch | Feat. Tim Keeley | No.54 | Physio REHAB', ch: 'Physio REHAB' },
+  'Morning Slaps follow-along': { id: '2cGkDnj7b6g', start: 0, title: 'MIND BODY ENERGY MOVEMENTS (FLOW 2 WITH TAPPING 3 MIN)', ch: 'Michael Holland' },
+  'Lymphatic Hops': { id: '2cGkDnj7b6g', start: 27, title: 'MIND BODY ENERGY MOVEMENTS (FLOW 2 WITH TAPPING 3 MIN)', ch: 'Michael Holland' },
+  'Body Waves': { id: '2cGkDnj7b6g', start: 94, title: 'MIND BODY ENERGY MOVEMENTS (FLOW 2 WITH TAPPING 3 MIN)', ch: 'Michael Holland' },
+  'Arm Swings': { id: '2cGkDnj7b6g', start: 158, title: 'MIND BODY ENERGY MOVEMENTS (FLOW 2 WITH TAPPING 3 MIN)', ch: 'Michael Holland' },
+  'Trunk Twists': { id: '2cGkDnj7b6g', start: 222, title: 'MIND BODY ENERGY MOVEMENTS (FLOW 2 WITH TAPPING 3 MIN)', ch: 'Michael Holland' },
+  'Dead Arms': { id: '2cGkDnj7b6g', start: 285, title: 'MIND BODY ENERGY MOVEMENTS (FLOW 2 WITH TAPPING 3 MIN)', ch: 'Michael Holland' },
+  'Golf Swings': { id: '2cGkDnj7b6g', start: 348, title: 'MIND BODY ENERGY MOVEMENTS (FLOW 2 WITH TAPPING 3 MIN)', ch: 'Michael Holland' },
+  'Marches': { id: '2cGkDnj7b6g', start: 415, title: 'MIND BODY ENERGY MOVEMENTS (FLOW 2 WITH TAPPING 3 MIN)', ch: 'Michael Holland' },
+  'Ballet Squats': { id: '2cGkDnj7b6g', start: 478, title: 'MIND BODY ENERGY MOVEMENTS (FLOW 2 WITH TAPPING 3 MIN)', ch: 'Michael Holland' },
+  'Horse Stance': { id: '2cGkDnj7b6g', start: 543, title: 'MIND BODY ENERGY MOVEMENTS (FLOW 2 WITH TAPPING 3 MIN)', ch: 'Michael Holland' },
+  'Body Slaps / Tapping': { id: '2cGkDnj7b6g', start: 609, title: 'MIND BODY ENERGY MOVEMENTS (FLOW 2 WITH TAPPING 3 MIN)', ch: 'Michael Holland' }
 };

@@ -47,7 +47,8 @@ function dayState(ds = todayStr()) {
     meals: Object.assign({ m1: false, m2: false, m3: false, snack: false }, cur.meals || {}),
     posture: !!cur.posture,
     mobility: !!cur.mobility,
-    basics: Object.assign({ water: false, electrolytes: false, creatine: false, magnesium: false }, cur.basics || {})
+    basics: Object.assign({ water: false, electrolytes: false, creatine: false, magnesium: false }, cur.basics || {}),
+    holland: Object.assign({}, cur.holland || {})
   };
 }
 const nightlyDone = ds => !!load(LS.nightly, {})[ds];
@@ -196,11 +197,73 @@ function mealChecks(st, withLink) {
     ${withLink ? '<a class="textlink" href="#/food">Meal ideas</a>' : ''}</div>`;
 }
 
+const PLAY_ICON = '<svg class="di" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7.2v9.6L17.2 12 9 7.2Z" fill="currentColor"/></svg>';
+function demoBtn(name, label) {
+  if (!VIDEO[name]) return '';
+  return `<button type="button" class="demobtn" data-act="demo" data-v="${esc(name)}" aria-label="Demo: ${esc(name)}">${PLAY_ICON}${esc(label || 'Demo')}</button>`;
+}
+function demoRow(names, labelled) {
+  const btns = names.map(n => demoBtn(n, labelled ? n : 'Demo')).filter(Boolean);
+  return btns.length ? `<div class="demorow">${btns.join('')}</div>` : '';
+}
+
+let demoPick = null;
+function ytWatch(v) {
+  return 'https://www.youtube.com/watch?v=' + v.id + (v.start != null ? '&t=' + v.start + 's' : '');
+}
+function ytEmbed(v) {
+  return 'https://www.youtube-nocookie.com/embed/' + v.id + '?rel=0&playsinline=1' + (v.start != null ? '&start=' + v.start : '');
+}
+function closeDemo() {
+  const sheet = $('#demo');
+  if (!sheet) return;
+  $('#demo-player').innerHTML = '';
+  sheet.classList.add('hidden');
+  sheet.classList.remove('open');
+  document.body.classList.remove('sheet-on');
+  demoPick = null;
+}
+function renderDemo() {
+  const root = VIDEO[demoPick];
+  if (!root) return closeDemo();
+  const names = [demoPick].concat(root.alts || []);
+  const current = names.includes(renderDemo.pick) ? renderDemo.pick : demoPick;
+  renderDemo.pick = current;
+  const v = VIDEO[current];
+  $('#demo-title').textContent = current;
+  const alts = $('#demo-alts');
+  if (names.length > 1) {
+    alts.classList.remove('hidden');
+    alts.innerHTML = names.map(n => {
+      const label = n === demoPick && / or /.test(n) ? n.split(' or ')[0] : n;
+      return `<button type="button" data-act="demo-alt" data-v="${esc(n)}" class="${n === current ? 'on' : ''}">${esc(label)}</button>`;
+    }).join('');
+  } else {
+    alts.classList.add('hidden');
+    alts.innerHTML = '';
+  }
+  $('#demo-player').innerHTML = `<iframe src="${esc(ytEmbed(v))}" title="${esc(current)}: ${esc(v.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  $('#demo-meta').textContent = v.title + ' · ' + v.ch;
+  const link = $('#demo-yt');
+  link.href = ytWatch(v);
+}
+function openDemo(name) {
+  if (!VIDEO[name]) return;
+  demoPick = name;
+  renderDemo.pick = name;
+  renderDemo();
+  const sheet = $('#demo');
+  sheet.classList.remove('hidden');
+  sheet.classList.add('open');
+  document.body.classList.add('sheet-on');
+}
+
 function postureTick(st, withLink) {
   return `<div class="card nightcard${st.posture ? ' done' : ''}"><div class="row between"><div><b class="kicker">Optional · ${esc(POSTURE.mins)}</b>
     <div class="cardtitle" style="margin-top:4px">${esc(POSTURE.title)}</div>
     <div class="muted small">Prone cobra + thoracic foam roll.</div></div>
     <button class="tick nighttick" data-act="posture" aria-pressed="${st.posture}" aria-label="${st.posture ? 'Done. Tap to undo' : 'Mark posture reset done'}">✓︎</button></div>
+    ${demoRow(['Prone cobra hold', 'Foam roller T-spine extension'], true)}
     ${withLink ? '<a class="textlink" href="#/mobility">Open Mobility</a>' : ''}</div>`;
 }
 function mobilityTick(st) {
@@ -210,12 +273,21 @@ function mobilityTick(st) {
     <button class="tick nighttick" data-act="mobility" aria-pressed="${st.mobility}" aria-label="${st.mobility ? 'Done. Tap to undo' : 'Mark surf mobility done'}">✓︎</button></div>
     <a class="textlink" href="#/mobility/surf">Start surf mobility</a></div>`;
 }
+function hollandTick() {
+  const mo = MOBILITY.holland;
+  return `<div class="card hero"><b class="kicker">Morning · ${esc(mo.mins)}</b>
+    <div class="cardtitle" style="margin-top:4px">${esc(mo.name)}</div>
+    <div class="muted small">${esc(mo.sub)}</div>
+    <a class="btn" style="margin-top:14px" href="#/mobility/holland">Start Morning Slaps</a>
+    <div class="demorow">${demoBtn(mo.follow, 'Full Follow-Along Video')}${demoBtn('Body Slaps / Tapping', 'Body Slaps')}</div></div>`;
+}
 function nightlyTick(ds) {
   const on = nightlyDone(ds);
   return `<div class="card nightcard${on ? ' done' : ''}"><div class="row between"><div><b class="kicker">Tonight · ${esc(NIGHTLY.mins)}</b>
     <div class="cardtitle" style="margin-top:4px">${esc(NIGHTLY.title)}</div>
     <div class="muted small">Long foam roller, chest open, slow breaths.</div></div>
     <button class="tick nighttick" data-act="nightly" aria-pressed="${on}" aria-label="${on ? 'Done tonight. Tap to undo' : 'Mark foam roll done tonight'}">✓︎</button></div>
+    ${demoRow(['Long foam roller chest opener'])}
     <a class="textlink" href="#/mobility">How to</a></div>`;
 }
 function basicsChecks(st) {
@@ -251,6 +323,7 @@ function renderToday() {
     ${modeToggle(st)}
     ${body}
     ${mealChecks(st, true)}
+    ${hollandTick()}
     ${mobilityTick(st)}
     ${postureTick(st, true)}
     ${nightlyTick(ds)}`;
@@ -304,6 +377,7 @@ function exerciseCard(ex, ds) {
     <h3>${esc(parts.join(' + '))}${two ? '<span class="badge ss">Superset</span>' : ''}</h3>
     <div class="target big">${esc(t.text)}</div>
     <div class="muted small">Rest ${ex.rest} s${two ? ' after both' : ''}</div>
+    ${demoRow(parts, two)}
     ${ex.note ? `<div class="note small">${esc(ex.note)}</div>` : ''}
     <p class="cue">${esc(MOV[parts[0]].cue)}</p>
     <div class="last">${lastHtml}</div>
@@ -374,23 +448,41 @@ function renderFood() {
 }
 
 const moveTime = ([, s, sides]) => `${s >= 60 ? (s % 60 ? `${Math.floor(s / 60)} min ${s % 60} s` : `${s / 60} min`) : `${s} s`}${sides ? ' · both sides' : ''}`;
+function hollandMove(x, done) {
+  const name = x[0], on = !!done[name];
+  return `<li class="${on ? 'done' : ''}"><div class="hollandrow">
+      <label class="check"><input type="checkbox" data-act="holland" data-v="${esc(name)}" ${on ? 'checked' : ''}><span><b>${esc(name)}</b><div class="muted small">${esc(moveTime(x))}</div><div class="small" style="margin-top:4px">${esc((MOB[name] && MOB[name].cue) || '')}</div></span></label>
+      ${demoBtn(name)}
+    </div></li>`;
+}
 function renderMobility(key) {
   if (key) {
     const mo = MOBILITY[key]; if (!mo) return go('#/mobility');
+    if (key === 'holland') {
+      const done = dayState().holland;
+      view().innerHTML = `<div class="topbar"><a class="back" href="#/mobility" aria-label="Back">‹</a><div style="flex:1"><h1 style="font-size:22px;margin:0">${esc(mo.name)}</h1><div class="subt">${esc(mo.sub)}</div></div></div>
+        <div class="note">One minute each, then 3 min body slaps and tapping. Stay loose, breathe, and follow Mike Holland’s video.</div>
+        <button type="button" class="btn" data-act="demo" data-v="${esc(mo.follow)}">${PLAY_ICON}Full Follow-Along Video</button>
+        <div class="card"><ol class="moblist hollandlist">${mo.moves.map(x => hollandMove(x, done)).join('')}</ol></div>`;
+      return;
+    }
     view().innerHTML = `<div class="topbar"><a class="back" href="#/mobility" aria-label="Back">‹</a><div style="flex:1"><h1 style="font-size:22px;margin:0">${esc(mo.name)}</h1><div class="subt">${esc(mo.mins)} · follow the list</div></div></div>
       <div class="note">Breathe slowly. Mild tension is enough. Never force a stretch.</div>
-      <div class="card"><ol class="moblist">${mo.moves.map(x => `<li><b>${esc(x[0])}</b><div class="muted small">${esc(moveTime(x))}</div><div class="small" style="margin-top:4px">${esc((MOB[x[0]] && MOB[x[0]].cue) || '')}</div></li>`).join('')}</ol></div>
+      <div class="card"><ol class="moblist">${mo.moves.map(x => `<li><div class="row between wrap"><b>${esc(x[0])}</b>${demoBtn(x[0])}</div><div class="muted small">${esc(moveTime(x))}</div><div class="small" style="margin-top:4px">${esc((MOB[x[0]] && MOB[x[0]].cue) || '')}</div></li>`).join('')}</ol></div>
       ${key === 'surf' ? `<button class="btn" data-act="mobility-done">Mark surf mobility done</button>` : ''}`;
     return;
   }
   const st = dayState(), ds = todayStr();
   view().innerHTML = `<h1>Mobility</h1>
     <div class="subt">Short daily work, plus a routine when you want more.</div>
+    ${hollandTick()}
     ${mobilityTick(st)}
     ${postureTick(st, false)}
     ${nightlyTick(ds)}
-    <div class="card"><b class="kicker">${esc(POSTURE.title)}</b><ol class="bul small">${POSTURE.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>
-    <div class="card"><b class="kicker">${esc(NIGHTLY.title)}</b><div class="small" style="margin-top:6px">${esc(NIGHTLY.cue)}</div></div>
+    <div class="card"><b class="kicker">${esc(POSTURE.title)}</b><ol class="bul small">${POSTURE.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
+      ${demoRow(['Prone cobra hold', 'Foam roller T-spine extension'], true)}</div>
+    <div class="card"><b class="kicker">${esc(NIGHTLY.title)}</b><div class="small" style="margin-top:6px">${esc(NIGHTLY.cue)}</div>
+      ${demoRow(['Long foam roller chest opener'])}</div>
     <h2>Pick a routine</h2>
     <div class="card"><ul class="list">${MOB_ORDER.map(k => `<li><a class="item" href="#/mobility/${k}"><span><b>${esc(MOBILITY[k].name)}</b><br><span class="muted small">${esc(MOBILITY[k].mins)}</span></span><span class="muted small">›</span></a></li>`).join('')}</ul></div>`;
 }
@@ -513,6 +605,9 @@ document.addEventListener('change', e => {
   if (t.dataset && t.dataset.act === 'basic') {
     const st = dayState(); st.basics[t.dataset.v] = t.checked; saveDay({ basics: st.basics }); routeKeep();
   }
+  if (t.dataset && t.dataset.act === 'holland') {
+    const st = dayState(); st.holland[t.dataset.v] = t.checked; saveDay({ holland: st.holland }); routeKeep();
+  }
 });
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b) return;
@@ -546,11 +641,17 @@ document.addEventListener('click', e => {
   else if (act === 'import') importLog();
   else if (act === 'reset') resetAll();
   else if (act === 'finish') finishSession(Number(b.dataset.v));
+  else if (act === 'demo') openDemo(b.dataset.v);
+  else if (act === 'demo-alt') { renderDemo.pick = b.dataset.v; renderDemo(); }
+  else if (act === 'demo-close') closeDemo();
 });
+document.addEventListener('click', e => { if (e.target.id === 'demo') closeDemo(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDemo(); });
 
 function go(h) { location.hash = h; }
 function routeKeep() { const y = scrollY; route.keep = true; route(); scrollTo(0, y); route.keep = false; }
 function route() {
+  closeDemo();
   const h = location.hash.replace(/^#\/?/, '') || 'today';
   const [p, a, b] = h.split('/');
   const tab = { today: 'today', home: 'today', train: 'train', program: 'train', workout: 'train', mobility: 'mobility', food: 'food', more: 'more', history: 'more', rules: 'more' }[p] || 'today';

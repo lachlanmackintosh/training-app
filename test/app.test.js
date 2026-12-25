@@ -37,7 +37,12 @@ t('three rotating sessions with six exercises each', () => {
 
 t('mobility keeps surf, hips, shoulders and recovery without neck work', () => {
   const M = g('MOBILITY');
-  assert.ok(M.surf && M.hips && M.shoulders && M.recover);
+  assert.ok(M.surf && M.hips && M.shoulders && M.recover && M.holland);
+  assert.strictEqual(M.holland.moves.length, 10);
+  assert.strictEqual(M.holland.name, 'Morning Slaps');
+  assert.ok(/Mike Holland's full 13-min routine/.test(M.holland.sub));
+  assert.strictEqual(M.holland.moves[9][0], 'Body Slaps / Tapping');
+  assert.strictEqual(M.holland.moves[9][1], 180);
   assert.ok(!M.thu);
   const names = Object.values(M).flatMap(s => s.moves.map(x => x[0])).join(' ');
   assert.ok(!/chin tuck|neck CAR|levator/i.test(names));
@@ -75,9 +80,64 @@ t('portion multiplier scales kitchen quantities cleanly', () => {
   assert.ok(/1 kg thick Greek yoghurt/.test(scale(M.m1.ideas[1].detail, 4)));
 });
 
+t('every Train and Mobility exercise has a YouTube demo id', () => {
+  const V = g('VIDEO');
+  const idOk = id => typeof id === 'string' && /^[\w-]{11}$/.test(id);
+  const seen = [];
+  const check = (name) => {
+    const v = V[name];
+    assert.ok(v, 'missing demo for ' + name);
+    assert.ok(idOk(v.id), name + ' id ' + (v && v.id));
+    assert.ok(v.title && v.ch, name + ' needs title and channel');
+    seen.push(name);
+    for (const alt of v.alts || []) check(alt);
+  };
+  for (const m of Object.keys(g('MOV'))) check(m);
+  for (const n of [1, 2, 3]) {
+    for (const ex of g('SESSIONS')[n].exercises) {
+      for (const m of ex.parts) assert.ok(V[m] && idOk(V[m].id), ex.id + ' ' + m);
+    }
+  }
+  for (const m of Object.keys(g('MOB'))) check(m);
+  for (const mo of Object.values(g('MOBILITY'))) {
+    for (const mv of mo.moves) assert.ok(V[mv[0]] && idOk(V[mv[0]].id), mv[0]);
+  }
+  check('Prone cobra hold');
+  check('Foam roller T-spine extension');
+  check('Long foam roller chest opener');
+  check('Morning Slaps follow-along');
+  check('Body Slaps / Tapping');
+  assert.strictEqual(V['Morning Slaps follow-along'].id, '2cGkDnj7b6g');
+  assert.strictEqual(V['Morning Slaps follow-along'].start, 0);
+  assert.strictEqual(V['Lymphatic Hops'].start, 27);
+  assert.strictEqual(V['Body Slaps / Tapping'].id, '2cGkDnj7b6g');
+  assert.strictEqual(V['Body Slaps / Tapping'].start, 609);
+  assert.ok(V['Leg Press or Hack Squat'].alts.includes('Hack Squat'));
+  assert.ok(V['Leg Press or Split Squat'].alts.includes('Split Squat'));
+  assert.ok(V['Trap Bar Deadlift'].alts.includes('45° Back Extension'));
+  assert.ok(V['Trap Bar Deadlift'].alts.includes('Machine RDL'));
+  assert.ok(seen.length >= 50, 'expected full demo coverage, got ' + seen.length);
+});
+
+t('demo player stays lazy and uses nocookie embeds', () => {
+  const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  assert.ok(app.includes('youtube-nocookie.com/embed/'));
+  assert.ok(app.includes('rel=0&playsinline=1'));
+  assert.ok(app.includes("'&start=' + v.start") || app.includes('&start='));
+  assert.ok(app.includes("'&t=' + v.start + 's'") || app.includes('&t='));
+  assert.ok(app.includes('v.start != null'));
+  assert.ok(app.includes('Open in YouTube') || html.includes('Open in YouTube'));
+  assert.ok(html.includes('id="demo"'));
+  assert.ok(html.includes('target="_blank"'));
+  assert.ok(!/<iframe[\s\S]*youtube/i.test(html));
+  assert.ok(!/exerciseCard[\s\S]*<iframe/.test(app));
+  assert.ok(app.includes('data-act="demo"') || app.includes("data-act=\"demo\"") || app.includes("act === 'demo'"));
+});
+
 t('service worker cache is the simplified build', () => {
   const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
-  assert.ok(sw.indexOf("baki-v44-empty-tick") !== -1);
+  assert.ok(sw.indexOf("baki-v47-morning-slaps") !== -1);
   assert.ok(sw.indexOf('./img/Leg_Extension/0.svg') !== -1);
   assert.ok(sw.indexOf('./data.js') !== -1);
   assert.ok(sw.indexOf('./food-plan.js') === -1);
