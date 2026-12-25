@@ -1,0 +1,62 @@
+/* node test/app.test.js — simplified programme, cache bump, forbidden UI terms */
+const fs = require('fs'), vm = require('vm'), assert = require('assert'), path = require('path');
+const root = path.join(__dirname, '..');
+const ctx = { console, Math, JSON, Date, Number, String, Object, Array };
+vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(path.join(root, 'data.js'), 'utf8'), ctx);
+const g = n => vm.runInContext(n, ctx);
+
+let fail = 0;
+const t = (n, f) => { try { f(); console.log('ok', n); } catch (e) { fail = 1; console.error('FAIL', n, e.message); } };
+
+t('Brisbane day boundary is 14:00 UTC', () => {
+  const bris = g('brisbaneYmd');
+  assert.strictEqual(bris(Date.UTC(2026, 9, 13, 13, 59)), '2026-10-13');
+  assert.strictEqual(bris(Date.UTC(2026, 9, 13, 14, 0)), '2026-10-14');
+  assert.strictEqual(bris(Date.UTC(2026, 11, 31, 14, 30)), '2027-01-01');
+});
+
+t('three rotating sessions with six exercises each', () => {
+  const S = g('SESSIONS');
+  assert.deepStrictEqual(Object.keys(S), ['1', '2', '3']);
+  for (const n of [1, 2, 3]) {
+    assert.strictEqual(S[n].exercises.length, 6, 'session ' + n);
+    for (const ex of S[n].exercises) {
+      assert.ok(ex.sets === 3 && ex.min && ex.max && ex.rest, ex.id);
+      for (const m of ex.parts) assert.ok(g('MOV')[m], m);
+    }
+  }
+  assert.strictEqual(S[1].exercises[0].parts[0], 'Leg Press or Hack Squat');
+  assert.strictEqual(S[3].exercises[4].parts.join('+'), 'Cable Curl+Rope Pushdown');
+  assert.strictEqual(S[3].exercises[5].parts[0], 'Farmer Carry');
+});
+
+t('service worker cache is the simplified build', () => {
+  const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
+  assert.ok(sw.indexOf("baki-v37-simple") !== -1);
+  assert.ok(sw.indexOf('./data.js') !== -1);
+  assert.ok(sw.indexOf('./food-plan.js') === -1);
+  assert.ok(sw.indexOf('./food-log.js') === -1);
+  assert.ok(sw.indexOf('./eatout.js') === -1);
+});
+
+t('UI files have no nutrition numbers or removed training modes', () => {
+  const files = ['index.html', 'app.js', 'data.js', 'manifest.webmanifest'];
+  const banned = [
+    /\bkcal\b/i, /\bcalories?\b/i, /\bmacros?\b/i, /micronutrient/i,
+    /protein_g|carbs_g|fat_g/, /\b\d+\s*g protein\b/i,
+    /zone\s*2/i, /\bHIIT\b/, /\b10k\b/i, /\brucks?\b/i,
+    /\bwalks?\b/i, /10,?000 steps/i,
+    /neck curl|neck extension|neck work/i, /\bshrugs?\b/i, /\bcalves\b|\bcalf raise/i, /\bdips\b/i,
+    /mouth tap/i
+  ];
+  for (const f of files) {
+    const txt = fs.readFileSync(path.join(root, f), 'utf8');
+    for (const re of banned) assert.ok(!re.test(txt), f + ' matched ' + re);
+  }
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  assert.ok(html.includes('Today') && html.includes('Train') && html.includes('Food') && html.includes('More'));
+  assert.ok(!html.includes('HIIT') && !html.includes('Mobility'));
+});
+
+process.exitCode = fail;
