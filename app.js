@@ -17,7 +17,8 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch { return d; } };
 const save = (k, v) => localStorage.setItem(k, JSON.stringify(v));
 
-let settings = Object.assign({ swaps: {} }, load(LS.settings, {}));
+let settings = Object.assign({ swaps: {}, serves: 1 }, load(LS.settings, {}));
+if (![1, 2, 3, 4].includes(Number(settings.serves))) settings.serves = 1;
 let log = load(LS.log, []);
 let draft = load(LS.draft, {});
 if (!Array.isArray(log)) log = [];
@@ -329,15 +330,25 @@ function renderWorkout(n) {
   view().dataset.session = String(p.n);
 }
 
+function servesNow() { return [1, 2, 3, 4].includes(Number(settings.serves)) ? Number(settings.serves) : 1; }
+function portionToggle() {
+  const n = servesNow();
+  return `<div class="card"><b class="kicker">Serves</b>
+    <div class="muted small" style="margin:4px 0 8px">${n === 1 ? 'One serve for you.' : n + ' serves, handy for batch-cooking shifts.'}</div>
+    <div class="seg four" role="tablist" aria-label="Portion multiplier">
+      ${[1, 2, 3, 4].map(v => `<button type="button" data-act="serves" data-v="${v}" class="${n === v ? 'on' : ''}">${v}×</button>`).join('')}
+    </div></div>`;
+}
 function mealIdeasHtml() {
+  const n = servesNow();
   const meals = ['m1', 'm2', 'm3'].map(id => {
     const sl = MEAL_IDEAS[id];
     return `<div class="card"><b class="kicker">${esc(sl.label)}</b><div class="muted small">${esc(sl.note || 'Pick one.')}</div>
-      ${sl.ideas.map(x => `<div class="mealopt"><b>${esc(x.name)}</b><div class="muted small">${esc(x.detail)}</div></div>`).join('')}</div>`;
+      ${sl.ideas.map(x => `<div class="mealopt"><b>${esc(x.name)}</b><div class="muted small">${esc(scaleKitchen(x.detail, n))}</div></div>`).join('')}</div>`;
   }).join('');
   const snacks = MEAL_IDEAS.snack;
   return meals + `<div class="card"><b class="kicker">Simple quality snacks</b><div class="muted small">Optional add-ins. Keep it to one if you are genuinely hungry.</div>
-    <ul class="bul">${snacks.ideas.map(x => `<li><b>${esc(x.name)}</b> — ${esc(x.detail)}</li>`).join('')}</ul></div>`;
+    <ul class="bul">${snacks.ideas.map(x => `<li><b>${esc(x.name)}</b> — ${esc(scaleKitchen(x.detail, n))}</li>`).join('')}</ul></div>`;
 }
 
 function renderFood() {
@@ -357,6 +368,7 @@ function renderFood() {
     ${mealChecks(st)}
     ${basicsChecks(st)}
     <h2>Meal ideas and swaps</h2>
+    ${portionToggle()}
     ${mealIdeasHtml()}
     <div class="card"><b class="kicker">Keep it simple</b><ul class="bul">${FOOD_CUES.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
 }
@@ -522,7 +534,8 @@ document.addEventListener('click', e => {
     saveLog(); row.classList.add('done');
     if (countDoneSets(ex, ds) === ex.sets) $('#ex-' + ex.id).classList.add('complete');
     startRest(ex.rest, parts.join(' + '));
-  } else if (act === 'mode') { saveDay({ mode: b.dataset.v, surf: b.dataset.v === 'shift' ? false : dayState().surf }); routeKeep(); }
+  } else if (act === 'serves') { settings.serves = Number(b.dataset.v); save(LS.settings, settings); routeKeep(); }
+  else if (act === 'mode') { saveDay({ mode: b.dataset.v, surf: b.dataset.v === 'shift' ? false : dayState().surf }); routeKeep(); }
   else if (act === 'shift') { saveDay({ mode: 'shift', shift: b.dataset.v, surf: false }); routeKeep(); }
   else if (act === 'surf') { saveDay({ mode: 'off', surf: b.dataset.v === '1' }); routeKeep(); }
   else if (act === 'posture') { saveDay({ posture: !dayState().posture }); routeKeep(); }

@@ -57,9 +57,21 @@ t('food meals are Brekky, Lunch, Dinner with three options each', () => {
   assert.ok(!/kcal|protein_g|macros?/i.test(blob));
 });
 
+t('portion multiplier scales kitchen quantities cleanly', () => {
+  const scale = g('scaleKitchen');
+  const M = g('MEAL_IDEAS');
+  assert.strictEqual(scale('200 g extra-lean beef mince + 1 cup cooked rice', 2), '400 g extra-lean beef mince + 2 cups cooked rice');
+  assert.strictEqual(scale(M.m1.ideas[0].detail, 2), '6 eggs + 4 slices sourdough + 2 big handfuls spinach/tomatoes + 2 kiwis or oranges.');
+  assert.strictEqual(scale('cucumber, leafy greens and ¼ avocado.', 2), 'cucumber, leafy greens and ½ avocado.');
+  assert.strictEqual(scale('cucumber, leafy greens and ¼ avocado.', 3), 'cucumber, leafy greens and ¾ avocado.');
+  assert.strictEqual(scale('cucumber, leafy greens and ¼ avocado.', 4), 'cucumber, leafy greens and 1 avocado.');
+  assert.strictEqual(scale('200–220 g lean rump or sirloin', 3), '600–660 g lean rump or sirloin');
+  assert.ok(!/\d\.\d{3,}/.test(scale(M.m2.ideas[2].detail, 3)));
+});
+
 t('service worker cache is the simplified build', () => {
   const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
-  assert.ok(sw.indexOf("baki-v40-portions") !== -1);
+  assert.ok(sw.indexOf("baki-v41-serves") !== -1);
   assert.ok(sw.indexOf('./data.js') !== -1);
   assert.ok(sw.indexOf('./food-plan.js') === -1);
   assert.ok(sw.indexOf('./food-log.js') === -1);

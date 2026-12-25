@@ -103,7 +103,7 @@ const MEAL_IDEAS = {
   m1: {
     label: 'Brekky',
     ideas: [
-      { name: 'Eggs, Sourdough & Fruit', detail: '3 eggs + 2 slices sourdough + big handful spinach/tomatoes + 1 kiwi or orange.' },
+      { name: 'Eggs, Sourdough & Fruit', detail: '3 eggs + 2 slices sourdough + 1 big handful spinach/tomatoes + 1 kiwi or orange.' },
       { name: 'Greek Yoghurt Bowl', detail: '250 g thick Greek yoghurt + 1 cup mixed berries + 1 tbsp pumpkin/chia seeds + cinnamon + light drizzle honey.' },
       { name: 'Lean Beef & Egg Scramble', detail: '150 g extra-lean beef mince + 2 eggs + spinach and herbs.' }
     ]
@@ -114,7 +114,7 @@ const MEAL_IDEAS = {
     ideas: [
       { name: 'Lean Beef Mince & Rice Bowl', detail: '200 g extra-lean beef mince + 1 cup cooked rice + 2 cups broccoli/greens and capsicum + herbs/spices.' },
       { name: 'Chicken, Potato & Greens', detail: '200 g chicken breast or thigh + 2 medium potatoes or sweet potato + 2 cups greens + olive oil and lemon.' },
-      { name: 'Salmon or Tuna Bowl', detail: '180 g salmon, or a large tin of salmon or tuna, + 1 cup cooked rice + cucumber, leafy greens and ¼ avocado.' }
+      { name: 'Salmon or Tuna Bowl', detail: '180 g salmon, or 1 large tin of salmon or tuna, + 1 cup cooked rice + cucumber, leafy greens and ¼ avocado.' }
     ]
   },
   m3: {
@@ -133,10 +133,39 @@ const MEAL_IDEAS = {
       { name: 'Greek yoghurt', detail: '150 g Greek yoghurt.' },
       { name: 'Beef biltong or jerky', detail: '30–40 g clean beef biltong.' },
       { name: 'Sardines or tuna', detail: '1 small tin.' },
-      { name: 'Raw almonds or macadamias', detail: 'Small handful (20–25 g).' }
+      { name: 'Raw almonds or macadamias', detail: '1 small handful (20–25 g).' }
     ]
   }
 };
+
+function formatKitchenQty(n) {
+  const q = Math.round(Number(n) * 4) / 4;
+  const whole = Math.floor(q + 1e-9);
+  const frac = Math.round((q - whole) * 4);
+  const mark = ['', '¼', '½', '¾'][frac] || '';
+  if (!mark) return String(whole);
+  return (whole ? String(whole) : '') + mark;
+}
+function scaleKitchen(text, mult) {
+  const m = [1, 2, 3, 4].includes(Number(mult)) ? Number(mult) : 1;
+  if (m === 1) return text;
+  let out = String(text);
+  out = out.replace(/(\d+(?:\.\d+)?)(?:–(\d+(?:\.\d+)?))?|[¼½¾]/g, (all, a, b) => {
+    if (all === '¼' || all === '½' || all === '¾') return formatKitchenQty(({ '¼': 0.25, '½': 0.5, '¾': 0.75 }[all]) * m);
+    if (b) return formatKitchenQty(Number(a) * m) + '–' + formatKitchenQty(Number(b) * m);
+    return formatKitchenQty(Number(a) * m);
+  });
+  const many = '(?:[2-9]|\\d{2,})(?:–(?:[2-9]|\\d{2,}))?';
+  out = out.replace(new RegExp('\\b(' + many + ') cup\\b', 'g'), '$1 cups');
+  out = out.replace(new RegExp('\\b(' + many + ') egg\\b', 'g'), '$1 eggs');
+  out = out.replace(new RegExp('\\b(' + many + ') slice\\b', 'g'), '$1 slices');
+  out = out.replace(new RegExp('\\b(' + many + ') (large |small )?tin\\b', 'g'), '$1 $2tins');
+  out = out.replace(new RegExp('\\b(' + many + ') piece\\b', 'g'), '$1 pieces');
+  out = out.replace(new RegExp('\\b(' + many + ') (big |small )?handful\\b', 'g'), '$1 $2handfuls');
+  out = out.replace(new RegExp('\\b(' + many + ') kiwi or orange\\b', 'g'), '$1 kiwis or oranges');
+  out = out.replace(new RegExp('\\b(' + many + ') avocado\\b', 'g'), '$1 avocados');
+  return out.replace(/\s+/g, ' ').trim();
+}
 
 const DAY_OFF_FOOD = {
   title: 'Day off',

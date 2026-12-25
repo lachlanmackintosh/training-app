@@ -271,7 +271,7 @@ details.card.fold>summary{min-height:52px}
   color:var(--text);font-size:15px;font-weight:700;cursor:pointer;
 }
 .seg button.on{background:var(--accent);color:var(--accent-ink)}
-.seg.three{margin-top:8px}
+.seg.three,.seg.four{margin-top:8px}
 .modebar{margin:14px 0 4px}
 .toast{
   position:fixed;left:50%;transform:translateX(-50%);
