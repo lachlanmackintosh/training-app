@@ -210,6 +210,7 @@ details.card.fold>summary{min-height:52px}
   width:52px;height:52px;border-radius:16px;border:1.5px solid rgba(242,246,248,.28);
   background:var(--field);color:transparent;font-size:26px;font-weight:800;
   display:flex;align-items:center;justify-content:center;align-self:center;cursor:pointer;
+  font-variant-emoji:text;
 }
 .setrow.done .tick{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .setrow.done input{border-color:var(--accent-line);color:#bff3fb}
@@ -226,7 +227,8 @@ details.card.fold>summary{min-height:52px}
 .timer-bar{height:4px;background:rgba(242,246,248,.1);border-radius:999px;overflow:hidden;margin-bottom:8px}
 #timer-fill{height:100%;background:var(--accent);width:100%;transition:width .25s linear}
 .timer-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.timer-label{font-size:13px;color:var(--muted);max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.timer-label{font-size:13px;color:var(--muted);max-width:42vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.timer-btns .btn{white-space:nowrap;padding:10px 12px;min-width:52px}
 .timer-time{font-size:46px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.04em;line-height:1}
 .timer-btns{display:flex;gap:6px}
 .hidden{display:none!important}

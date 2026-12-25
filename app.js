@@ -190,7 +190,7 @@ function postureTick(st) {
   return `<div class="card nightcard${st.posture ? ' done' : ''}"><div class="row between"><div><b class="kicker">Optional · ${esc(POSTURE.mins)}</b>
     <div class="cardtitle" style="margin-top:4px">${esc(POSTURE.title)}</div>
     <div class="muted small">Prone cobra + thoracic foam roll.</div></div>
-    <button class="tick nighttick" data-act="posture" aria-pressed="${st.posture}" aria-label="${st.posture ? 'Done. Tap to undo' : 'Mark posture reset done'}">✓</button></div>
+    <button class="tick nighttick" data-act="posture" aria-pressed="${st.posture}" aria-label="${st.posture ? 'Done. Tap to undo' : 'Mark posture reset done'}">✓︎</button></div>
     <a class="textlink" href="#/more/posture">How to</a></div>`;
 }
 
@@ -234,7 +234,7 @@ function renderTrain() {
       <a class="btn" style="margin-top:12px" href="#/workout/${n}">Open ${esc(p.title)}</a></div>`;
   }).join('');
   view().innerHTML = `<h1>Train</h1>
-    <div class="subt">Rotating full-body programme. Machines and cables. About 35–45 min.</div>
+    <div class="subt">Rotating full-body programme. Machine- and cable-heavy. About 35–45 min.</div>
     ${st.mode === 'shift' ? '<div class="note">You’re on a shift today. Log a session only if you actually trained.</div>' : ''}
     ${cards}`;
 }
@@ -265,7 +265,7 @@ function exerciseCard(ex, ds) {
         <label class="fld"><input type="number" inputmode="decimal" step="any" min="0" data-m="${esc(m)}" data-f="kg" value="${esc(kgV)}" placeholder="${esc(kgPh)}" aria-label="${esc(m)} set ${s + 1} weight"><span>kg</span></label>
         <label class="fld"><input type="number" inputmode="numeric" step="1" min="0" data-m="${esc(m)}" data-f="r" value="${esc(rV)}" placeholder="${esc(rPh)}" aria-label="${esc(m)} set ${s + 1} ${unitLabel(m)}"><span>${unitLabel(m)}</span></label></div>`;
     }
-    rows += `</div><button class="tick" data-act="tick" aria-label="Mark set ${s + 1} done">✓</button></div>`;
+    rows += `</div><button class="tick" data-act="tick" aria-label="Mark set ${s + 1} done">✓︎</button></div>`;
   }
   const doneAll = countDoneSets(ex, ds) === t.sets;
   return `<section class="ex${doneAll ? ' complete' : ''}" id="ex-${ex.id}">
@@ -291,7 +291,7 @@ function renderWorkout(n) {
   const p = sessionOf(Number(n)); if (!SESSIONS[n]) return go('#/train');
   const ds = todayStr();
   view().innerHTML = `<div class="topbar"><a class="back" href="#/train" aria-label="Back">‹</a><div style="flex:1"><div class="muted small">About 35–45 min</div><h1 style="font-size:22px;margin:0">${esc(p.title)}</h1><div class="subt">${esc(p.focus)}</div></div></div>
-    <div class="note">Push close to failure, control the lowering, breathe and sip water between sets.</div>
+    <div class="note">Six exercises. Log each set, rest, then finish to move the rotation on.</div>
     ${p.exercises.map(ex => exerciseCard(ex, ds)).join('')}
     <button class="btn" style="margin-top:16px" data-act="finish" data-v="${p.n}">Finish ${esc(p.title)}</button>
     <p class="muted small" style="text-align:center">Every ticked set is saved on this phone straight away. Finishing moves the rotation on.</p>`;
