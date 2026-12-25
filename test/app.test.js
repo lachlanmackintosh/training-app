@@ -77,7 +77,7 @@ t('portion multiplier scales kitchen quantities cleanly', () => {
 
 t('service worker cache is the simplified build', () => {
   const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
-  assert.ok(sw.indexOf("baki-v43-polish") !== -1);
+  assert.ok(sw.indexOf("baki-v44-empty-tick") !== -1);
   assert.ok(sw.indexOf('./img/Leg_Extension/0.svg') !== -1);
   assert.ok(sw.indexOf('./data.js') !== -1);
   assert.ok(sw.indexOf('./food-plan.js') === -1);

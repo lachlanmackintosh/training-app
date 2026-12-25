@@ -214,6 +214,7 @@ details.card.fold>summary{min-height:52px}
 }
 .setrow.done .tick{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .setrow.done input{border-color:var(--accent-line);color:#bff3fb}
+.setrow.done input:placeholder-shown::placeholder{color:transparent}
 .hist-link{display:inline-block;margin-top:8px;font-size:14px;font-weight:700;min-height:36px;line-height:36px;margin-right:14px;text-decoration:none}
 
 /* timer */
