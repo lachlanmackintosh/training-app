@@ -9,6 +9,8 @@ Mobile-first offline app for Lachlan: rotating machine gym sessions, mobility, s
 
 Workout logs stay in `lockie.log.v1` on the phone, so older set history still shows in More → History.
 
+Each Train and Mobility exercise has a Demo button. The YouTube player loads only after that tap, with an Open in YouTube fallback.
+
 On iPhone: open in Safari → Share → Add to Home Screen, then launch from the icon.
 
 ```bash

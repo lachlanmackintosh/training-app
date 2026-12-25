@@ -75,9 +75,54 @@ t('portion multiplier scales kitchen quantities cleanly', () => {
   assert.ok(/1 kg thick Greek yoghurt/.test(scale(M.m1.ideas[1].detail, 4)));
 });
 
+t('every Train and Mobility exercise has a YouTube demo id', () => {
+  const V = g('VIDEO');
+  const idOk = id => typeof id === 'string' && /^[\w-]{11}$/.test(id);
+  const seen = [];
+  const check = (name) => {
+    const v = V[name];
+    assert.ok(v, 'missing demo for ' + name);
+    assert.ok(idOk(v.id), name + ' id ' + (v && v.id));
+    assert.ok(v.title && v.ch, name + ' needs title and channel');
+    seen.push(name);
+    for (const alt of v.alts || []) check(alt);
+  };
+  for (const m of Object.keys(g('MOV'))) check(m);
+  for (const n of [1, 2, 3]) {
+    for (const ex of g('SESSIONS')[n].exercises) {
+      for (const m of ex.parts) assert.ok(V[m] && idOk(V[m].id), ex.id + ' ' + m);
+    }
+  }
+  for (const m of Object.keys(g('MOB'))) check(m);
+  for (const mo of Object.values(g('MOBILITY'))) {
+    for (const mv of mo.moves) assert.ok(V[mv[0]] && idOk(V[mv[0]].id), mv[0]);
+  }
+  check('Prone cobra hold');
+  check('Foam roller T-spine extension');
+  check('Long foam roller chest opener');
+  assert.ok(V['Leg Press or Hack Squat'].alts.includes('Hack Squat'));
+  assert.ok(V['Leg Press or Split Squat'].alts.includes('Split Squat'));
+  assert.ok(V['Trap Bar Deadlift'].alts.includes('45° Back Extension'));
+  assert.ok(V['Trap Bar Deadlift'].alts.includes('Machine RDL'));
+  assert.ok(seen.length >= 50, 'expected full demo coverage, got ' + seen.length);
+});
+
+t('demo player stays lazy and uses nocookie embeds', () => {
+  const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  assert.ok(app.includes('youtube-nocookie.com/embed/'));
+  assert.ok(app.includes('rel=0&playsinline=1'));
+  assert.ok(app.includes('Open in YouTube') || html.includes('Open in YouTube'));
+  assert.ok(html.includes('id="demo"'));
+  assert.ok(html.includes('target="_blank"'));
+  assert.ok(!/<iframe[\s\S]*youtube/i.test(html));
+  assert.ok(!/exerciseCard[\s\S]*<iframe/.test(app));
+  assert.ok(app.includes('data-act="demo"') || app.includes("data-act=\"demo\"") || app.includes("act === 'demo'"));
+});
+
 t('service worker cache is the simplified build', () => {
   const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
-  assert.ok(sw.indexOf("baki-v44-empty-tick") !== -1);
+  assert.ok(sw.indexOf("baki-v45-demo-videos") !== -1);
   assert.ok(sw.indexOf('./img/Leg_Extension/0.svg') !== -1);
   assert.ok(sw.indexOf('./data.js') !== -1);
   assert.ok(sw.indexOf('./food-plan.js') === -1);

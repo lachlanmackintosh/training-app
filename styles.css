@@ -271,6 +271,7 @@ details.card.fold>summary{min-height:52px}
   flex:1;min-height:46px;border-radius:12px;border:0;background:transparent;
   color:var(--text);font-size:15px;font-weight:700;cursor:pointer;
 }
+#demo-alts button{font-size:13px;padding:0 6px;line-height:1.2}
 .seg button.on{background:var(--accent);color:var(--accent-ink)}
 .seg.three,.seg.four{margin-top:8px}
 .modebar{margin:14px 0 4px}
@@ -601,5 +602,24 @@ body.sheet-on{overflow:hidden}
 .mealopt:first-of-type{border-top:0;margin-top:8px}
 .mealopt b{display:block;font-size:16px;letter-spacing:-.01em}
 .nightcard.done .nighttick{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+
+.demorow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.demobtn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:44px;padding:8px 14px;border-radius:999px;border:0;
+  background:var(--accent-soft);color:var(--accent);
+  font-size:14px;font-weight:700;letter-spacing:-.01em;cursor:pointer;
+}
+.demobtn .di{width:16px;height:16px;display:block}
+.moblist .demorow{margin-top:8px}
+.demo-sheet .sheet-t{margin:0}
+.demo-player{
+  position:relative;width:100%;aspect-ratio:16/9;
+  background:#070b0d;border-radius:16px;overflow:hidden;margin:12px 0;
+}
+.demo-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.demo-sheet .btn{margin-top:12px}
+#demo-alts{margin-top:12px}
+#demo.sheet-wrap{background:rgba(4,8,10,.62)}
 
 .stag{display:block;font-size:.75em;font-weight:600;margin:1px 0}.stag.in{color:#3a9a6a}.stag.out{color:#8a8a8a}.stag.frozen{color:#4a7fb5}
