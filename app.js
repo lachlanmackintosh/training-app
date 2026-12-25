@@ -363,12 +363,12 @@ function renderFood() {
   view().innerHTML = `<h1>Food</h1>
     <div class="subt">Plain meals. No tracking.</div>
     ${modeToggle(st)}
+    ${portionToggle()}
     ${timing}
     <div class="card"><b class="kicker">Hydration and caffeine</b><ul class="bul">${hydro.map(x => `<li>${esc(x)}</li>`).join('')}<li>Pack meals before a shift.</li></ul></div>
     ${mealChecks(st)}
     ${basicsChecks(st)}
     <h2>Meal ideas and swaps</h2>
-    ${portionToggle()}
     ${mealIdeasHtml()}
     <div class="card"><b class="kicker">Keep it simple</b><ul class="bul">${FOOD_CUES.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
 }

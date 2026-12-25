@@ -146,9 +146,15 @@ function formatKitchenQty(n) {
   if (!mark) return String(whole);
   return (whole ? String(whole) : '') + mark;
 }
+function formatKitchenGrams(text) {
+  return String(text).replace(/\b(\d{4,}) g\b/g, (_, g) => {
+    const n = Number(g);
+    return n % 1000 === 0 ? (n / 1000) + ' kg' : g + ' g';
+  });
+}
 function scaleKitchen(text, mult) {
   const m = [1, 2, 3, 4].includes(Number(mult)) ? Number(mult) : 1;
-  if (m === 1) return text;
+  if (m === 1) return formatKitchenGrams(text);
   let out = String(text);
   out = out.replace(/(\d+(?:\.\d+)?)(?:–(\d+(?:\.\d+)?))?|[¼½¾]/g, (all, a, b) => {
     if (all === '¼' || all === '½' || all === '¾') return formatKitchenQty(({ '¼': 0.25, '½': 0.5, '¾': 0.75 }[all]) * m);
@@ -166,7 +172,7 @@ function scaleKitchen(text, mult) {
   out = out.replace(new RegExp('\\b(' + many + ') avocado\\b', 'g'), '$1 avocados');
   out = out.replace(/\bsweet potato\b/g, 'sweet potatoes');
   out = out.replace(/\b1 sweet potatoes\b/g, '1 sweet potato');
-  return out.replace(/\s+/g, ' ').trim();
+  return formatKitchenGrams(out.replace(/\s+/g, ' ').trim());
 }
 
 const DAY_OFF_FOOD = {
