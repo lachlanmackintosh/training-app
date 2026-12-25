@@ -256,7 +256,7 @@ const MOB = {
   'Marches': { cue: 'Crisp high-knee marches with opposite arm drive to wake up the hips and coordination.' },
   'Ballet Squats': { cue: 'Wide-stance smooth squats opening groin, hips and ankles. Steady breath.' },
   'Horse Stance': { cue: 'Grounded wide isometric hold. Tall spine, slow nasal breaths.' },
-  'Morning Slaps (Upper Body Tapping)': { cue: 'Brisk open-palm slaps and tapping across chest, shoulders, arms, ribs and lower back to wake up blood flow and energy.' }
+  'Body Slaps / Tapping': { cue: 'Brisk open-palm slaps and tapping across chest, shoulders, arms, ribs and lower back to wake up blood flow and energy.' }
 };
 
 const MOBILITY = {
@@ -267,7 +267,7 @@ const MOBILITY = {
   flow: { name: 'Full-body flow', mins: 'about 15 min', moves: [['Cat-cow', 60], ['Inchworm', 60], ["World's greatest stretch", 120, 'sides'], ['Downward dog', 60], ['90/90 hip switch', 90], ['Thread the needle', 90, 'sides'], ['Deep squat hold', 90], ['Shoulder CARs', 90, 'sides'], ['Hip CARs', 90, 'sides'], ['Wall angel', 60], ['Semi-supine rest', 90]] },
   ankles: { name: 'Ankles + squat depth', mins: 'about 12 min', moves: [['Ankle CARs', 90, 'sides'], ['Knee-to-wall ankle mobilisation', 120, 'sides'], ['Goblet squat pry', 120], ['Deep squat hold', 120], ['Frog stretch', 90], ['Couch stretch', 90, 'sides'], ['Foam roller T-spine extension', 60], ['Semi-supine rest', 90]] },
   recover: { name: 'Recovery flow', mins: 'about 12 min', moves: [['Crocodile breathing', 90], ['Cat-cow', 60], ["Child's pose", 90], ['Sphinx pose', 60], ['Supine twist', 120, 'sides'], ['Happy baby', 60], ['Pigeon stretch', 120, 'sides'], ['Strap hamstring stretch', 90, 'sides'], ['Semi-supine rest', 180]] },
-  holland: { name: 'Mike Holland Morning Routine', mins: '13 min', daily: true, follow: 'Mike Holland Morning Routine', moves: [['Lymphatic Hops', 60], ['Body Waves', 60], ['Arm Swings', 60], ['Trunk Twists', 60], ['Dead Arms', 60], ['Golf Swings', 60], ['Marches', 60], ['Ballet Squats', 60], ['Horse Stance', 60], ['Morning Slaps (Upper Body Tapping)', 180]] }
+  holland: { name: 'Morning Slaps', mins: '13 min', sub: "Mike Holland's full 13-min routine · lymphatic hops, mobility & slaps", daily: true, follow: 'Morning Slaps follow-along', moves: [['Lymphatic Hops', 60], ['Body Waves', 60], ['Arm Swings', 60], ['Trunk Twists', 60], ['Dead Arms', 60], ['Golf Swings', 60], ['Marches', 60], ['Ballet Squats', 60], ['Horse Stance', 60], ['Body Slaps / Tapping', 180]] }
 };
 const MOB_ORDER = ['holland', 'surf', 'hips', 'shoulders', 'hams', 'flow', 'ankles', 'recover'];
 const NIGHTLY = { title: 'Foam roll before bed', mins: '5+ min', cue: MOB['Long foam roller chest opener'].cue };
@@ -357,7 +357,7 @@ const VIDEO = {
   'Slow pop-up': { id: 'k-AkoZP8MKw', title: 'How to Practice you Take Offs at home | How to Surf | The Standard Pop Up and more.', ch: 'Barefoot Surf' },
   'Prone cobra hold': { id: '5YHUiyDcBjE', title: 'Prone Cobra Exercise', ch: 'Sevrin Baker' },
   'Long foam roller chest opener': { id: 'zB3LbbtJMcU', start: 66, title: 'The 10 minute foam roller spinal stretch | Feat. Tim Keeley | No.54 | Physio REHAB', ch: 'Physio REHAB' },
-  'Mike Holland Morning Routine': { id: '2cGkDnj7b6g', start: 0, title: 'MIND BODY ENERGY MOVEMENTS (FLOW 2 WITH TAPPING 3 MIN)', ch: 'Michael Holland' },
+  'Morning Slaps follow-along': { id: '2cGkDnj7b6g', start: 0, title: 'MIND BODY ENERGY MOVEMENTS (FLOW 2 WITH TAPPING 3 MIN)', ch: 'Michael Holland' },
   'Lymphatic Hops': { id: '2cGkDnj7b6g', start: 27, title: 'MIND BODY ENERGY MOVEMENTS (FLOW 2 WITH TAPPING 3 MIN)', ch: 'Michael Holland' },
   'Body Waves': { id: '2cGkDnj7b6g', start: 94, title: 'MIND BODY ENERGY MOVEMENTS (FLOW 2 WITH TAPPING 3 MIN)', ch: 'Michael Holland' },
   'Arm Swings': { id: '2cGkDnj7b6g', start: 158, title: 'MIND BODY ENERGY MOVEMENTS (FLOW 2 WITH TAPPING 3 MIN)', ch: 'Michael Holland' },
@@ -367,5 +367,5 @@ const VIDEO = {
   'Marches': { id: '2cGkDnj7b6g', start: 415, title: 'MIND BODY ENERGY MOVEMENTS (FLOW 2 WITH TAPPING 3 MIN)', ch: 'Michael Holland' },
   'Ballet Squats': { id: '2cGkDnj7b6g', start: 478, title: 'MIND BODY ENERGY MOVEMENTS (FLOW 2 WITH TAPPING 3 MIN)', ch: 'Michael Holland' },
   'Horse Stance': { id: '2cGkDnj7b6g', start: 543, title: 'MIND BODY ENERGY MOVEMENTS (FLOW 2 WITH TAPPING 3 MIN)', ch: 'Michael Holland' },
-  'Morning Slaps (Upper Body Tapping)': { id: '2cGkDnj7b6g', start: 609, title: 'MIND BODY ENERGY MOVEMENTS (FLOW 2 WITH TAPPING 3 MIN)', ch: 'Michael Holland' }
+  'Body Slaps / Tapping': { id: '2cGkDnj7b6g', start: 609, title: 'MIND BODY ENERGY MOVEMENTS (FLOW 2 WITH TAPPING 3 MIN)', ch: 'Michael Holland' }
 };

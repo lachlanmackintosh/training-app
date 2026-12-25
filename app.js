@@ -277,9 +277,9 @@ function hollandTick() {
   const mo = MOBILITY.holland;
   return `<div class="card hero"><b class="kicker">Morning · ${esc(mo.mins)}</b>
     <div class="cardtitle" style="margin-top:4px">${esc(mo.name)}</div>
-    <div class="muted small">Nine one-minute moves, then 3 min Morning Slaps. Handy on a busy shift morning.</div>
-    <a class="btn" style="margin-top:14px" href="#/mobility/holland">Start morning routine</a>
-    <div class="demorow">${demoBtn(mo.follow, 'Full Follow-Along Video')}${demoBtn('Morning Slaps (Upper Body Tapping)', 'Morning Slaps')}</div></div>`;
+    <div class="muted small">${esc(mo.sub)}</div>
+    <a class="btn" style="margin-top:14px" href="#/mobility/holland">Start Morning Slaps</a>
+    <div class="demorow">${demoBtn(mo.follow, 'Full Follow-Along Video')}${demoBtn('Body Slaps / Tapping', 'Body Slaps')}</div></div>`;
 }
 function nightlyTick(ds) {
   const on = nightlyDone(ds);
@@ -460,8 +460,8 @@ function renderMobility(key) {
     const mo = MOBILITY[key]; if (!mo) return go('#/mobility');
     if (key === 'holland') {
       const done = dayState().holland;
-      view().innerHTML = `<div class="topbar"><a class="back" href="#/mobility" aria-label="Back">‹</a><div style="flex:1"><h1 style="font-size:22px;margin:0">${esc(mo.name)}</h1><div class="subt">${esc(mo.mins)} · 9 moves + Morning Slaps</div></div></div>
-        <div class="note">One minute each, then 3 min Morning Slaps. Stay loose, breathe, and follow Mike Holland’s video.</div>
+      view().innerHTML = `<div class="topbar"><a class="back" href="#/mobility" aria-label="Back">‹</a><div style="flex:1"><h1 style="font-size:22px;margin:0">${esc(mo.name)}</h1><div class="subt">${esc(mo.sub)}</div></div></div>
+        <div class="note">One minute each, then 3 min body slaps and tapping. Stay loose, breathe, and follow Mike Holland’s video.</div>
         <button type="button" class="btn" data-act="demo" data-v="${esc(mo.follow)}">${PLAY_ICON}Full Follow-Along Video</button>
         <div class="card"><ol class="moblist hollandlist">${mo.moves.map(x => hollandMove(x, done)).join('')}</ol></div>`;
       return;

@@ -39,7 +39,9 @@ t('mobility keeps surf, hips, shoulders and recovery without neck work', () => {
   const M = g('MOBILITY');
   assert.ok(M.surf && M.hips && M.shoulders && M.recover && M.holland);
   assert.strictEqual(M.holland.moves.length, 10);
-  assert.strictEqual(M.holland.moves[9][0], 'Morning Slaps (Upper Body Tapping)');
+  assert.strictEqual(M.holland.name, 'Morning Slaps');
+  assert.ok(/Mike Holland's full 13-min routine/.test(M.holland.sub));
+  assert.strictEqual(M.holland.moves[9][0], 'Body Slaps / Tapping');
   assert.strictEqual(M.holland.moves[9][1], 180);
   assert.ok(!M.thu);
   const names = Object.values(M).flatMap(s => s.moves.map(x => x[0])).join(' ');
@@ -103,13 +105,13 @@ t('every Train and Mobility exercise has a YouTube demo id', () => {
   check('Prone cobra hold');
   check('Foam roller T-spine extension');
   check('Long foam roller chest opener');
-  check('Mike Holland Morning Routine');
-  check('Morning Slaps (Upper Body Tapping)');
-  assert.strictEqual(V['Mike Holland Morning Routine'].id, '2cGkDnj7b6g');
-  assert.strictEqual(V['Mike Holland Morning Routine'].start, 0);
+  check('Morning Slaps follow-along');
+  check('Body Slaps / Tapping');
+  assert.strictEqual(V['Morning Slaps follow-along'].id, '2cGkDnj7b6g');
+  assert.strictEqual(V['Morning Slaps follow-along'].start, 0);
   assert.strictEqual(V['Lymphatic Hops'].start, 27);
-  assert.strictEqual(V['Morning Slaps (Upper Body Tapping)'].id, '2cGkDnj7b6g');
-  assert.strictEqual(V['Morning Slaps (Upper Body Tapping)'].start, 609);
+  assert.strictEqual(V['Body Slaps / Tapping'].id, '2cGkDnj7b6g');
+  assert.strictEqual(V['Body Slaps / Tapping'].start, 609);
   assert.ok(V['Leg Press or Hack Squat'].alts.includes('Hack Squat'));
   assert.ok(V['Leg Press or Split Squat'].alts.includes('Split Squat'));
   assert.ok(V['Trap Bar Deadlift'].alts.includes('45° Back Extension'));
@@ -135,7 +137,7 @@ t('demo player stays lazy and uses nocookie embeds', () => {
 
 t('service worker cache is the simplified build', () => {
   const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
-  assert.ok(sw.indexOf("baki-v46-holland-morning") !== -1);
+  assert.ok(sw.indexOf("baki-v47-morning-slaps") !== -1);
   assert.ok(sw.indexOf('./img/Leg_Extension/0.svg') !== -1);
   assert.ok(sw.indexOf('./data.js') !== -1);
   assert.ok(sw.indexOf('./food-plan.js') === -1);
