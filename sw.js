@@ -1,5 +1,5 @@
 /* Offline cache for Lockie Training */
-const CACHE = 'baki-v42-tidy';
+const CACHE = 'baki-v43-polish';
 const FILES = [
   "./",
   "./app.js",
@@ -22,6 +22,7 @@ const FILES = [
   "./img/Goblet_Squat/0.jpg",
   "./img/Inchworm/0.jpg",
   "./img/Kneeling_Hip_Flexor/0.jpg",
+  "./img/Leg_Extension/0.svg",
   "./img/Leg_Press/0.jpg",
   "./img/Leverage_Iso_Row/0.jpg",
   "./img/LICENSE-free-exercise-db.md",

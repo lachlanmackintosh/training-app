@@ -273,7 +273,7 @@ function renderTrain() {
 
 function stillHtml(m) {
   const mv = MOV[m];
-  if (mv && mv.img) return `<div class="part"><div class="demo"><img src="img/${mv.img}/0.jpg" alt="${esc(m)}" loading="lazy"></div><p class="cue">${esc(mv.cue)}</p></div>`;
+  if (mv && mv.img) return `<div class="part"><div class="demo"><img src="img/${mv.img}/${mv.imgFile || '0.jpg'}" alt="${esc(m)}" loading="lazy"></div><p class="cue">${esc(mv.cue)}</p></div>`;
   return `<p class="cue">${esc((mv && mv.cue) || '')}</p>`;
 }
 
@@ -323,7 +323,7 @@ function renderWorkout(n) {
   const p = sessionOf(Number(n)); if (!SESSIONS[n]) return go('#/train');
   const ds = todayStr();
   view().innerHTML = `<div class="topbar"><a class="back" href="#/train" aria-label="Back">‹</a><div style="flex:1"><div class="muted small">About 35–45 min</div><h1 style="font-size:22px;margin:0">${esc(p.title)}</h1><div class="subt">${esc(p.focus)}</div></div></div>
-    <div class="note">Six exercises. Log each set, rest, then finish to move the rotation on.</div>
+    <div class="note">Six exercises. Drive the lift strongly, control the lowering. Breathe, sip water, no phone scrolling between sets.</div>
     ${p.exercises.map(ex => exerciseCard(ex, ds)).join('')}
     <button class="btn" style="margin-top:16px" data-act="finish" data-v="${p.n}">Finish ${esc(p.title)}</button>
     <p class="muted small" style="text-align:center">Every ticked set is saved on this phone straight away. Finishing moves the rotation on.</p>`;
@@ -525,7 +525,6 @@ document.addEventListener('click', e => {
       log = log.filter(x => !(x.d === ds && x.s === s && parts.includes(x.m))); saveLog(); row.classList.remove('done');
       $('#ex-' + ex.id).classList.remove('complete'); return;
     }
-    for (const inp of row.querySelectorAll('input[data-f]')) if (inp.value === '' && inp.placeholder && !isNaN(Number(inp.placeholder))) inp.value = inp.placeholder;
     for (const m of parts) {
       const kgI = row.querySelector(`input[data-m="${CSS.escape(m)}"][data-f="kg"]`), rI = row.querySelector(`input[data-m="${CSS.escape(m)}"][data-f="r"]`);
       const entry = { d: ds, m, s, kg: kgI.value === '' ? null : Number(kgI.value), r: rI.value === '' ? null : Number(rI.value), session: Number(view().dataset.session) || null, t: Date.now() };

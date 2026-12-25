@@ -10,24 +10,24 @@ const APP_HEADING = 'Lockie';
 const INDUCTION = { start: '2027-01-11', end: '2027-02-19', label: 'QAS induction · Mon–Fri, 6 weeks from 11 Jan 2027' };
 
 const MOV = {
-  'Leg Press or Hack Squat': { img: 'Leg_Press', cue: 'Feet planted, lower until the knees are near 90° without the lower back lifting. Push close to failure, control the lowering, breathe and sip water between sets.', lower: true },
-  'Chest-Supported Machine Row': { img: 'Leverage_Iso_Row', cue: 'Chest on the pad, pull the handles back and squeeze the shoulder blades. Push close to failure, control the lowering, breathe and sip water between sets.' },
-  'Machine Incline Press': { img: 'Barbell_Incline_Bench_Press_-_Medium_Grip', cue: 'Shoulder blades pinned, lower to the upper chest, press up. Push close to failure, control the lowering, breathe and sip water between sets.' },
-  'Seated Leg Curl': { img: 'Lying_Hamstring', cue: 'Pad just above the heels, curl all the way, lower slowly. Push close to failure, control the lowering, breathe and sip water between sets.', lower: true },
-  'Lat Pulldown': { img: 'Wide-Grip_Lat_Pulldown', cue: 'Chest up, pull the bar to the upper chest by driving the elbows down. Push close to failure, control the lowering, breathe and sip water between sets.', aliases: ['Wide-grip lat pulldown'] },
-  'Cable Lateral Raise': { img: 'Cable_Seated_Lateral_Raise', cue: 'Cable from the low pulley, raise out to shoulder height, lower slowly. Push close to failure, control the lowering, breathe and sip water between sets.', aliases: ['Cable lateral raise'] },
-  'Trap Bar Deadlift': { img: 'Trap_Bar_Deadlift', cue: 'Stand centred, hips down, chest up. Push the floor away and stand tall. Push close to failure, control the lowering, breathe and sip water between sets.', lower: true, aliases: ['Trap bar deadlift', '45° Back Extension', 'Machine RDL'] },
-  'Machine Shoulder Press': { img: 'Dumbbell_Shoulder_Press', cue: 'Back on the pad, press up until the arms are straight, lower under control. Push close to failure, control the lowering, breathe and sip water between sets.' },
-  'Seated Cable Row': { img: 'Seated_Cable_Rows', cue: 'Chest up, pull the handle to the stomach, squeeze, let it stretch forward under control. Push close to failure, control the lowering, breathe and sip water between sets.', aliases: ['Close-grip cable row'] },
-  'Leg Extension': { img: 'Leg_Press', cue: 'Pad on the lower shin, straighten the knees, squeeze, lower slowly. Push close to failure, control the lowering, breathe and sip water between sets.', lower: true },
-  'Machine Chest Press': { img: 'Dumbbell_Bench_Press', cue: 'Shoulder blades pinned, press the handles forward, lower to chest level. Push close to failure, control the lowering, breathe and sip water between sets.' },
-  'Cable Crunch': { img: 'Cable_Crunch', cue: 'Kneel, rope by the head. Crunch the ribs down to the hips; hips stay still. Push close to failure, control the lowering, breathe and sip water between sets.', aliases: ['Cable crunch'] },
-  'Pull-Ups': { img: 'Pullups', cue: 'Start from a hang, drive the elbows down until the chin clears the bar. Use the assisted machine if needed. Push close to failure, control the lowering, breathe and sip water between sets.', bw: true, aliases: ['Weighted pull-up'] },
-  'Leg Press or Split Squat': { img: 'Split_Squat_with_Dumbbells', cue: 'Leg press, or split squat with the back knee dropping close to the floor. Push close to failure, control the lowering, breathe and sip water between sets.', lower: true },
-  'Face Pull': { img: 'Face_Pull', cue: 'Rope at face height, pull to the eyes with elbows high and thumbs back. Push close to failure, control the lowering, breathe and sip water between sets.', aliases: ['Face pull'] },
-  'Cable Curl': { img: 'Cable_Hammer_Curls_-_Rope_Attachment', cue: 'Elbows by the sides, curl up, squeeze, lower slowly. Push close to failure, control the lowering, breathe and sip water between sets.' },
-  'Rope Pushdown': { img: 'Triceps_Pushdown_-_Rope_Attachment', cue: 'Elbows pinned, push down and spread the rope at the bottom. Push close to failure, control the lowering, breathe and sip water between sets.', aliases: ['Rope pushdown'] },
-  'Farmer Carry': { img: 'Farmers_Walk', cue: 'Heavy bells, stand tall, shoulders down, short quick strides. Don’t let the weights swing. Breathe and sip water between sets.', lower: true, metric: 'm', aliases: ['Farmer carry'] }
+  'Leg Press or Hack Squat': { img: 'Leg_Press', cue: 'Feet planted, lower until the knees are near 90° without the lower back lifting. Push close to failure, drive the lift strongly, control the lowering. Breathe, sip water, no phone scrolling between sets.', lower: true },
+  'Chest-Supported Machine Row': { img: 'Leverage_Iso_Row', cue: 'Chest on the pad, pull the handles back and squeeze the shoulder blades. Push close to failure, drive the lift strongly, control the lowering. Breathe, sip water, no phone scrolling between sets.' },
+  'Machine Incline Press': { img: 'Barbell_Incline_Bench_Press_-_Medium_Grip', cue: 'Shoulder blades pinned, lower to the upper chest, press up. Push close to failure, drive the lift strongly, control the lowering. Breathe, sip water, no phone scrolling between sets.' },
+  'Seated Leg Curl': { img: 'Lying_Hamstring', cue: 'Pad just above the heels, curl all the way, lower slowly. Push close to failure, drive the lift strongly, control the lowering. Breathe, sip water, no phone scrolling between sets.', lower: true },
+  'Lat Pulldown': { img: 'Wide-Grip_Lat_Pulldown', cue: 'Chest up, pull the bar to the upper chest by driving the elbows down. Push close to failure, drive the lift strongly, control the lowering. Breathe, sip water, no phone scrolling between sets.', aliases: ['Wide-grip lat pulldown'] },
+  'Cable Lateral Raise': { img: 'Cable_Seated_Lateral_Raise', cue: 'Cable from the low pulley, raise out to shoulder height, lower slowly. Push close to failure, drive the lift strongly, control the lowering. Breathe, sip water, no phone scrolling between sets.', aliases: ['Cable lateral raise'] },
+  'Trap Bar Deadlift': { img: 'Trap_Bar_Deadlift', cue: 'Stand centred, hips down, chest up. Push the floor away and stand tall. Push close to failure, drive the lift strongly, control the lowering. Breathe, sip water, no phone scrolling between sets.', lower: true, aliases: ['Trap bar deadlift', '45° Back Extension', 'Machine RDL'] },
+  'Machine Shoulder Press': { img: 'Dumbbell_Shoulder_Press', cue: 'Back on the pad, press up until the arms are straight, lower under control. Push close to failure, drive the lift strongly, control the lowering. Breathe, sip water, no phone scrolling between sets.' },
+  'Seated Cable Row': { img: 'Seated_Cable_Rows', cue: 'Chest up, pull the handle to the stomach, squeeze, let it stretch forward under control. Push close to failure, drive the lift strongly, control the lowering. Breathe, sip water, no phone scrolling between sets.', aliases: ['Close-grip cable row'] },
+  'Leg Extension': { img: 'Leg_Extension', imgFile: '0.svg', cue: 'Pad on the lower shin, straighten the knees, squeeze, lower slowly. Push close to failure, drive the lift strongly, control the lowering. Breathe, sip water, no phone scrolling between sets.', lower: true },
+  'Machine Chest Press': { img: 'Dumbbell_Bench_Press', cue: 'Shoulder blades pinned, press the handles forward, lower to chest level. Push close to failure, drive the lift strongly, control the lowering. Breathe, sip water, no phone scrolling between sets.' },
+  'Cable Crunch': { img: 'Cable_Crunch', cue: 'Kneel, rope by the head. Crunch the ribs down to the hips; hips stay still. Push close to failure, drive the lift strongly, control the lowering. Breathe, sip water, no phone scrolling between sets.', aliases: ['Cable crunch'] },
+  'Pull-Ups': { img: 'Pullups', cue: 'Start from a hang, drive the elbows down until the chin clears the bar. Use the assisted machine if needed. Push close to failure, drive the lift strongly, control the lowering. Breathe, sip water, no phone scrolling between sets.', bw: true, aliases: ['Weighted pull-up'] },
+  'Leg Press or Split Squat': { img: 'Split_Squat_with_Dumbbells', cue: 'Leg press, or split squat with the back knee dropping close to the floor. Push close to failure, drive the lift strongly, control the lowering. Breathe, sip water, no phone scrolling between sets.', lower: true },
+  'Face Pull': { img: 'Face_Pull', cue: 'Rope at face height, pull to the eyes with elbows high and thumbs back. Push close to failure, drive the lift strongly, control the lowering. Breathe, sip water, no phone scrolling between sets.', aliases: ['Face pull'] },
+  'Cable Curl': { img: 'Cable_Hammer_Curls_-_Rope_Attachment', cue: 'Elbows by the sides, curl up, squeeze, lower slowly. Push close to failure, drive the lift strongly, control the lowering. Breathe, sip water, no phone scrolling between sets.' },
+  'Rope Pushdown': { img: 'Triceps_Pushdown_-_Rope_Attachment', cue: 'Elbows pinned, push down and spread the rope at the bottom. Push close to failure, drive the lift strongly, control the lowering. Breathe, sip water, no phone scrolling between sets.', aliases: ['Rope pushdown'] },
+  'Farmer Carry': { img: 'Farmers_Walk', cue: 'Heavy bells, stand tall, shoulders down, short quick strides. Don’t let the weights swing. Breathe, sip water, no phone scrolling between sets.', lower: true, metric: 'm', aliases: ['Farmer carry'] }
 };
 
 const SESSIONS = {
@@ -263,7 +263,8 @@ const NIGHTLY = { title: 'Foam roll before bed', mins: '5+ min', cue: MOB['Long 
 
 const RULES = [
   'Three full-body gym sessions on days off. Rotate Session 1 → 2 → 3, then back to 1.',
-  'Push every working set close to failure. Control the lowering.',
+  'Push every working set close to failure. Drive the lift strongly, control the lowering.',
+  'Never miss 2 gym sessions in a row.',
   'Surfing is your cardio.',
   'Protein first at every meal. 80/20 whole foods.',
   'No nutrition tracking. Use the kitchen portions, eat the meals, tick the boxes.',

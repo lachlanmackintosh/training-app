@@ -29,6 +29,10 @@ t('three rotating sessions with six exercises each', () => {
   assert.strictEqual(S[1].exercises[0].parts[0], 'Leg Press or Hack Squat');
   assert.strictEqual(S[3].exercises[4].parts.join('+'), 'Cable Curl+Rope Pushdown');
   assert.strictEqual(S[3].exercises[5].parts[0], 'Farmer Carry');
+  assert.strictEqual(g('MOV')['Leg Extension'].img, 'Leg_Extension');
+  assert.ok(/drive the lift strongly/.test(g('MOV')['Leg Extension'].cue));
+  assert.ok(/no phone scrolling/.test(g('MOV')['Leg Press or Hack Squat'].cue));
+  assert.ok(g('RULES').some(r => /Never miss 2 gym sessions in a row/.test(r)));
 });
 
 t('mobility keeps surf, hips, shoulders and recovery without neck work', () => {
@@ -73,7 +77,8 @@ t('portion multiplier scales kitchen quantities cleanly', () => {
 
 t('service worker cache is the simplified build', () => {
   const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
-  assert.ok(sw.indexOf("baki-v42-tidy") !== -1);
+  assert.ok(sw.indexOf("baki-v43-polish") !== -1);
+  assert.ok(sw.indexOf('./img/Leg_Extension/0.svg') !== -1);
   assert.ok(sw.indexOf('./data.js') !== -1);
   assert.ok(sw.indexOf('./food-plan.js') === -1);
   assert.ok(sw.indexOf('./food-log.js') === -1);
@@ -81,6 +86,8 @@ t('service worker cache is the simplified build', () => {
 });
 
 t('UI files have no nutrition numbers or removed training modes', () => {
+  const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
+  assert.ok(!/inp\.placeholder && !isNaN\(Number\(inp\.placeholder\)\)/.test(app));
   const files = ['index.html', 'app.js', 'data.js', 'manifest.webmanifest'];
   const banned = [
     /\bkcal\b/i, /\bcalories?\b/i, /\bmacros?\b/i, /micronutrient/i,
