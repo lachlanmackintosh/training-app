@@ -27,23 +27,25 @@ const MOV = {
   'Face Pull': { img: 'Face_Pull', cue: 'Rope at face height, pull to the eyes with elbows high and thumbs back. Push close to failure, drive the lift strongly, control the lowering. Breathe, sip water, no phone scrolling between sets.', aliases: ['Face pull'] },
   'Cable Curl': { img: 'Cable_Hammer_Curls_-_Rope_Attachment', cue: 'Elbows by the sides, curl up, squeeze, lower slowly. Push close to failure, drive the lift strongly, control the lowering. Breathe, sip water, no phone scrolling between sets.' },
   'Rope Pushdown': { img: 'Triceps_Pushdown_-_Rope_Attachment', cue: 'Elbows pinned, push down and spread the rope at the bottom. Push close to failure, drive the lift strongly, control the lowering. Breathe, sip water, no phone scrolling between sets.', aliases: ['Rope pushdown'] },
-  'Farmer Carry': { img: 'Farmers_Walk', cue: 'Heavy bells, stand tall, shoulders down, short quick strides. Don’t let the weights swing. Breathe, sip water, no phone scrolling between sets.', lower: true, metric: 'm', aliases: ['Farmer carry'] }
+  'Farmer Carry': { img: 'Farmers_Walk', cue: 'Heavy bells, stand tall, shoulders down, short quick strides. Don’t let the weights swing. Breathe, sip water, no phone scrolling between sets.', lower: true, metric: 'm', aliases: ['Farmer carry'] },
+  'Hanging Knee Raise': { img: 'Hanging_Leg_Raise', imgFile: '1.jpg', cue: 'Hang from a bar, knees together. Curl the pelvis up as the knees rise, then lower slowly with no swinging. Push close to failure, drive the lift strongly, control the lowering. Breathe, sip water, no phone scrolling between sets.', bw: true }
 };
 
 const SESSIONS = {
   1: {
-    n: 1, title: 'Session 1', focus: 'Legs, back, chest, shoulders',
+    n: 1, title: 'Session 1', focus: 'Legs, back, chest, shoulders, arms', mins: 'about 45–55 min',
     exercises: [
       { id: 'S1E1', parts: ['Leg Press or Hack Squat'], sets: 3, min: 8, max: 10, rest: 90 },
       { id: 'S1E2', parts: ['Chest-Supported Machine Row'], sets: 3, min: 8, max: 10, rest: 90 },
       { id: 'S1E3', parts: ['Machine Incline Press'], sets: 3, min: 8, max: 10, rest: 90 },
       { id: 'S1E4', parts: ['Seated Leg Curl'], sets: 3, min: 10, max: 12, rest: 75 },
       { id: 'S1E5', parts: ['Lat Pulldown'], sets: 3, min: 8, max: 10, rest: 90 },
-      { id: 'S1E6', parts: ['Cable Lateral Raise'], sets: 3, min: 12, max: 15, rest: 60 }
+      { id: 'S1E6', parts: ['Cable Lateral Raise'], sets: 3, min: 12, max: 15, rest: 60 },
+      { id: 'S1E7', parts: ['Cable Curl', 'Rope Pushdown'], sets: 2, min: 10, max: 12, rest: 60, superset: true, note: 'Same cable stack as lateral raises — quick 2-set arm finisher.' }
     ]
   },
   2: {
-    n: 2, title: 'Session 2', focus: 'Hinge, shoulders, back, legs, chest',
+    n: 2, title: 'Session 2', focus: 'Hinge, shoulders, back, legs, chest', mins: 'about 35–45 min',
     exercises: [
       { id: 'S2E1', parts: ['Trap Bar Deadlift'], sets: 3, min: 6, max: 8, rest: 120, note: 'No trap bar? 45° back extension or machine RDL.' },
       { id: 'S2E2', parts: ['Machine Shoulder Press'], sets: 3, min: 8, max: 10, rest: 90 },
@@ -54,17 +56,65 @@ const SESSIONS = {
     ]
   },
   3: {
-    n: 3, title: 'Session 3', focus: 'Pull, legs, chest, arms, carry',
+    n: 3, title: 'Session 3', focus: 'Pull, legs, chest, arms, carry, abs', mins: 'about 45–55 min',
     exercises: [
       { id: 'S3E1', parts: ['Pull-Ups'], sets: 3, min: 6, max: 10, rest: 90, note: 'Assisted pull-up machine is fine.' },
       { id: 'S3E2', parts: ['Leg Press or Split Squat'], sets: 3, min: 8, max: 10, rest: 90 },
       { id: 'S3E3', parts: ['Machine Chest Press'], sets: 3, min: 8, max: 10, rest: 90 },
       { id: 'S3E4', parts: ['Face Pull'], sets: 3, min: 12, max: 15, rest: 60 },
       { id: 'S3E5', parts: ['Cable Curl', 'Rope Pushdown'], sets: 3, min: 10, max: 12, rest: 60, superset: true },
-      { id: 'S3E6', parts: ['Farmer Carry'], sets: 3, min: 30, max: 40, rest: 75 }
+      { id: 'S3E6', parts: ['Farmer Carry'], sets: 3, min: 30, max: 40, rest: 75 },
+      { id: 'S3E7', parts: ['Hanging Knee Raise'], sets: 3, min: 8, max: 12, rest: 60, note: 'Curl the pelvis up at the top; slow lowering, no swinging.' }
     ]
   }
 };
+
+const BONUS = [
+  {
+    id: 'sprints',
+    title: 'Sprint-Maxxing — Field Sprints',
+    meta: '25–30 min · Grass or gentle hill',
+    blocks: [
+      { h: 'Warm-up (10 min)', lines: ['2 easy jog laps, leg swings 10 e/s (front/back + side-to-side), high knees 2×20 m, skips 2×20 m, pogo hops 2×20, build-up runs at 60%, 70%, 80%.'] },
+      { h: 'The Sprints', note: 'Full 3-min easy recovery — speed, not puffing.', lines: ['Weeks 1–3: 4 × 40 m @ 80% · 3 min rest', 'Weeks 4–6: 4–5 × 60 m @ 90% · 3 min rest', 'Week 7+: 4–6 × 80 m @ full send · 3 min rest'] },
+      { h: 'Cool-down', lines: ['1 easy lap.'] },
+      { h: 'Rules', lines: ['Sprint fresh on a Day Off (never after heavy legs). Start on grass or a gentle hill for Weeks 1–3. Stop immediately if a hamstring feels tight or grabby.'] }
+    ]
+  },
+  {
+    id: 'bike',
+    title: 'Sprint-Maxxing — 10-Min Bike',
+    meta: '10 min · Spin or air bike',
+    blocks: [
+      { h: 'The session', lines: ['3 min easy spin warm-up → 2–3 × 20 sec all-out (heavy resistance) with 2–3 min super-easy spin recovery between each → 2 min easy cool-down.'] },
+      { h: 'Note', lines: ['Best joint-friendly swap for rain, tired post-shift weeks, or heavy legs.'] }
+    ]
+  },
+  {
+    id: 'sand',
+    title: 'Beach / Sand Hill Sprints',
+    meta: '20–25 min · Gold Coast beach',
+    blocks: [
+      { h: 'The session', lines: ['8–10 min dynamic warm-up → 6–8 × 15–20 sec soft-sand or dune sprints (easy recovery back to the start, 90–120 s rest) → optional ocean plunge/swim.'] }
+    ]
+  },
+  {
+    id: 'mma',
+    title: 'MMA Bag / Shadowbox Rounds',
+    meta: '20–25 min · Combat conditioning',
+    blocks: [
+      { h: 'The session', lines: ['5 min shadowbox & shoulder/hip warm-up → 5 × 3-min rounds (heavy bag, pads, or shadowboxing; 1 min rest between rounds) → 2-min core finisher.'] }
+    ]
+  },
+  {
+    id: 'mates',
+    title: 'Mates / Social Sweat',
+    meta: '30–45 min · Wildcard',
+    blocks: [
+      { h: 'Coach Kyle’s Saturday wildcard', lines: ['Jump into a group fitness class, boxing/BJJ session, touch footy, or a social 5 km run with mates. Keep it fun, no pressure.'] }
+    ]
+  }
+];
 
 const SHIFT_GUIDE = {
   day: {
@@ -273,7 +323,7 @@ const MOB_ORDER = ['holland', 'surf', 'hips', 'shoulders', 'hams', 'flow', 'ankl
 const NIGHTLY = { title: 'Foam roll before bed', mins: '5+ min', cue: MOB['Long foam roller chest opener'].cue };
 
 const RULES = [
-  'Three full-body gym sessions on days off. Rotate Session 1 → 2 → 3, then back to 1.',
+  'Three full-body gym sessions on days off. Rotate Session 1 → 2 → 3, then back to 1. Optional Saturday / Day-Off Bonus work never moves that rotation.',
   'Push every working set close to failure. Drive the lift strongly, control the lowering.',
   'Never miss 2 gym sessions in a row.',
   'Surfing is your cardio.',
@@ -319,6 +369,7 @@ const VIDEO = {
   'Cable Curl': { id: 'AsAVbj7puKo', title: 'How To: Outside Grip Cable EZ-Curls (LF Cable)', ch: 'ScottHermanFitness' },
   'Rope Pushdown': { id: 'vB5OHsJ3EME', title: 'How To: Rope Push-Down', ch: 'ScottHermanFitness' },
   'Farmer Carry': { id: 'NH7Xv-7NQNQ', title: 'How To Perform Farmer Carry Exercise Tutorial', ch: 'Buff Dudes Workouts' },
+  'Hanging Knee Raise': { id: 'dPwg1E_ygjc', title: 'How To Do HANGING KNEE RAISES | Exercise Demonstration Video and Guide', ch: 'Live Lean TV Daily Exercises' },
   'Cat-cow': { id: '1Y0YjXS9sKI', title: 'How to Do a Cat Cow Stretch: A Guide from Physical Therapists', ch: 'Hinge Health' },
   '90/90 hip switch': { id: 'm51AZSXMvEA', title: '90 90 Hip Switch', ch: 'The Active Life' },
   'Couch stretch': { id: 'Fg-lwNBzVV8', title: 'Couch Stretch', ch: "Men's Health" },

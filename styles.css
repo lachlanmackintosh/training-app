@@ -153,6 +153,10 @@ details.fold[open]>summary::after,details.card.fold[open]>summary::after{
 details.card.fold{padding:4px 18px 6px}
 details.card.fold[open]{padding-bottom:16px}
 details.card.fold>summary{min-height:52px}
+details.card.fold.bonus>summary{align-items:flex-start;padding:10px 0}
+details.card.fold.bonus>summary b{display:block;font-size:16px;letter-spacing:-.01em}
+.bonusblock{margin-top:12px}
+.bonusblock b{display:block;margin-bottom:2px}
 
 /* exercise */
 .ex{background:var(--card);border:0;border-radius:22px;padding:16px;margin:12px 0}
