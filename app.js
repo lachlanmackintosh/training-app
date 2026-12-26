@@ -313,7 +313,7 @@ function renderToday() {
   } else {
     body = `<div class="card hero"><div class="muted small">Day off · next up</div><h2 style="margin:4px 0 2px">${esc(sess.title)}</h2>
       <div class="subt">${esc(sess.focus)}</div>
-      <div class="muted small" style="margin-top:6px">6 exercises · about 35–45 min · ${prog.done}/${prog.total} sets done</div>
+      <div class="muted small" style="margin-top:6px">${sess.exercises.length} exercises · ${esc(sess.mins || 'about 45–55 min')} · ${prog.done}/${prog.total} sets done</div>
       ${doneToday ? `<div class="note" style="margin-top:12px">Session logged today. Next up is ${esc(sessionOf(rot.next).title)}.</div>` : ''}
       <a class="btn" style="margin-top:14px" href="#/workout/${rot.next}">${prog.done ? 'Continue ' + sess.title : 'Log ' + sess.title}</a>
       <button class="btn ghost" style="margin-top:10px" data-act="surf" data-v="1">Mark as Surf / Recovery Day</button></div>`;
@@ -329,19 +329,28 @@ function renderToday() {
     ${nightlyTick(ds)}`;
 }
 
+function bonusCards() {
+  return `<h2>Optional · Saturday / Day-Off Bonus</h2>
+    <div class="subt">Saturday or any Day Off. These never move Session 1 → 2 → 3.</div>
+    ${BONUS.map(w => `<details class="card fold bonus" id="bonus-${esc(w.id)}"><summary><span><b>${esc(w.title)}</b><div class="muted small">${esc(w.meta)}</div></span></summary>
+      ${w.blocks.map(b => `<div class="bonusblock"><b>${esc(b.h)}</b>${b.note ? `<div class="muted small">${esc(b.note)}</div>` : ''}<ul class="bul small">${b.lines.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}
+    </details>`).join('')}`;
+}
+
 function renderTrain() {
   const rot = rotation(), ds = todayStr(), st = dayState(ds);
   const cards = [1, 2, 3].map(n => {
     const p = sessionOf(n), prog = sessionProgress(n, ds);
     return `<div class="card${n === rot.next ? ' hero' : ''}"><div class="row between"><div><h3>${esc(p.title)}</h3><div class="subt">${esc(p.focus)}</div></div>${n === rot.next ? '<span class="badge" style="margin:0">Next</span>' : ''}</div>
       <ol class="bul small">${p.exercises.map(ex => `<li>${esc(ex.parts.join(' + '))} · ${esc(target(ex).text)}</li>`).join('')}</ol>
-      <div class="muted small">${prog.done}/${prog.total} sets today</div>
+      <div class="muted small">${prog.done}/${prog.total} sets today · ${esc(p.mins || '')}</div>
       <a class="btn" style="margin-top:12px" href="#/workout/${n}">Open ${esc(p.title)}</a></div>`;
   }).join('');
   view().innerHTML = `<h1>Train</h1>
-    <div class="subt">Rotating full-body programme. Machine- and cable-heavy. About 35–45 min.</div>
+    <div class="subt">Rotating full-body programme. Machine- and cable-heavy. About 45–55 min max.</div>
     ${st.mode === 'shift' ? '<div class="note">You’re on a shift today. Log a session only if you actually trained.</div>' : ''}
-    ${cards}`;
+    ${cards}
+    ${bonusCards()}`;
 }
 
 function stillHtml(m) {
@@ -396,8 +405,8 @@ function findEx(id) {
 function renderWorkout(n) {
   const p = sessionOf(Number(n)); if (!SESSIONS[n]) return go('#/train');
   const ds = todayStr();
-  view().innerHTML = `<div class="topbar"><a class="back" href="#/train" aria-label="Back">‹</a><div style="flex:1"><div class="muted small">About 35–45 min</div><h1 style="font-size:22px;margin:0">${esc(p.title)}</h1><div class="subt">${esc(p.focus)}</div></div></div>
-    <div class="note">Six exercises. Drive the lift strongly, control the lowering. Breathe, sip water, no phone scrolling between sets.</div>
+  view().innerHTML = `<div class="topbar"><a class="back" href="#/train" aria-label="Back">‹</a><div style="flex:1"><div class="muted small">${esc(p.mins || 'About 45–55 min')}</div><h1 style="font-size:22px;margin:0">${esc(p.title)}</h1><div class="subt">${esc(p.focus)}</div></div></div>
+    <div class="note">${p.exercises.length} exercises. Drive the lift strongly, control the lowering. Breathe, sip water, no phone scrolling between sets.</div>
     ${p.exercises.map(ex => exerciseCard(ex, ds)).join('')}
     <button class="btn" style="margin-top:16px" data-act="finish" data-v="${p.n}">Finish ${esc(p.title)}</button>
     <p class="muted small" style="text-align:center">Every ticked set is saved on this phone straight away. Finishing moves the rotation on.</p>`;

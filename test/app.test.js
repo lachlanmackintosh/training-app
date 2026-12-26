@@ -16,23 +16,75 @@ t('Brisbane day boundary is 14:00 UTC', () => {
   assert.strictEqual(bris(Date.UTC(2026, 11, 31, 14, 30)), '2027-01-01');
 });
 
-t('three rotating sessions with six exercises each', () => {
+t('three rotating sessions with arm and ab finishers', () => {
   const S = g('SESSIONS');
   assert.deepStrictEqual(Object.keys(S), ['1', '2', '3']);
+  assert.strictEqual(S[1].exercises.length, 7);
+  assert.strictEqual(S[2].exercises.length, 6);
+  assert.strictEqual(S[3].exercises.length, 7);
   for (const n of [1, 2, 3]) {
-    assert.strictEqual(S[n].exercises.length, 6, 'session ' + n);
     for (const ex of S[n].exercises) {
-      assert.ok(ex.sets === 3 && ex.min && ex.max && ex.rest, ex.id);
+      assert.ok((ex.sets === 2 || ex.sets === 3) && ex.min && ex.max && ex.rest, ex.id);
       for (const m of ex.parts) assert.ok(g('MOV')[m], m);
     }
   }
   assert.strictEqual(S[1].exercises[0].parts[0], 'Leg Press or Hack Squat');
+  assert.strictEqual(S[1].exercises[5].parts[0], 'Cable Lateral Raise');
+  const arms = S[1].exercises[6];
+  assert.strictEqual(arms.id, 'S1E7');
+  assert.strictEqual(arms.parts.join('+'), 'Cable Curl+Rope Pushdown');
+  assert.strictEqual(arms.sets, 2);
+  assert.strictEqual(arms.min, 10);
+  assert.strictEqual(arms.max, 12);
+  assert.strictEqual(arms.rest, 60);
+  assert.strictEqual(arms.superset, true);
+  assert.strictEqual(arms.note, 'Same cable stack as lateral raises — quick 2-set arm finisher.');
+  assert.strictEqual(g('MOV')['Cable Curl'].img, 'Cable_Hammer_Curls_-_Rope_Attachment');
+  assert.strictEqual(g('MOV')['Rope Pushdown'].img, 'Triceps_Pushdown_-_Rope_Attachment');
+  assert.strictEqual(g('VIDEO')['Cable Curl'].id, 'AsAVbj7puKo');
+  assert.strictEqual(g('VIDEO')['Rope Pushdown'].id, 'vB5OHsJ3EME');
   assert.strictEqual(S[3].exercises[4].parts.join('+'), 'Cable Curl+Rope Pushdown');
   assert.strictEqual(S[3].exercises[5].parts[0], 'Farmer Carry');
+  const abs = S[3].exercises[6];
+  assert.strictEqual(abs.id, 'S3E7');
+  assert.strictEqual(abs.parts[0], 'Hanging Knee Raise');
+  assert.strictEqual(abs.sets, 3);
+  assert.strictEqual(abs.min, 8);
+  assert.strictEqual(abs.max, 12);
+  assert.strictEqual(abs.rest, 60);
+  assert.strictEqual(abs.note, 'Curl the pelvis up at the top; slow lowering, no swinging.');
+  assert.strictEqual(g('MOV')['Hanging Knee Raise'].img, 'Hanging_Leg_Raise');
+  assert.strictEqual(g('MOV')['Hanging Knee Raise'].imgFile, '1.jpg');
+  assert.ok(g('MOV')['Hanging Knee Raise'].bw);
+  assert.strictEqual(g('VIDEO')['Hanging Knee Raise'].id, 'dPwg1E_ygjc');
+  assert.ok(/HANGING KNEE RAISES/.test(g('VIDEO')['Hanging Knee Raise'].title));
   assert.strictEqual(g('MOV')['Leg Extension'].img, 'Leg_Extension');
   assert.ok(/drive the lift strongly/.test(g('MOV')['Leg Extension'].cue));
   assert.ok(/no phone scrolling/.test(g('MOV')['Leg Press or Hack Squat'].cue));
   assert.ok(g('RULES').some(r => /Never miss 2 gym sessions in a row/.test(r)));
+  assert.ok(fs.existsSync(path.join(root, 'img/Hanging_Leg_Raise/1.jpg')));
+});
+
+t('optional Saturday / Day-Off Bonus stays off the gym rotation', () => {
+  const B = g('BONUS');
+  assert.strictEqual(B.length, 5);
+  assert.strictEqual(B.map(w => w.id).join(), 'sprints,bike,sand,mma,mates');
+  assert.strictEqual(B[0].title, 'Sprint-Maxxing — Field Sprints');
+  assert.strictEqual(B[0].meta, '25–30 min · Grass or gentle hill');
+  assert.ok(B[0].blocks.some(b => /Weeks 1–3: 4 × 40 m/.test(b.lines.join(' '))));
+  assert.ok(B[0].blocks.some(b => /Week 7\+: 4–6 × 80 m/.test(b.lines.join(' '))));
+  assert.strictEqual(B[1].title, 'Sprint-Maxxing — 10-Min Bike');
+  assert.strictEqual(B[2].title, 'Beach / Sand Hill Sprints');
+  assert.strictEqual(B[3].title, 'MMA Bag / Shadowbox Rounds');
+  assert.strictEqual(B[4].title, 'Mates / Social Sweat');
+  const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
+  assert.ok(app.includes('Optional · Saturday / Day-Off Bonus'));
+  assert.ok(app.includes('bonusCards()'));
+  assert.ok(app.includes('These never move Session 1 → 2 → 3'));
+  assert.ok(!/finishSession[\s\S]{0,200}BONUS/.test(app));
+  const blob = JSON.stringify(B);
+  assert.ok(!/\bwalks?\b/i.test(blob));
+  assert.ok(!/\bHIIT\b/.test(blob));
 });
 
 t('mobility keeps surf, hips, shoulders and recovery without neck work', () => {
@@ -107,6 +159,7 @@ t('every Train and Mobility exercise has a YouTube demo id', () => {
   check('Long foam roller chest opener');
   check('Morning Slaps follow-along');
   check('Body Slaps / Tapping');
+  check('Hanging Knee Raise');
   assert.strictEqual(V['Morning Slaps follow-along'].id, '2cGkDnj7b6g');
   assert.strictEqual(V['Morning Slaps follow-along'].start, 0);
   assert.strictEqual(V['Lymphatic Hops'].start, 27);
@@ -137,8 +190,9 @@ t('demo player stays lazy and uses nocookie embeds', () => {
 
 t('service worker cache is the simplified build', () => {
   const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
-  assert.ok(sw.indexOf("baki-v47-morning-slaps") !== -1);
+  assert.ok(sw.indexOf("baki-v48-arms-abs-bonus") !== -1);
   assert.ok(sw.indexOf('./img/Leg_Extension/0.svg') !== -1);
+  assert.ok(sw.indexOf('./img/Hanging_Leg_Raise/1.jpg') !== -1);
   assert.ok(sw.indexOf('./data.js') !== -1);
   assert.ok(sw.indexOf('./food-plan.js') === -1);
   assert.ok(sw.indexOf('./food-log.js') === -1);

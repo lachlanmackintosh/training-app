@@ -11,6 +11,8 @@ Workout logs stay in `lockie.log.v1` on the phone, so older set history still sh
 
 Each Train and Mobility exercise has a Demo button. The YouTube player loads only after that tap, with an Open in YouTube fallback.
 
+The Train tab also has an optional Saturday / Day-Off Bonus section under the three rotating gym sessions. Those extras never move Session 1 → 2 → 3.
+
 Mobility includes Morning Slaps: Mike Holland’s full 13-min routine, one tap from the top of the tab.
 
 On iPhone: open in Safari → Share → Add to Home Screen, then launch from the icon.

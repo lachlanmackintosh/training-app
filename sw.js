@@ -1,5 +1,5 @@
 /* Offline cache for Lockie Training */
-const CACHE = 'baki-v47-morning-slaps';
+const CACHE = 'baki-v48-arms-abs-bonus';
 const FILES = [
   "./",
   "./app.js",
@@ -20,6 +20,7 @@ const FILES = [
   "./img/Face_Pull/0.jpg",
   "./img/Farmers_Walk/0.jpg",
   "./img/Goblet_Squat/0.jpg",
+  "./img/Hanging_Leg_Raise/1.jpg",
   "./img/Inchworm/0.jpg",
   "./img/Kneeling_Hip_Flexor/0.jpg",
   "./img/Leg_Extension/0.svg",
