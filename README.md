@@ -13,6 +13,8 @@ Each Train and Mobility exercise has a Demo button. The YouTube player loads onl
 
 The Train tab also has an optional Saturday / Day-Off Bonus section under the three rotating gym sessions. Those extras never move Session 1 → 2 → 3.
 
+Gym work runs in 6-week blocks. Block 1 is the current sessions. After 6 weeks the app moves to the next block, then cycles. Preview the other blocks from Train. Logged weights stay tied to the exercise name in `lockie.log.v1`.
+
 Mobility includes Morning Slaps: Mike Holland’s full 13-min routine, one tap from the top of the tab.
 
 On iPhone: open in Safari → Share → Add to Home Screen, then launch from the icon.

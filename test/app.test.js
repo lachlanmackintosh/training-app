@@ -16,6 +16,63 @@ t('Brisbane day boundary is 14:00 UTC', () => {
   assert.strictEqual(bris(Date.UTC(2026, 11, 31, 14, 30)), '2027-01-01');
 });
 
+t('six-week blocks keep Block 1 and rotate later blocks', () => {
+  const progress = g('blockProgress');
+  assert.strictEqual(progress('2026-12-27', '2026-12-27', 3).label, 'Block 1 · Week 1 of 6');
+  assert.strictEqual(progress('2026-12-27', '2027-01-03', 3).label, 'Block 1 · Week 2 of 6');
+  assert.strictEqual(progress('2026-12-27', '2027-02-06', 3).label, 'Block 1 · Week 6 of 6');
+  assert.strictEqual(progress('2026-12-27', '2027-02-07', 3).label, 'Block 2 · Week 1 of 6');
+  assert.strictEqual(progress('2026-12-27', '2027-03-21', 3).label, 'Block 3 · Week 1 of 6');
+  assert.strictEqual(progress('2026-12-27', '2027-05-02', 3).label, 'Block 1 · Week 1 of 6');
+  const B = g('BLOCKS');
+  assert.strictEqual(B.length, 3);
+  assert.strictEqual(B[0].sessions, g('SESSIONS'));
+  const names = block => [1, 2, 3].flatMap(n => block.sessions[n].exercises.flatMap(ex => ex.parts));
+  const uniq = arr => [...new Set(arr)];
+  const b1 = uniq(names(B[0])), b2 = uniq(names(B[1])), b3 = uniq(names(B[2]));
+  const kept2 = b2.filter(x => b1.includes(x));
+  const kept3 = b3.filter(x => b1.includes(x));
+  assert.ok(kept2.length >= 8 && kept2.length <= 13, 'block 2 kept ' + kept2.length);
+  assert.ok(kept3.length >= 8 && kept3.length <= 13, 'block 3 kept ' + kept3.length);
+  assert.ok(b2.includes('Standing Calf Raise') || b3.includes('Standing Calf Raise') || b2.includes('Seated Calf Raise') || b3.includes('Seated Calf Raise'));
+  assert.ok(b2.includes('Standing Calf Raise'));
+  assert.ok(b3.includes('Seated Calf Raise'));
+  for (const block of B) {
+    assert.strictEqual(Object.keys(block.sessions).join(), '1,2,3');
+    assert.strictEqual(block.sessions[1].exercises.length, 7);
+    assert.strictEqual(block.sessions[2].exercises.length, 6);
+    assert.strictEqual(block.sessions[3].exercises.length, 7);
+    const sets = [1, 2, 3].reduce((a, n) => a + block.sessions[n].exercises.reduce((s, ex) => s + ex.sets, 0), 0);
+    assert.ok(sets >= 55 && sets <= 62, block.name + ' sets ' + sets);
+    for (const n of [1, 2, 3]) {
+      for (const ex of block.sessions[n].exercises) {
+        for (const m of ex.parts) {
+          assert.ok(g('MOV')[m], m);
+          assert.ok(g('MOV')[m].img, m + ' image');
+          assert.ok(g('VIDEO')[m], m + ' video');
+        }
+      }
+    }
+  }
+  const swapped = ['Machine High Row', 'Pec Deck', 'Lying Leg Curl', 'Reverse Pec Deck', 'Hammer Curl', 'Overhead Cable Extension', 'Standing Calf Raise', 'Hip Thrust', 'Incline Dumbbell Curl', 'Decline Machine Press', 'Single-Arm Cable Row', 'Seated Calf Raise', 'Cable Fly'];
+  for (const m of swapped) {
+    assert.ok(/chest|back|hamstring|delt|brachialis|triceps|calf|glute|biceps|lats/i.test(g('MOV')[m].cue), m + ' cue names the target');
+    const img = g('MOV')[m].img;
+    const file = g('MOV')[m].imgFile || '0.jpg';
+    assert.ok(fs.existsSync(path.join(root, 'img', img, file)), m + ' missing ' + img);
+  }
+  const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
+  assert.ok(app.includes('lockie.blocks.v1'));
+  assert.ok(app.includes('lockie.log.v1'));
+  assert.ok(app.includes('Preview blocks'));
+  assert.ok(app.includes('workoutInProgress'));
+  assert.ok(app.includes('lastTime(m, ds)'));
+  assert.ok(!/lastTime\(ex\.id/.test(app));
+  const pec = g('MOV')['Pec Deck'];
+  assert.ok(!(pec.aliases || []).includes('Machine Chest Press'));
+  assert.ok(!(g('MOV')['Lying Leg Curl'].aliases || []).includes('Seated Leg Curl'));
+});
+
 t('three rotating sessions with arm and ab finishers', () => {
   const S = g('SESSIONS');
   assert.deepStrictEqual(Object.keys(S), ['1', '2', '3']);
@@ -145,9 +202,11 @@ t('every Train and Mobility exercise has a YouTube demo id', () => {
     for (const alt of v.alts || []) check(alt);
   };
   for (const m of Object.keys(g('MOV'))) check(m);
-  for (const n of [1, 2, 3]) {
-    for (const ex of g('SESSIONS')[n].exercises) {
-      for (const m of ex.parts) assert.ok(V[m] && idOk(V[m].id), ex.id + ' ' + m);
+  for (const block of g('BLOCKS')) {
+    for (const n of [1, 2, 3]) {
+      for (const ex of block.sessions[n].exercises) {
+        for (const m of ex.parts) assert.ok(V[m] && idOk(V[m].id), ex.id + ' ' + m);
+      }
     }
   }
   for (const m of Object.keys(g('MOB'))) check(m);
@@ -190,9 +249,11 @@ t('demo player stays lazy and uses nocookie embeds', () => {
 
 t('service worker cache is the simplified build', () => {
   const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
-  assert.ok(sw.indexOf("baki-v48-arms-abs-bonus") !== -1);
+  assert.ok(sw.indexOf("baki-v49-six-week-blocks") !== -1);
   assert.ok(sw.indexOf('./img/Leg_Extension/0.svg') !== -1);
   assert.ok(sw.indexOf('./img/Hanging_Leg_Raise/1.jpg') !== -1);
+  assert.ok(sw.indexOf('./img/Standing_Calf_Raises/0.jpg') !== -1);
+  assert.ok(sw.indexOf('./img/Seated_Calf_Raise/0.jpg') !== -1);
   assert.ok(sw.indexOf('./data.js') !== -1);
   assert.ok(sw.indexOf('./food-plan.js') === -1);
   assert.ok(sw.indexOf('./food-log.js') === -1);
@@ -208,7 +269,7 @@ t('UI files have no nutrition numbers or removed training modes', () => {
     /protein_g|carbs_g|fat_g/, /\b\d+\s*g protein\b/i,
     /zone\s*2/i, /\bHIIT\b/, /\b10k\b/i, /\brucks?\b/i,
     /\bwalks?\b/i, /10,?000 steps/i,
-    /neck curl|neck extension|neck work/i, /\bshrugs?\b/i, /\bcalves\b|\bcalf raise/i, /\bdips\b/i,
+    /neck curl|neck extension|neck work/i, /\bshrugs?\b/i, /\bdips\b/i,
     /mouth tap/i
   ];
   for (const f of files) {

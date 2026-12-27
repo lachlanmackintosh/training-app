@@ -65,6 +65,12 @@ a{color:var(--accent);text-underline-offset:2px}
 }
 .chip.ramp,.chip.normal,.chip.deload{color:var(--text);background:var(--card2)}
 .chip.heavy{color:var(--accent-ink);background:var(--accent)}
+.blockchip{margin:10px 0 4px}
+.seg a{
+  flex:1;min-height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  color:var(--text);font-size:15px;font-weight:700;text-decoration:none;
+}
+.seg a.on{background:var(--accent);color:var(--accent-ink)}
 .badge{
   display:inline-block;font-size:10px;font-weight:800;
   text-transform:uppercase;letter-spacing:.06em;
