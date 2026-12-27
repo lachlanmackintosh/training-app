@@ -75,11 +75,9 @@ function saveRotation(r) { save(LS.rotation, r); }
 function nextAfter(n) { return n === 3 ? 1 : n + 1; }
 
 function blockState() {
-  const st = load(LS.blocks, {});
-  if (!st.start || !/^\d{4}-\d{2}-\d{2}$/.test(st.start)) {
-    st.start = todayStr();
-    save(LS.blocks, st);
-  }
+  const prev = load(LS.blocks, {});
+  const st = migrateBlockState(prev);
+  if (!prev || prev.start !== st.start) save(LS.blocks, st);
   return st;
 }
 function workoutInProgress(ds = todayStr()) {
@@ -104,6 +102,7 @@ function lockBlockForWorkout() {
   save(LS.blocks, st);
 }
 function blockLabel() {
+  if (gymPending(todayStr())) return 'Starts 22 Feb 2027';
   const live = liveBlock();
   const idx = activeBlockIdx();
   if (idx !== live.idx) return BLOCKS[idx].name + ' · Week 6 of 6';
@@ -219,9 +218,19 @@ function runTimer() {
 const view = () => $('#view');
 function inInduction(ds = todayStr()) { return ds >= INDUCTION.start && ds <= INDUCTION.end; }
 function inductionNote() {
-  if (todayStr() < INDUCTION.start) return `<div class="note">${esc(INDUCTION.label)}. The rotating sessions still fit around those weekdays.</div>`;
-  if (inInduction()) return `<div class="note">${esc(INDUCTION.label)}. Train on a day off, or after an induction day if you have the energy.</div>`;
-  return '';
+  if (!gymPending(todayStr())) return '';
+  if (todayStr() < INDUCTION.start) return `<div class="note">${esc(INDUCTION.label)}. The gym programme starts on Monday 22 February 2027 after induction.</div>`;
+  if (inInduction()) return `<div class="note">${esc(INDUCTION.label)}. The gym programme starts on Monday 22 February 2027 after induction.</div>`;
+  return `<div class="note">The gym programme starts on Monday 22 February 2027 after induction.</div>`;
+}
+function gymStartCard(rot) {
+  const sess = sessionOf(rot.next);
+  return `<div class="card hero"><div class="muted small">After QAS induction</div>
+    <h2 style="margin:4px 0 8px">Gym programme starts Monday 22 February 2027</h2>
+    <div class="muted small">Induction runs from Monday 11 January to Sunday 21 February 2027. Block 1, Week 1 begins the following Monday. Morning routines, mobility and food stay as usual.</div>
+    <a class="btn" style="margin-top:14px" href="#/train">Preview gym sessions</a>
+    <a class="btn ghost" style="margin-top:10px" href="#/workout/${rot.next}">Log an early ${esc(sess.title)}</a>
+    <div class="muted small" style="margin-top:8px">An early session is optional and does not start the block clock.</div></div>`;
 }
 
 function modeToggle(st) {
@@ -360,7 +369,9 @@ function renderToday() {
   const prog = sessionProgress(rot.next, ds);
   const doneToday = rot.lastDate === ds;
   let body = '';
-  if (st.mode === 'shift') {
+  if (gymPending(ds)) {
+    body = gymStartCard(rot);
+  } else if (st.mode === 'shift') {
     const g = SHIFT_GUIDE[st.shift];
     body = `<div class="card hero"><div class="muted small">${esc(g.hours)}</div><h2 style="margin:4px 0 8px">${esc(g.title)}</h2>
       <ul class="bul">${g.lines.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
@@ -408,19 +419,23 @@ function renderTrain(preview) {
   const previewN = Number(preview);
   const previewing = [1, 2, 3].includes(previewN);
   const idx = previewing ? previewN - 1 : activeBlockIdx();
+  const pending = gymPending(ds);
   const cards = [1, 2, 3].map(n => {
     const p = sessionOf(n, idx), prog = sessionProgress(n, ds);
-    const open = previewing ? `#/preview/${previewN}/${n}` : `#/workout/${n}`;
-    return `<div class="card${!previewing && n === rot.next ? ' hero' : ''}"><div class="row between"><div><h3>${esc(p.title)}</h3><div class="subt">${esc(p.focus)}</div></div>${!previewing && n === rot.next ? '<span class="badge" style="margin:0">Next</span>' : ''}</div>
+    const previewOnly = previewing || pending;
+    const open = previewing ? `#/preview/${previewN}/${n}` : (pending ? `#/preview/1/${n}` : `#/workout/${n}`);
+    return `<div class="card${!previewing && !pending && n === rot.next ? ' hero' : ''}"><div class="row between"><div><h3>${esc(p.title)}</h3><div class="subt">${esc(p.focus)}</div></div>${!previewing && !pending && n === rot.next ? '<span class="badge" style="margin:0">Next</span>' : ''}</div>
       <ol class="bul small">${p.exercises.map(ex => `<li>${esc(ex.parts.join(' + '))} · ${esc(target(ex).text)}</li>`).join('')}</ol>
-      ${previewing ? '' : `<div class="muted small">${prog.done}/${prog.total} sets today · ${esc(p.mins || '')}</div>`}
-      <a class="btn" style="margin-top:12px" href="${open}">${previewing ? 'View ' : 'Open '}${esc(p.title)}</a></div>`;
+      ${previewOnly ? '' : `<div class="muted small">${prog.done}/${prog.total} sets today · ${esc(p.mins || '')}</div>`}
+      <a class="btn" style="margin-top:12px" href="${open}">${previewOnly ? 'View ' : 'Open '}${esc(p.title)}</a>
+      ${pending && !previewing ? `<a class="btn ghost" style="margin-top:10px" href="#/workout/${n}">Log an early ${esc(p.title)}</a>` : ''}</div>`;
   }).join('');
   view().innerHTML = `<h1>Train</h1>
     ${blockChip()}
     <div class="subt">Rotating full-body programme. Machine- and cable-heavy. About 45–60 min max. Blocks change every 6 weeks.</div>
+    ${pending ? '<div class="note">The gym programme starts on 22 February 2027 after induction. Preview sessions and demos now. An early session is optional and does not start the block clock.</div>' : ''}
     ${previewing ? `<div class="note">Previewing ${esc(BLOCKS[idx].name)}. Logging stays on ${esc(BLOCKS[activeBlockIdx()].name)}.</div>` : ''}
-    ${st.mode === 'shift' && !previewing ? '<div class="note">You’re on a shift today. Log a session only if you actually trained.</div>' : ''}
+    ${st.mode === 'shift' && !previewing && !pending ? '<div class="note">You’re on a shift today. Log a session only if you actually trained.</div>' : ''}
     ${cards}
     ${previewLinks()}
     ${previewing ? '' : bonusCards()}`;
@@ -490,7 +505,8 @@ function renderWorkout(n, previewBlock) {
   const back = previewing ? `#/train/preview/${previewN}` : '#/train';
   view().innerHTML = `<div class="topbar"><a class="back" href="${back}" aria-label="Back">‹</a><div style="flex:1"><div class="muted small">${esc(previewing ? BLOCKS[idx].name + ' preview' : blockLabel())} · ${esc(p.mins || 'About 45–55 min')}</div><h1 style="font-size:22px;margin:0">${esc(p.title)}</h1><div class="subt">${esc(p.focus)}</div></div></div>
     <div class="note">${p.exercises.length} exercises. Drive the lift strongly, control the lowering. Breathe, sip water, no phone scrolling between sets.</div>
-    ${previewing ? `<div class="note">Preview only. Open the current block from Train to log sets.</div>${p.exercises.map(ex => previewCard(ex)).join('')}` : `${p.exercises.map(ex => exerciseCard(ex, ds)).join('')}
+    ${!previewing && gymPending(ds) ? '<div class="note">Early session. This does not start the block clock. Block 1, Week 1 still begins on 22 February 2027.</div>' : ''}
+    ${previewing ? `<div class="note">Preview only. ${gymPending(ds) ? 'Use Log an early session from Train if you want to record sets. The block clock still starts on 22 February 2027.' : 'Open the current block from Train to log sets.'}</div>${p.exercises.map(ex => previewCard(ex)).join('')}` : `${p.exercises.map(ex => exerciseCard(ex, ds)).join('')}
     <button class="btn" style="margin-top:16px" data-act="finish" data-v="${p.n}">Finish ${esc(p.title)}</button>
     <p class="muted small" style="text-align:center">Every ticked set is saved on this phone straight away. Finishing moves the rotation on.</p>`}`;
   view().dataset.session = String(p.n);

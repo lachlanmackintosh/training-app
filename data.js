@@ -7,7 +7,8 @@ function brisbaneYmd(ms) {
 }
 
 const APP_HEADING = 'Lockie';
-const INDUCTION = { start: '2027-01-11', end: '2027-02-19', label: 'QAS induction · Mon–Fri, 6 weeks from 11 Jan 2027' };
+const GYM_START = '2027-02-22';
+const INDUCTION = { start: '2027-01-11', end: '2027-02-21', gymStart: GYM_START, label: 'QAS induction · Mon–Fri, 6 weeks from 11 Jan 2027' };
 
 const MOV = {
   'Leg Press or Hack Squat': { img: 'Leg_Press', cue: 'Feet planted, lower until the knees are near 90° without the lower back lifting. Push close to failure, drive the lift strongly, control the lowering. Breathe, sip water, no phone scrolling between sets.', lower: true },
@@ -182,6 +183,14 @@ function blockProgress(startYmd, todayYmd, blockCount) {
   const idx = Math.floor(days / span) % count;
   const week = Math.floor((days % span) / 7) + 1;
   return { idx, block: idx + 1, week, days, label: 'Block ' + (idx + 1) + ' · Week ' + week + ' of 6' };
+}
+function gymPending(todayYmd) {
+  return String(todayYmd || '') < GYM_START;
+}
+function migrateBlockState(st) {
+  const next = Object.assign({}, st && typeof st === 'object' && !Array.isArray(st) ? st : {});
+  next.start = GYM_START;
+  return next;
 }
 
 const BONUS = [

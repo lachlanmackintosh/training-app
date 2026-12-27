@@ -79,9 +79,53 @@ t('six-week blocks keep Block 1 and rotate later blocks', () => {
   assert.ok(app.includes('workoutInProgress'));
   assert.ok(app.includes('lastTime(m, ds)'));
   assert.ok(!/lastTime\(ex\.id/.test(app));
+  assert.ok(app.includes('migrateBlockState'));
+  assert.ok(!/st\.start = todayStr\(\)/.test(app));
+  assert.ok(app.includes('22 February 2027'));
+  assert.ok(app.includes('does not start the block clock'));
   const pec = g('MOV')['Pec Deck'];
   assert.ok(!(pec.aliases || []).includes('Machine Chest Press'));
   assert.ok(!(g('MOV')['Lying Leg Curl'].aliases || []).includes('Seated Leg Curl'));
+});
+
+t('Block 1 starts 22 February 2027 and existing block dates migrate', () => {
+  assert.strictEqual(g('GYM_START'), '2027-02-22');
+  assert.strictEqual(g('INDUCTION').start, '2027-01-11');
+  assert.strictEqual(g('INDUCTION').end, '2027-02-21');
+  assert.strictEqual(g('INDUCTION').gymStart, '2027-02-22');
+  const pending = g('gymPending');
+  assert.strictEqual(pending('2026-12-27'), true);
+  assert.strictEqual(pending('2027-01-11'), true);
+  assert.strictEqual(pending('2027-02-21'), true);
+  assert.strictEqual(pending('2027-02-22'), false);
+  const progress = g('blockProgress');
+  const start = g('GYM_START');
+  assert.strictEqual(progress(start, '2027-02-22', 3).label, 'Block 1 · Week 1 of 6');
+  assert.strictEqual(progress(start, '2027-02-28', 3).label, 'Block 1 · Week 1 of 6');
+  assert.strictEqual(progress(start, '2027-03-01', 3).label, 'Block 1 · Week 2 of 6');
+  assert.strictEqual(progress(start, '2027-04-04', 3).label, 'Block 1 · Week 6 of 6');
+  assert.strictEqual(progress(start, '2027-04-05', 3).label, 'Block 2 · Week 1 of 6');
+  assert.strictEqual(progress(start, '2027-05-17', 3).label, 'Block 3 · Week 1 of 6');
+  assert.strictEqual(progress(start, '2027-06-28', 3).label, 'Block 1 · Week 1 of 6');
+  const migrate = g('migrateBlockState');
+  const fresh = migrate({});
+  assert.strictEqual(fresh.start, '2027-02-22');
+  const openedEarly = migrate({ start: '2026-12-27' });
+  assert.strictEqual(openedEarly.start, '2027-02-22');
+  const kept = migrate({ start: '2026-12-20', lockDate: '2026-12-21', lockIdx: 0 });
+  assert.strictEqual(kept.start, '2027-02-22');
+  assert.strictEqual(kept.lockDate, '2026-12-21');
+  assert.strictEqual(kept.lockIdx, 0);
+  const already = migrate({ start: '2027-02-22', lockIdx: 1 });
+  assert.strictEqual(already.start, '2027-02-22');
+  assert.strictEqual(already.lockIdx, 1);
+  assert.strictEqual(migrate(null).start, '2027-02-22');
+  const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
+  assert.ok(app.includes('gymPending'));
+  assert.ok(app.includes('Gym programme starts Monday 22 February 2027'));
+  assert.ok(app.includes('Preview gym sessions'));
+  assert.ok(app.includes('Log an early'));
+  assert.ok(!/The rotating sessions still fit around those weekdays/.test(app));
 });
 
 t('three rotating sessions with arm and ab finishers', () => {
@@ -290,7 +334,7 @@ t('demo player stays lazy and uses nocookie embeds', () => {
 
 t('service worker cache is the simplified build', () => {
   const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
-  assert.ok(sw.indexOf("baki-v51-morning-routines") !== -1);
+  assert.ok(sw.indexOf("baki-v52-gym-after-induction") !== -1);
   assert.ok(sw.indexOf('./img/Hack_Squat/0.jpg') !== -1);
   assert.ok(sw.indexOf('./img/Ab_Crunch_Machine/0.jpg') !== -1);
   assert.ok(sw.indexOf('./img/Leg_Extension/0.svg') !== -1);
