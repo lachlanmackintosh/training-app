@@ -1,5 +1,5 @@
 /* Offline cache for Lockie Training */
-const CACHE = 'baki-v49-six-week-blocks';
+const CACHE = 'baki-v50-side-delts';
 const FILES = [
   "./",
   "./app.js",
@@ -8,7 +8,9 @@ const FILES = [
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/icon-maskable-512.png",
+  "./img/Ab_Crunch_Machine/0.jpg",
   "./img/Ankle_Circles/0.jpg",
+  "./img/Bent_Over_Low-Pulley_Side_Lateral/0.jpg",
   "./img/Barbell_Incline_Bench_Press_-_Medium_Grip/0.jpg",
   "./img/Cable_Crunch/0.jpg",
   "./img/Cable_Hammer_Curls_-_Rope_Attachment/0.jpg",
@@ -20,10 +22,12 @@ const FILES = [
   "./img/Barbell_Hip_Thrust/0.jpg",
   "./img/Butterfly/0.jpg",
   "./img/Cable_Crossover/0.jpg",
+  "./img/Cable_Preacher_Curl/0.jpg",
   "./img/Cable_Rope_Overhead_Triceps_Extension/0.jpg",
   "./img/Face_Pull/0.jpg",
   "./img/Farmers_Walk/0.jpg",
   "./img/Goblet_Squat/0.jpg",
+  "./img/Hack_Squat/0.jpg",
   "./img/Hammer_Curls/0.jpg",
   "./img/Hanging_Leg_Raise/1.jpg",
   "./img/Incline_Dumbbell_Curl/0.jpg",
@@ -41,6 +45,8 @@ const FILES = [
   "./img/Pullups/0.jpg",
   "./img/Reverse_Machine_Flyes/0.jpg",
   "./img/Seated_Cable_Rows/0.jpg",
+  "./img/Side_Lateral_Raise/0.jpg",
+  "./img/Straight-Arm_Pulldown/0.jpg",
   "./img/Seated_Calf_Raise/0.jpg",
   "./img/Seated_One-arm_Cable_Pulley_Rows/0.jpg",
   "./img/Standing_Calf_Raises/0.jpg",

@@ -41,7 +41,13 @@ const MOV = {
   'Decline Machine Press': { img: 'Leverage_Decline_Chest_Press', cue: 'Lower chest. Press the handles down and slightly together, lower under control. Push close to failure, drive the lift strongly, control the lowering. Breathe, sip water, no phone scrolling between sets.' },
   'Single-Arm Cable Row': { img: 'Seated_One-arm_Cable_Pulley_Rows', cue: 'Lats and mid-back, one side at a time. Sit tall, pull the handle to the hip, no twisting. Push close to failure, drive the lift strongly, control the lowering. Breathe, sip water, no phone scrolling between sets.' },
   'Seated Calf Raise': { img: 'Seated_Calf_Raise', cue: 'Calf raise, lower calf. Knees bent, drop the heels, then rise and squeeze. Push close to failure, drive the lift strongly, control the lowering. Breathe, sip water, no phone scrolling between sets.', lower: true },
-  'Cable Fly': { img: 'Cable_Crossover', cue: 'Mid chest, long stretch. Soft elbows, bring the handles together in front of the chest. Push close to failure, drive the lift strongly, control the lowering. Breathe, sip water, no phone scrolling between sets.' }
+  'Cable Fly': { img: 'Cable_Crossover', cue: 'Mid chest, long stretch. Soft elbows, bring the handles together in front of the chest. Push close to failure, drive the lift strongly, control the lowering. Breathe, sip water, no phone scrolling between sets.' },
+  'Machine Lateral Raise': { img: 'Side_Lateral_Raise', cue: 'Side delts. Raise the arms out to shoulder height, lower slowly. Dumbbells are fine if the machine is taken. Push close to failure, drive the lift strongly, control the lowering. Breathe, sip water, no phone scrolling between sets.' },
+  'Leaning Cable Lateral Raise': { img: 'Bent_Over_Low-Pulley_Side_Lateral', cue: 'Side delts. Lean away from the low cable, raise the handle out to the side, lower slowly. Push close to failure, drive the lift strongly, control the lowering. Breathe, sip water, no phone scrolling between sets.' },
+  'Hack Squat': { img: 'Hack_Squat', cue: 'Quads. Back on the pad, lower until the thighs are near parallel, drive up without locking the knees hard. Push close to failure, drive the lift strongly, control the lowering. Breathe, sip water, no phone scrolling between sets.', lower: true },
+  'Straight-Arm Pulldown': { img: 'Straight-Arm_Pulldown', cue: 'Lats, arms long. Soft elbows, pull the bar down to the thighs, let it rise under control. Push close to failure, drive the lift strongly, control the lowering. Breathe, sip water, no phone scrolling between sets.' },
+  'Cable Preacher Curl': { img: 'Cable_Preacher_Curl', cue: 'Biceps short head. Upper arms on the pad, curl the bar up, lower to a full stretch. Push close to failure, drive the lift strongly, control the lowering. Breathe, sip water, no phone scrolling between sets.' },
+  'Machine Crunch': { img: 'Ab_Crunch_Machine', cue: 'Abs. Sit tall, crunch the ribs toward the hips, return slowly. Cable crunch is fine if the machine is taken. Push close to failure, drive the lift strongly, control the lowering. Breathe, sip water, no phone scrolling between sets.' }
 };
 
 const SESSIONS = {
@@ -84,14 +90,14 @@ const SESSIONS = {
 
 const BLOCK2 = {
   1: {
-    n: 1, title: 'Session 1', focus: 'Legs, upper back, mid chest, hams, rear delts, arms', mins: 'about 45–55 min',
+    n: 1, title: 'Session 1', focus: 'Legs, upper back, mid chest, hams, side delts, arms', mins: 'about 45–55 min',
     exercises: [
       { id: 'B2S1E1', parts: ['Leg Press or Hack Squat'], sets: 3, min: 8, max: 10, rest: 90 },
       { id: 'B2S1E2', parts: ['Machine High Row'], sets: 3, min: 8, max: 10, rest: 90, note: 'Upper back. Chest-supported high row is the same idea if this machine is taken.' },
       { id: 'B2S1E3', parts: ['Pec Deck'], sets: 3, min: 10, max: 12, rest: 75, note: 'Mid chest. Cable fly is fine if the pec deck is taken.' },
       { id: 'B2S1E4', parts: ['Lying Leg Curl'], sets: 3, min: 10, max: 12, rest: 75, note: 'Hamstrings with the hips long. Seated curl is the swap if this machine is taken.' },
       { id: 'B2S1E5', parts: ['Lat Pulldown'], sets: 3, min: 8, max: 10, rest: 90 },
-      { id: 'B2S1E6', parts: ['Reverse Pec Deck'], sets: 3, min: 12, max: 15, rest: 60, note: 'Rear delts. Face pull is fine if this machine is taken.' },
+      { id: 'B2S1E6', parts: ['Machine Lateral Raise'], sets: 3, min: 12, max: 15, rest: 60, note: 'Side delts. Dumbbell lateral raise is fine if the machine is taken.' },
       { id: 'B2S1E7', parts: ['Hammer Curl', 'Overhead Cable Extension'], sets: 2, min: 10, max: 12, rest: 60, superset: true, note: 'Brachialis and triceps long head — quick 2-set arm finisher.' }
     ]
   },
@@ -122,15 +128,15 @@ const BLOCK2 = {
 
 const BLOCK3 = {
   1: {
-    n: 1, title: 'Session 1', focus: 'Legs, upper back, lower chest, hams, rear delts, arms', mins: 'about 45–55 min',
+    n: 1, title: 'Session 1', focus: 'Hack squat, mid-back, lower chest, hams, side delts, arms', mins: 'about 45–55 min',
     exercises: [
-      { id: 'B3S1E1', parts: ['Leg Press or Hack Squat'], sets: 3, min: 8, max: 10, rest: 90 },
-      { id: 'B3S1E2', parts: ['Machine High Row'], sets: 3, min: 8, max: 10, rest: 90, note: 'Upper back. Chest-supported high row is the same idea if this machine is taken.' },
+      { id: 'B3S1E1', parts: ['Hack Squat'], sets: 3, min: 8, max: 10, rest: 90, note: 'Quads. Leg press is fine if the hack squat is taken.' },
+      { id: 'B3S1E2', parts: ['Chest-Supported Machine Row'], sets: 3, min: 8, max: 10, rest: 90 },
       { id: 'B3S1E3', parts: ['Decline Machine Press'], sets: 3, min: 8, max: 10, rest: 90, note: 'Lower chest. Decline press machine, or a slight decline dumbbell press.' },
-      { id: 'B3S1E4', parts: ['Lying Leg Curl'], sets: 3, min: 10, max: 12, rest: 75, note: 'Hamstrings with the hips long. Seated curl is the swap if this machine is taken.' },
-      { id: 'B3S1E5', parts: ['Lat Pulldown'], sets: 3, min: 8, max: 10, rest: 90 },
-      { id: 'B3S1E6', parts: ['Reverse Pec Deck'], sets: 3, min: 12, max: 15, rest: 60, note: 'Rear delts. Face pull is fine if this machine is taken.' },
-      { id: 'B3S1E7', parts: ['Hammer Curl', 'Rope Pushdown'], sets: 2, min: 10, max: 12, rest: 60, superset: true, note: 'Brachialis and triceps — quick 2-set arm finisher.' }
+      { id: 'B3S1E4', parts: ['Seated Leg Curl'], sets: 3, min: 10, max: 12, rest: 75 },
+      { id: 'B3S1E5', parts: ['Straight-Arm Pulldown'], sets: 3, min: 10, max: 12, rest: 75, note: 'Lats with the arms long. Lat pulldown is fine if the cable is taken.' },
+      { id: 'B3S1E6', parts: ['Leaning Cable Lateral Raise'], sets: 3, min: 12, max: 15, rest: 60, note: 'Side delts. Lean away from the stack. Behind-the-body cable raise is the same idea.' },
+      { id: 'B3S1E7', parts: ['Cable Preacher Curl', 'Rope Pushdown'], sets: 2, min: 10, max: 12, rest: 60, superset: true, note: 'Biceps short head, then triceps — quick 2-set arm finisher.' }
     ]
   },
   2: {
@@ -141,7 +147,7 @@ const BLOCK3 = {
       { id: 'B3S2E3', parts: ['Single-Arm Cable Row'], sets: 3, min: 10, max: 12, rest: 75, note: 'Lats and mid-back, one side at a time. Match reps left and right.' },
       { id: 'B3S2E4', parts: ['Seated Calf Raise'], sets: 3, min: 12, max: 15, rest: 60, note: 'Calf raise for the lower calf. Knees stay bent.' },
       { id: 'B3S2E5', parts: ['Machine Chest Press'], sets: 3, min: 8, max: 10, rest: 90, note: 'Pec deck is fine if the chest press is taken.' },
-      { id: 'B3S2E6', parts: ['Cable Crunch'], sets: 3, min: 12, max: 15, rest: 60 }
+      { id: 'B3S2E6', parts: ['Machine Crunch'], sets: 3, min: 12, max: 15, rest: 60, note: 'Abs. Cable crunch is fine if the machine is taken.' }
     ]
   },
   3: {
@@ -493,6 +499,11 @@ const VIDEO = {
   'Single-Arm Cable Row': { id: 'CrylzZHfO1c', title: 'Single Arm Seated Cable Row | How To Perform It Correctly', ch: 'KAGED' },
   'Seated Calf Raise': { id: 'JbyjNymZOt0', title: 'How to Do Seated Calf Raises', ch: 'LIVESTRONG' },
   'Cable Fly': { id: 'WEM9FCIPlxQ', title: 'How To: Middle Cable Chest Fly', ch: 'ScottHermanFitness' },
+  'Machine Lateral Raise': { id: 'FCt74ymPSTU', title: 'Machine Lateral Raise | COMPLETE GUIDE | Best technique and tips | Bodybuilding | Atlasthetics', ch: 'ATLASTHETICS' },
+  'Leaning Cable Lateral Raise': { id: 'DXPQTOV-s9g', title: 'How to: Single-Arm Cable Lateral Raise (Facing Away) | Improve Form & Grow Your Medial Delts', ch: 'Physique Development' },
+  'Straight-Arm Pulldown': { id: 'AjCCGN2tU3Q', title: 'How To: Standing Lat Pushdown (Cable Machine)', ch: 'ScottHermanFitness' },
+  'Cable Preacher Curl': { id: 'oZQK7UxwDJo', title: 'Cable Preacher Curls - Bigger Bicep Size Secret', ch: 'Health Hunt' },
+  'Machine Crunch': { id: '_O1xunCfYEM', title: 'How To: Abdominal Crunch (Hammer Strength)', ch: 'ScottHermanFitness' },
   'Cat-cow': { id: '1Y0YjXS9sKI', title: 'How to Do a Cat Cow Stretch: A Guide from Physical Therapists', ch: 'Hinge Health' },
   '90/90 hip switch': { id: 'm51AZSXMvEA', title: '90 90 Hip Switch', ch: 'The Active Life' },
   'Couch stretch': { id: 'Fg-lwNBzVV8', title: 'Couch Stretch', ch: "Men's Health" },

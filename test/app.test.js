@@ -37,6 +37,17 @@ t('six-week blocks keep Block 1 and rotate later blocks', () => {
   assert.ok(b2.includes('Standing Calf Raise') || b3.includes('Standing Calf Raise') || b2.includes('Seated Calf Raise') || b3.includes('Seated Calf Raise'));
   assert.ok(b2.includes('Standing Calf Raise'));
   assert.ok(b3.includes('Seated Calf Raise'));
+  const side = ['Cable Lateral Raise', 'Machine Lateral Raise', 'Leaning Cable Lateral Raise'];
+  assert.ok(b1.some(x => side.includes(x)), 'block 1 needs a side-delt lift');
+  assert.ok(b2.some(x => side.includes(x)), 'block 2 needs a side-delt lift');
+  assert.ok(b3.some(x => side.includes(x)), 'block 3 needs a side-delt lift');
+  assert.ok(!b2.includes('Reverse Pec Deck'));
+  assert.ok(!b3.includes('Reverse Pec Deck'));
+  for (const same of ['Machine High Row', 'Lying Leg Curl', 'Hammer Curl', 'Lat Pulldown', 'Cable Crunch']) {
+    assert.ok(!(b2.includes(same) && b3.includes(same)), same + ' should not sit in both later blocks');
+  }
+  assert.ok(b3.includes('Machine Crunch'));
+  assert.ok(b3.includes('Hack Squat'));
   for (const block of B) {
     assert.strictEqual(Object.keys(block.sessions).join(), '1,2,3');
     assert.strictEqual(block.sessions[1].exercises.length, 7);
@@ -54,9 +65,9 @@ t('six-week blocks keep Block 1 and rotate later blocks', () => {
       }
     }
   }
-  const swapped = ['Machine High Row', 'Pec Deck', 'Lying Leg Curl', 'Reverse Pec Deck', 'Hammer Curl', 'Overhead Cable Extension', 'Standing Calf Raise', 'Hip Thrust', 'Incline Dumbbell Curl', 'Decline Machine Press', 'Single-Arm Cable Row', 'Seated Calf Raise', 'Cable Fly'];
+  const swapped = ['Machine High Row', 'Pec Deck', 'Lying Leg Curl', 'Reverse Pec Deck', 'Hammer Curl', 'Overhead Cable Extension', 'Standing Calf Raise', 'Hip Thrust', 'Incline Dumbbell Curl', 'Decline Machine Press', 'Single-Arm Cable Row', 'Seated Calf Raise', 'Cable Fly', 'Machine Lateral Raise', 'Leaning Cable Lateral Raise', 'Hack Squat', 'Straight-Arm Pulldown', 'Cable Preacher Curl', 'Machine Crunch'];
   for (const m of swapped) {
-    assert.ok(/chest|back|hamstring|delt|brachialis|triceps|calf|glute|biceps|lats/i.test(g('MOV')[m].cue), m + ' cue names the target');
+    assert.ok(/chest|back|hamstring|delt|brachialis|triceps|calf|glute|biceps|lats|abs|quad/i.test(g('MOV')[m].cue), m + ' cue names the target');
     const img = g('MOV')[m].img;
     const file = g('MOV')[m].imgFile || '0.jpg';
     assert.ok(fs.existsSync(path.join(root, 'img', img, file)), m + ' missing ' + img);
@@ -249,7 +260,9 @@ t('demo player stays lazy and uses nocookie embeds', () => {
 
 t('service worker cache is the simplified build', () => {
   const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
-  assert.ok(sw.indexOf("baki-v49-six-week-blocks") !== -1);
+  assert.ok(sw.indexOf("baki-v50-side-delts") !== -1);
+  assert.ok(sw.indexOf('./img/Hack_Squat/0.jpg') !== -1);
+  assert.ok(sw.indexOf('./img/Ab_Crunch_Machine/0.jpg') !== -1);
   assert.ok(sw.indexOf('./img/Leg_Extension/0.svg') !== -1);
   assert.ok(sw.indexOf('./img/Hanging_Leg_Raise/1.jpg') !== -1);
   assert.ok(sw.indexOf('./img/Standing_Calf_Raises/0.jpg') !== -1);
