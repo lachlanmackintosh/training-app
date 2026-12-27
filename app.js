@@ -506,7 +506,7 @@ function renderWorkout(n, previewBlock) {
   view().innerHTML = `<div class="topbar"><a class="back" href="${back}" aria-label="Back">‹</a><div style="flex:1"><div class="muted small">${esc(previewing ? BLOCKS[idx].name + ' preview' : blockLabel())} · ${esc(p.mins || 'About 45–55 min')}</div><h1 style="font-size:22px;margin:0">${esc(p.title)}</h1><div class="subt">${esc(p.focus)}</div></div></div>
     <div class="note">${p.exercises.length} exercises. Drive the lift strongly, control the lowering. Breathe, sip water, no phone scrolling between sets.</div>
     ${!previewing && gymPending(ds) ? '<div class="note">Early session. This does not start the block clock. Block 1, Week 1 still begins on 22 February 2027.</div>' : ''}
-    ${previewing ? `<div class="note">Preview only. Open the current block from Train to log sets.</div>${p.exercises.map(ex => previewCard(ex)).join('')}` : `${p.exercises.map(ex => exerciseCard(ex, ds)).join('')}
+    ${previewing ? `<div class="note">Preview only. ${gymPending(ds) ? 'Use Log an early session from Train if you want to record sets. The block clock still starts on 22 February 2027.' : 'Open the current block from Train to log sets.'}</div>${p.exercises.map(ex => previewCard(ex)).join('')}` : `${p.exercises.map(ex => exerciseCard(ex, ds)).join('')}
     <button class="btn" style="margin-top:16px" data-act="finish" data-v="${p.n}">Finish ${esc(p.title)}</button>
     <p class="muted small" style="text-align:center">Every ticked set is saved on this phone straight away. Finishing moves the rotation on.</p>`}`;
   view().dataset.session = String(p.n);
