@@ -435,6 +435,33 @@ const MOBILITY = {
   holland: { name: 'Morning Slaps', mins: '13 min', sub: "Mike Holland's full 13-min routine · lymphatic hops, mobility & slaps", daily: true, follow: 'Morning Slaps follow-along', moves: [['Lymphatic Hops', 60], ['Body Waves', 60], ['Arm Swings', 60], ['Trunk Twists', 60], ['Dead Arms', 60], ['Golf Swings', 60], ['Marches', 60], ['Ballet Squats', 60], ['Horse Stance', 60], ['Body Slaps / Tapping', 180]] }
 };
 const MOB_ORDER = ['holland', 'surf', 'hips', 'shoulders', 'hams', 'flow', 'ankles', 'recover'];
+const MORNING = [
+  { id: 'holland', name: 'Morning Slaps', who: 'Mike Holland', mins: '13 min', sub: "Mike Holland's full 13-min routine · lymphatic hops, mobility & slaps", follow: 'Morning Slaps follow-along', def: true },
+  { id: 'koa', name: "Koa's Golden Stack", who: 'Koa Smith', mins: 'about 15–20 min', sub: 'Move, breath, then a short meditation.', follow: "Koa's Golden Stack",
+    parts: [
+      { h: 'Move', lines: ['Hops, arm swings front and side, hip hinges, floor rotations, gentle spine movement, 5 slow squats.'] },
+      { h: 'Breath', lines: ['Seated breathing rounds with short breath holds.'] },
+      { h: 'Meditation', lines: ['Hands on heart, forgiveness, then name five things you are grateful for. Optional journaling.'] }
+    ],
+    safety: 'Do breath holds seated or lying down, never in or near water or right before surfing.'
+  },
+  { id: 'brian', name: "Brian's Morning Flow", who: 'Brian Pruett', mins: '7 min', sub: 'Seven moves, 1 minute each.', follow: "Brian's Morning Flow",
+    moves: [
+      'Body bounces, like skipping with an invisible rope, with sharp nose exhales.',
+      'Trunk twists.',
+      'Downward dog to upward dog.',
+      'Straddle stretch with toe touches.',
+      '90/90 hip openers.',
+      'Cossack stretch.',
+      'Windshield wipers.'
+    ]
+  }
+];
+const MORNING_FINISH = [
+  '1 minute of slow, gentle nose breathing, seated.',
+  "1 minute to name 3 things you're grateful for.",
+  '1 minute to set one intention for the day. A short note or voice memo is fine.'
+];
 const NIGHTLY = { title: 'Foam roll before bed', mins: '5+ min', cue: MOB['Long foam roller chest opener'].cue };
 
 const RULES = [
@@ -543,6 +570,8 @@ const VIDEO = {
   'Prone cobra hold': { id: '5YHUiyDcBjE', title: 'Prone Cobra Exercise', ch: 'Sevrin Baker' },
   'Long foam roller chest opener': { id: 'zB3LbbtJMcU', start: 66, title: 'The 10 minute foam roller spinal stretch | Feat. Tim Keeley | No.54 | Physio REHAB', ch: 'Physio REHAB' },
   'Morning Slaps follow-along': { id: '2cGkDnj7b6g', start: 0, title: 'MIND BODY ENERGY MOVEMENTS (FLOW 2 WITH TAPPING 3 MIN)', ch: 'Michael Holland' },
+  "Koa's Golden Stack": { id: 'FYXzdbhfUEQ', title: 'The 15-Minute Practice That Saved My Life: The Golden Stack', ch: 'Koa Smith' },
+  "Brian's Morning Flow": { id: 'zLpUWvt-ev8', title: '7 minute mobility flow (do this every day)', ch: 'Brian Pruett' },
   'Lymphatic Hops': { id: '2cGkDnj7b6g', start: 27, title: 'MIND BODY ENERGY MOVEMENTS (FLOW 2 WITH TAPPING 3 MIN)', ch: 'Michael Holland' },
   'Body Waves': { id: '2cGkDnj7b6g', start: 94, title: 'MIND BODY ENERGY MOVEMENTS (FLOW 2 WITH TAPPING 3 MIN)', ch: 'Michael Holland' },
   'Arm Swings': { id: '2cGkDnj7b6g', start: 158, title: 'MIND BODY ENERGY MOVEMENTS (FLOW 2 WITH TAPPING 3 MIN)', ch: 'Michael Holland' },

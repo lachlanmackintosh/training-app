@@ -49,7 +49,8 @@ function dayState(ds = todayStr()) {
     posture: !!cur.posture,
     mobility: !!cur.mobility,
     basics: Object.assign({ water: false, electrolytes: false, creatine: false, magnesium: false }, cur.basics || {}),
-    holland: Object.assign({}, cur.holland || {})
+    holland: Object.assign({}, cur.holland || {}),
+    intention: typeof cur.intention === 'string' ? cur.intention : ''
   };
 }
 const nightlyDone = ds => !!load(LS.nightly, {})[ds];
@@ -320,11 +321,24 @@ function mobilityTick(st) {
 }
 function hollandTick() {
   const mo = MOBILITY.holland;
-  return `<div class="card hero"><b class="kicker">Morning · ${esc(mo.mins)}</b>
+  return `<div class="card hero"><b class="kicker">When you wake · ${esc(mo.mins)}</b>
     <div class="cardtitle" style="margin-top:4px">${esc(mo.name)}</div>
     <div class="muted small">${esc(mo.sub)}</div>
     <a class="btn" style="margin-top:14px" href="#/mobility/holland">Start Morning Slaps</a>
-    <div class="demorow">${demoBtn(mo.follow, 'Full Follow-Along Video')}${demoBtn('Body Slaps / Tapping', 'Body Slaps')}</div></div>`;
+    <div class="demorow">${demoBtn(mo.follow, 'Full Follow-Along Video')}${demoBtn('Body Slaps / Tapping', 'Body Slaps')}</div>
+    <a class="textlink" href="#/mobility/morning">Other morning routines</a></div>`;
+}
+function morningFinish(st) {
+  return `<details class="card fold"><summary>Optional · 3-minute finish</summary>
+    <ol class="bul small">${MORNING_FINISH.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
+    <label class="fld" style="display:block;margin-top:10px"><span class="muted small">Intention note, optional</span>
+      <textarea class="intent" data-act="intention" rows="2" placeholder="One intention for the day">${esc(st.intention || '')}</textarea></label>
+  </details>`;
+}
+function morningChoices() {
+  return `<div class="card"><b class="kicker">When you wake</b>
+    <div class="muted small" style="margin:4px 0 8px">Pick one morning routine. Morning Slaps stays the default.</div>
+    <ul class="list">${MORNING.map(r => `<li><a class="item" href="#/mobility/${r.id === 'holland' ? 'holland' : r.id}"><span><b>${esc(r.name)}</b>${r.def ? ' <span class="badge" style="margin-left:6px">Default</span>' : ''}<br><span class="muted small">${esc(r.who)} · ${esc(r.mins)}</span></span><span class="muted small">›</span></a></li>`).join('')}</ul></div>`;
 }
 function nightlyTick(ds) {
   const on = nightlyDone(ds);
@@ -546,6 +560,25 @@ function hollandMove(x, done) {
     </div></li>`;
 }
 function renderMobility(key) {
+  if (key === 'morning') {
+    view().innerHTML = `<div class="topbar"><a class="back" href="#/mobility" aria-label="Back">‹</a><div style="flex:1"><h1 style="font-size:22px;margin:0">Morning routines</h1><div class="subt">When you wake, including after a shift.</div></div></div>
+      ${morningChoices()}`;
+    return;
+  }
+  if (key === 'koa' || key === 'brian') {
+    const r = MORNING.find(x => x.id === key);
+    const st = dayState();
+    const body = key === 'koa'
+      ? `${r.parts.map(p => `<div class="card"><b>${esc(p.h)}</b><ul class="bul small">${p.lines.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}
+         <div class="note">${esc(r.safety)}</div>`
+      : `<div class="card"><ol class="bul">${r.moves.map(x => `<li>${esc(x)} <span class="muted small">1 min</span></li>`).join('')}</ol></div>`;
+    view().innerHTML = `<div class="topbar"><a class="back" href="#/mobility/morning" aria-label="Back">‹</a><div style="flex:1"><h1 style="font-size:22px;margin:0">${esc(r.name)}</h1><div class="subt">${esc(r.who)} · ${esc(r.mins)}</div></div></div>
+      <div class="note">When you wake. Follow the video.</div>
+      <button type="button" class="btn" data-act="demo" data-v="${esc(r.follow)}">${PLAY_ICON}Full Follow-Along Video</button>
+      ${body}
+      ${morningFinish(st)}`;
+    return;
+  }
   if (key) {
     const mo = MOBILITY[key]; if (!mo) return go('#/mobility');
     if (key === 'holland') {
@@ -553,7 +586,8 @@ function renderMobility(key) {
       view().innerHTML = `<div class="topbar"><a class="back" href="#/mobility" aria-label="Back">‹</a><div style="flex:1"><h1 style="font-size:22px;margin:0">${esc(mo.name)}</h1><div class="subt">${esc(mo.sub)}</div></div></div>
         <div class="note">One minute each, then 3 min body slaps and tapping. Stay loose, breathe, and follow Mike Holland’s video.</div>
         <button type="button" class="btn" data-act="demo" data-v="${esc(mo.follow)}">${PLAY_ICON}Full Follow-Along Video</button>
-        <div class="card"><ol class="moblist hollandlist">${mo.moves.map(x => hollandMove(x, done)).join('')}</ol></div>`;
+        <div class="card"><ol class="moblist hollandlist">${mo.moves.map(x => hollandMove(x, done)).join('')}</ol></div>
+        ${morningFinish(dayState())}`;
       return;
     }
     view().innerHTML = `<div class="topbar"><a class="back" href="#/mobility" aria-label="Back">‹</a><div style="flex:1"><h1 style="font-size:22px;margin:0">${esc(mo.name)}</h1><div class="subt">${esc(mo.mins)} · follow the list</div></div></div>
@@ -566,6 +600,7 @@ function renderMobility(key) {
   view().innerHTML = `<h1>Mobility</h1>
     <div class="subt">Short daily work, plus a routine when you want more.</div>
     ${hollandTick()}
+    ${morningChoices()}
     ${mobilityTick(st)}
     ${postureTick(st, false)}
     ${nightlyTick(ds)}
@@ -681,7 +716,9 @@ function finishSession(n) {
 }
 
 document.addEventListener('input', e => {
-  const t = e.target; if (!t.dataset || !t.dataset.f) return;
+  const t = e.target;
+  if (t.dataset && t.dataset.act === 'intention') { saveDay({ intention: t.value }); return; }
+  if (!t.dataset || !t.dataset.f) return;
   const row = t.closest('.setrow'); const ds = todayStr(), s = Number(row.dataset.set), m = t.dataset.m;
   lockBlockForWorkout();
   const k = keyOf(ds, m, s); draft[k] = Object.assign({}, draft[k], { [t.dataset.f]: t.value }); save(LS.draft, draft);
@@ -698,6 +735,9 @@ document.addEventListener('change', e => {
   }
   if (t.dataset && t.dataset.act === 'holland') {
     const st = dayState(); st.holland[t.dataset.v] = t.checked; saveDay({ holland: st.holland }); routeKeep();
+  }
+  if (t.dataset && t.dataset.act === 'intention') {
+    saveDay({ intention: t.value });
   }
 });
 document.addEventListener('click', e => {

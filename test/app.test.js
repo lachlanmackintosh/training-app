@@ -169,6 +169,34 @@ t('mobility keeps surf, hips, shoulders and recovery without neck work', () => {
   assert.ok(g('BASICS').map(b => b.id).join() === 'water,electrolytes,creatine,magnesium');
 });
 
+t('morning routines keep Morning Slaps as the default choice', () => {
+  const M = g('MORNING');
+  assert.strictEqual(M.map(r => r.id).join(), 'holland,koa,brian');
+  assert.strictEqual(M[0].name, 'Morning Slaps');
+  assert.ok(M[0].def);
+  assert.strictEqual(M[1].name, "Koa's Golden Stack");
+  assert.strictEqual(M[1].follow, "Koa's Golden Stack");
+  assert.ok(/never in or near water or right before surfing/.test(M[1].safety));
+  assert.strictEqual(M[1].parts.map(p => p.h).join(), 'Move,Breath,Meditation');
+  assert.strictEqual(M[2].name, "Brian's Morning Flow");
+  assert.strictEqual(M[2].moves.length, 7);
+  assert.ok(/invisible rope/.test(M[2].moves[0]));
+  assert.strictEqual(g('MORNING_FINISH').length, 3);
+  const V = g('VIDEO');
+  assert.strictEqual(V["Koa's Golden Stack"].id, 'FYXzdbhfUEQ');
+  assert.strictEqual(V["Brian's Morning Flow"].id, 'zLpUWvt-ev8');
+  assert.ok(V["Koa's Golden Stack"].start == null);
+  assert.ok(V["Brian's Morning Flow"].start == null);
+  assert.strictEqual(V["Koa's Golden Stack"].title, 'The 15-Minute Practice That Saved My Life: The Golden Stack');
+  assert.strictEqual(V["Brian's Morning Flow"].title, '7 minute mobility flow (do this every day)');
+  const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
+  assert.ok(app.includes('When you wake'));
+  assert.ok(app.includes('Other morning routines'));
+  assert.ok(app.includes('Optional · 3-minute finish'));
+  assert.ok(app.includes('Start Morning Slaps'));
+  assert.ok(!/getUserMedia|microphone/i.test(app));
+});
+
 t('food meals are Brekky, Lunch, Dinner with three options each', () => {
   const M = g('MEAL_IDEAS');
   assert.strictEqual(M.m1.label, 'Brekky');
@@ -228,6 +256,8 @@ t('every Train and Mobility exercise has a YouTube demo id', () => {
   check('Foam roller T-spine extension');
   check('Long foam roller chest opener');
   check('Morning Slaps follow-along');
+  check("Koa's Golden Stack");
+  check("Brian's Morning Flow");
   check('Body Slaps / Tapping');
   check('Hanging Knee Raise');
   assert.strictEqual(V['Morning Slaps follow-along'].id, '2cGkDnj7b6g');
@@ -260,7 +290,7 @@ t('demo player stays lazy and uses nocookie embeds', () => {
 
 t('service worker cache is the simplified build', () => {
   const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
-  assert.ok(sw.indexOf("baki-v50-side-delts") !== -1);
+  assert.ok(sw.indexOf("baki-v51-morning-routines") !== -1);
   assert.ok(sw.indexOf('./img/Hack_Squat/0.jpg') !== -1);
   assert.ok(sw.indexOf('./img/Ab_Crunch_Machine/0.jpg') !== -1);
   assert.ok(sw.indexOf('./img/Leg_Extension/0.svg') !== -1);

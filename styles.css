@@ -163,6 +163,11 @@ details.card.fold.bonus>summary{align-items:flex-start;padding:10px 0}
 details.card.fold.bonus>summary b{display:block;font-size:16px;letter-spacing:-.01em}
 .bonusblock{margin-top:12px}
 .bonusblock b{display:block;margin-bottom:2px}
+textarea.intent{
+  display:block;width:100%;min-height:72px;margin-top:6px;border-radius:14px;border:1px solid transparent;
+  background:var(--field);color:var(--text);font:inherit;font-size:16px;padding:12px;resize:vertical;
+}
+textarea.intent:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 
 /* exercise */
 .ex{background:var(--card);border:0;border-radius:22px;padding:16px;margin:12px 0}

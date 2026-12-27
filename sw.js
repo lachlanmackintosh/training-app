@@ -1,5 +1,5 @@
 /* Offline cache for Lockie Training */
-const CACHE = 'baki-v50-side-delts';
+const CACHE = 'baki-v51-morning-routines';
 const FILES = [
   "./",
   "./app.js",

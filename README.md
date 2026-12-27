@@ -15,7 +15,7 @@ The Train tab also has an optional Saturday / Day-Off Bonus section under the th
 
 Gym work runs in 6-week blocks. Block 1 is the current sessions. After 6 weeks the app moves to the next block, then cycles. Preview the other blocks from Train. Logged weights stay tied to the exercise name in `lockie.log.v1`.
 
-Mobility includes Morning Slaps: Mike Holland’s full 13-min routine, one tap from the top of the tab.
+Mobility includes a morning choice for when you wake. Morning Slaps stays the default: Mike Holland’s full 13-min routine. Koa’s Golden Stack and Brian’s Morning Flow are the other options, each with an optional 3-minute finish.
 
 On iPhone: open in Safari → Share → Add to Home Screen, then launch from the icon.
 
