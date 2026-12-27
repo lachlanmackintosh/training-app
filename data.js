@@ -27,23 +27,44 @@ const MOV = {
   'Face Pull': { img: 'Face_Pull', cue: 'Rope at face height, pull to the eyes with elbows high and thumbs back. Push close to failure, drive the lift strongly, control the lowering. Breathe, sip water, no phone scrolling between sets.', aliases: ['Face pull'] },
   'Cable Curl': { img: 'Cable_Hammer_Curls_-_Rope_Attachment', cue: 'Elbows by the sides, curl up, squeeze, lower slowly. Push close to failure, drive the lift strongly, control the lowering. Breathe, sip water, no phone scrolling between sets.' },
   'Rope Pushdown': { img: 'Triceps_Pushdown_-_Rope_Attachment', cue: 'Elbows pinned, push down and spread the rope at the bottom. Push close to failure, drive the lift strongly, control the lowering. Breathe, sip water, no phone scrolling between sets.', aliases: ['Rope pushdown'] },
-  'Farmer Carry': { img: 'Farmers_Walk', cue: 'Heavy bells, stand tall, shoulders down, short quick strides. Don’t let the weights swing. Breathe, sip water, no phone scrolling between sets.', lower: true, metric: 'm', aliases: ['Farmer carry'] }
+  'Farmer Carry': { img: 'Farmers_Walk', cue: 'Heavy bells, stand tall, shoulders down, short quick strides. Don’t let the weights swing. Breathe, sip water, no phone scrolling between sets.', lower: true, metric: 'm', aliases: ['Farmer carry'] },
+  'Hanging Knee Raise': { img: 'Hanging_Leg_Raise', imgFile: '1.jpg', cue: 'Hang from a bar, knees together. Curl the pelvis up as the knees rise, then lower slowly with no swinging. Push close to failure, drive the lift strongly, control the lowering. Breathe, sip water, no phone scrolling between sets.', bw: true },
+  'Machine High Row': { img: 'Leverage_High_Row', cue: 'Upper back. Chest on the pad, pull the handles down and back with the elbows high. Push close to failure, drive the lift strongly, control the lowering. Breathe, sip water, no phone scrolling between sets.' },
+  'Pec Deck': { img: 'Butterfly', cue: 'Mid chest. Sit tall, bring the handles together in front of the chest, then open under control. Push close to failure, drive the lift strongly, control the lowering. Breathe, sip water, no phone scrolling between sets.' },
+  'Lying Leg Curl': { img: 'Lying_Leg_Curls', cue: 'Hamstrings, hips long. Lie face down, curl the pad toward the glutes, lower slowly. Push close to failure, drive the lift strongly, control the lowering. Breathe, sip water, no phone scrolling between sets.', lower: true },
+  'Reverse Pec Deck': { img: 'Reverse_Machine_Flyes', cue: 'Rear delts. Chest on the pad, open the arms out to the sides, keep the shoulders down. Push close to failure, drive the lift strongly, control the lowering. Breathe, sip water, no phone scrolling between sets.' },
+  'Hammer Curl': { img: 'Hammer_Curls', cue: 'Brachialis. Palms face each other, curl up, lower slowly. Cable rope is fine. Push close to failure, drive the lift strongly, control the lowering. Breathe, sip water, no phone scrolling between sets.' },
+  'Overhead Cable Extension': { img: 'Cable_Rope_Overhead_Triceps_Extension', cue: 'Triceps long head. Rope behind the head, elbows point forward, extend up and apart. Push close to failure, drive the lift strongly, control the lowering. Breathe, sip water, no phone scrolling between sets.' },
+  'Standing Calf Raise': { img: 'Standing_Calf_Raises', cue: 'Calf raise, upper calf. Stand tall, drop the heels for a stretch, rise onto the balls of the feet. Push close to failure, drive the lift strongly, control the lowering. Breathe, sip water, no phone scrolling between sets.', lower: true },
+  'Hip Thrust': { img: 'Barbell_Hip_Thrust', cue: 'Glutes. Upper back on the bench or machine pad, drive the hips up and squeeze at the top. Push close to failure, drive the lift strongly, control the lowering. Breathe, sip water, no phone scrolling between sets.', lower: true },
+  'Incline Dumbbell Curl': { img: 'Incline_Dumbbell_Curl', cue: 'Biceps long head. Sit back on an incline, arms hang, curl without swinging. Push close to failure, drive the lift strongly, control the lowering. Breathe, sip water, no phone scrolling between sets.' },
+  'Decline Machine Press': { img: 'Leverage_Decline_Chest_Press', cue: 'Lower chest. Press the handles down and slightly together, lower under control. Push close to failure, drive the lift strongly, control the lowering. Breathe, sip water, no phone scrolling between sets.' },
+  'Single-Arm Cable Row': { img: 'Seated_One-arm_Cable_Pulley_Rows', cue: 'Lats and mid-back, one side at a time. Sit tall, pull the handle to the hip, no twisting. Push close to failure, drive the lift strongly, control the lowering. Breathe, sip water, no phone scrolling between sets.' },
+  'Seated Calf Raise': { img: 'Seated_Calf_Raise', cue: 'Calf raise, lower calf. Knees bent, drop the heels, then rise and squeeze. Push close to failure, drive the lift strongly, control the lowering. Breathe, sip water, no phone scrolling between sets.', lower: true },
+  'Cable Fly': { img: 'Cable_Crossover', cue: 'Mid chest, long stretch. Soft elbows, bring the handles together in front of the chest. Push close to failure, drive the lift strongly, control the lowering. Breathe, sip water, no phone scrolling between sets.' },
+  'Machine Lateral Raise': { img: 'Side_Lateral_Raise', cue: 'Side delts. Raise the arms out to shoulder height, lower slowly. Dumbbells are fine if the machine is taken. Push close to failure, drive the lift strongly, control the lowering. Breathe, sip water, no phone scrolling between sets.' },
+  'Leaning Cable Lateral Raise': { img: 'Bent_Over_Low-Pulley_Side_Lateral', cue: 'Side delts. Lean away from the low cable, raise the handle out to the side, lower slowly. Push close to failure, drive the lift strongly, control the lowering. Breathe, sip water, no phone scrolling between sets.' },
+  'Hack Squat': { img: 'Hack_Squat', cue: 'Quads. Back on the pad, lower until the thighs are near parallel, drive up without locking the knees hard. Push close to failure, drive the lift strongly, control the lowering. Breathe, sip water, no phone scrolling between sets.', lower: true },
+  'Straight-Arm Pulldown': { img: 'Straight-Arm_Pulldown', cue: 'Lats, arms long. Soft elbows, pull the bar down to the thighs, let it rise under control. Push close to failure, drive the lift strongly, control the lowering. Breathe, sip water, no phone scrolling between sets.' },
+  'Cable Preacher Curl': { img: 'Cable_Preacher_Curl', cue: 'Biceps short head. Upper arms on the pad, curl the bar up, lower to a full stretch. Push close to failure, drive the lift strongly, control the lowering. Breathe, sip water, no phone scrolling between sets.' },
+  'Machine Crunch': { img: 'Ab_Crunch_Machine', cue: 'Abs. Sit tall, crunch the ribs toward the hips, return slowly. Cable crunch is fine if the machine is taken. Push close to failure, drive the lift strongly, control the lowering. Breathe, sip water, no phone scrolling between sets.' }
 };
 
 const SESSIONS = {
   1: {
-    n: 1, title: 'Session 1', focus: 'Legs, back, chest, shoulders',
+    n: 1, title: 'Session 1', focus: 'Legs, back, chest, shoulders, arms', mins: 'about 45–55 min',
     exercises: [
       { id: 'S1E1', parts: ['Leg Press or Hack Squat'], sets: 3, min: 8, max: 10, rest: 90 },
       { id: 'S1E2', parts: ['Chest-Supported Machine Row'], sets: 3, min: 8, max: 10, rest: 90 },
       { id: 'S1E3', parts: ['Machine Incline Press'], sets: 3, min: 8, max: 10, rest: 90 },
       { id: 'S1E4', parts: ['Seated Leg Curl'], sets: 3, min: 10, max: 12, rest: 75 },
       { id: 'S1E5', parts: ['Lat Pulldown'], sets: 3, min: 8, max: 10, rest: 90 },
-      { id: 'S1E6', parts: ['Cable Lateral Raise'], sets: 3, min: 12, max: 15, rest: 60 }
+      { id: 'S1E6', parts: ['Cable Lateral Raise'], sets: 3, min: 12, max: 15, rest: 60 },
+      { id: 'S1E7', parts: ['Cable Curl', 'Rope Pushdown'], sets: 2, min: 10, max: 12, rest: 60, superset: true, note: 'Same cable stack as lateral raises — quick 2-set arm finisher.' }
     ]
   },
   2: {
-    n: 2, title: 'Session 2', focus: 'Hinge, shoulders, back, legs, chest',
+    n: 2, title: 'Session 2', focus: 'Hinge, shoulders, back, legs, chest', mins: 'about 35–45 min',
     exercises: [
       { id: 'S2E1', parts: ['Trap Bar Deadlift'], sets: 3, min: 6, max: 8, rest: 120, note: 'No trap bar? 45° back extension or machine RDL.' },
       { id: 'S2E2', parts: ['Machine Shoulder Press'], sets: 3, min: 8, max: 10, rest: 90 },
@@ -54,17 +75,161 @@ const SESSIONS = {
     ]
   },
   3: {
-    n: 3, title: 'Session 3', focus: 'Pull, legs, chest, arms, carry',
+    n: 3, title: 'Session 3', focus: 'Pull, legs, chest, arms, carry, abs', mins: 'about 45–55 min',
     exercises: [
       { id: 'S3E1', parts: ['Pull-Ups'], sets: 3, min: 6, max: 10, rest: 90, note: 'Assisted pull-up machine is fine.' },
       { id: 'S3E2', parts: ['Leg Press or Split Squat'], sets: 3, min: 8, max: 10, rest: 90 },
       { id: 'S3E3', parts: ['Machine Chest Press'], sets: 3, min: 8, max: 10, rest: 90 },
       { id: 'S3E4', parts: ['Face Pull'], sets: 3, min: 12, max: 15, rest: 60 },
       { id: 'S3E5', parts: ['Cable Curl', 'Rope Pushdown'], sets: 3, min: 10, max: 12, rest: 60, superset: true },
-      { id: 'S3E6', parts: ['Farmer Carry'], sets: 3, min: 30, max: 40, rest: 75 }
+      { id: 'S3E6', parts: ['Farmer Carry'], sets: 3, min: 30, max: 40, rest: 75 },
+      { id: 'S3E7', parts: ['Hanging Knee Raise'], sets: 3, min: 8, max: 12, rest: 60, note: 'Curl the pelvis up at the top; slow lowering, no swinging.' }
     ]
   }
 };
+
+const BLOCK2 = {
+  1: {
+    n: 1, title: 'Session 1', focus: 'Legs, upper back, mid chest, hams, side delts, arms', mins: 'about 45–55 min',
+    exercises: [
+      { id: 'B2S1E1', parts: ['Leg Press or Hack Squat'], sets: 3, min: 8, max: 10, rest: 90 },
+      { id: 'B2S1E2', parts: ['Machine High Row'], sets: 3, min: 8, max: 10, rest: 90, note: 'Upper back. Chest-supported high row is the same idea if this machine is taken.' },
+      { id: 'B2S1E3', parts: ['Pec Deck'], sets: 3, min: 10, max: 12, rest: 75, note: 'Mid chest. Cable fly is fine if the pec deck is taken.' },
+      { id: 'B2S1E4', parts: ['Lying Leg Curl'], sets: 3, min: 10, max: 12, rest: 75, note: 'Hamstrings with the hips long. Seated curl is the swap if this machine is taken.' },
+      { id: 'B2S1E5', parts: ['Lat Pulldown'], sets: 3, min: 8, max: 10, rest: 90 },
+      { id: 'B2S1E6', parts: ['Machine Lateral Raise'], sets: 3, min: 12, max: 15, rest: 60, note: 'Side delts. Dumbbell lateral raise is fine if the machine is taken.' },
+      { id: 'B2S1E7', parts: ['Hammer Curl', 'Overhead Cable Extension'], sets: 2, min: 10, max: 12, rest: 60, superset: true, note: 'Brachialis and triceps long head — quick 2-set arm finisher.' }
+    ]
+  },
+  2: {
+    n: 2, title: 'Session 2', focus: 'Hinge, shoulders, back, calves, chest, abs', mins: 'about 35–45 min',
+    exercises: [
+      { id: 'B2S2E1', parts: ['Trap Bar Deadlift'], sets: 3, min: 6, max: 8, rest: 120, note: 'No trap bar? 45° back extension or machine RDL.' },
+      { id: 'B2S2E2', parts: ['Machine Shoulder Press'], sets: 3, min: 8, max: 10, rest: 90 },
+      { id: 'B2S2E3', parts: ['Seated Cable Row'], sets: 3, min: 10, max: 12, rest: 75 },
+      { id: 'B2S2E4', parts: ['Standing Calf Raise'], sets: 3, min: 10, max: 15, rest: 60, note: 'Calf raise for the upper calf. Leg press calf press is fine.' },
+      { id: 'B2S2E5', parts: ['Machine Chest Press'], sets: 3, min: 8, max: 10, rest: 90, note: 'Pec deck is fine if the chest press is taken.' },
+      { id: 'B2S2E6', parts: ['Cable Crunch'], sets: 3, min: 12, max: 15, rest: 60 }
+    ]
+  },
+  3: {
+    n: 3, title: 'Session 3', focus: 'Pull, glutes, upper chest, arms, carry, abs', mins: 'about 45–55 min',
+    exercises: [
+      { id: 'B2S3E1', parts: ['Pull-Ups'], sets: 3, min: 6, max: 10, rest: 90, note: 'Assisted pull-up machine is fine.' },
+      { id: 'B2S3E2', parts: ['Hip Thrust'], sets: 3, min: 8, max: 10, rest: 90, note: 'Glutes. Hip-thrust machine or barbell both work.' },
+      { id: 'B2S3E3', parts: ['Machine Incline Press'], sets: 3, min: 8, max: 10, rest: 90 },
+      { id: 'B2S3E4', parts: ['Face Pull'], sets: 3, min: 12, max: 15, rest: 60 },
+      { id: 'B2S3E5', parts: ['Incline Dumbbell Curl', 'Rope Pushdown'], sets: 3, min: 10, max: 12, rest: 60, superset: true, note: 'Biceps long head, then triceps with the elbows pinned.' },
+      { id: 'B2S3E6', parts: ['Farmer Carry'], sets: 3, min: 30, max: 40, rest: 75 },
+      { id: 'B2S3E7', parts: ['Hanging Knee Raise'], sets: 3, min: 8, max: 12, rest: 60, note: 'Curl the pelvis up at the top; slow lowering, no swinging.' }
+    ]
+  }
+};
+
+const BLOCK3 = {
+  1: {
+    n: 1, title: 'Session 1', focus: 'Hack squat, mid-back, lower chest, hams, side delts, arms', mins: 'about 45–55 min',
+    exercises: [
+      { id: 'B3S1E1', parts: ['Hack Squat'], sets: 3, min: 8, max: 10, rest: 90, note: 'Quads. Leg press is fine if the hack squat is taken.' },
+      { id: 'B3S1E2', parts: ['Chest-Supported Machine Row'], sets: 3, min: 8, max: 10, rest: 90 },
+      { id: 'B3S1E3', parts: ['Decline Machine Press'], sets: 3, min: 8, max: 10, rest: 90, note: 'Lower chest. Decline press machine, or a slight decline dumbbell press.' },
+      { id: 'B3S1E4', parts: ['Seated Leg Curl'], sets: 3, min: 10, max: 12, rest: 75 },
+      { id: 'B3S1E5', parts: ['Straight-Arm Pulldown'], sets: 3, min: 10, max: 12, rest: 75, note: 'Lats with the arms long. Lat pulldown is fine if the cable is taken.' },
+      { id: 'B3S1E6', parts: ['Leaning Cable Lateral Raise'], sets: 3, min: 12, max: 15, rest: 60, note: 'Side delts. Lean away from the stack. Behind-the-body cable raise is the same idea.' },
+      { id: 'B3S1E7', parts: ['Cable Preacher Curl', 'Rope Pushdown'], sets: 2, min: 10, max: 12, rest: 60, superset: true, note: 'Biceps short head, then triceps — quick 2-set arm finisher.' }
+    ]
+  },
+  2: {
+    n: 2, title: 'Session 2', focus: 'Hinge, shoulders, one-arm back, calves, chest, abs', mins: 'about 35–45 min',
+    exercises: [
+      { id: 'B3S2E1', parts: ['Trap Bar Deadlift'], sets: 3, min: 6, max: 8, rest: 120, note: 'No trap bar? 45° back extension or machine RDL.' },
+      { id: 'B3S2E2', parts: ['Machine Shoulder Press'], sets: 3, min: 8, max: 10, rest: 90 },
+      { id: 'B3S2E3', parts: ['Single-Arm Cable Row'], sets: 3, min: 10, max: 12, rest: 75, note: 'Lats and mid-back, one side at a time. Match reps left and right.' },
+      { id: 'B3S2E4', parts: ['Seated Calf Raise'], sets: 3, min: 12, max: 15, rest: 60, note: 'Calf raise for the lower calf. Knees stay bent.' },
+      { id: 'B3S2E5', parts: ['Machine Chest Press'], sets: 3, min: 8, max: 10, rest: 90, note: 'Pec deck is fine if the chest press is taken.' },
+      { id: 'B3S2E6', parts: ['Machine Crunch'], sets: 3, min: 12, max: 15, rest: 60, note: 'Abs. Cable crunch is fine if the machine is taken.' }
+    ]
+  },
+  3: {
+    n: 3, title: 'Session 3', focus: 'Pull, legs, chest fly, arms, carry, abs', mins: 'about 45–55 min',
+    exercises: [
+      { id: 'B3S3E1', parts: ['Pull-Ups'], sets: 3, min: 6, max: 10, rest: 90, note: 'Assisted pull-up machine is fine.' },
+      { id: 'B3S3E2', parts: ['Leg Press or Split Squat'], sets: 3, min: 8, max: 10, rest: 90 },
+      { id: 'B3S3E3', parts: ['Cable Fly'], sets: 3, min: 10, max: 12, rest: 75, note: 'Mid chest with a long stretch. Pec deck is fine if the cables are taken.' },
+      { id: 'B3S3E4', parts: ['Face Pull'], sets: 3, min: 12, max: 15, rest: 60 },
+      { id: 'B3S3E5', parts: ['Cable Curl', 'Overhead Cable Extension'], sets: 3, min: 10, max: 12, rest: 60, superset: true, note: 'Biceps, then triceps long head.' },
+      { id: 'B3S3E6', parts: ['Farmer Carry'], sets: 3, min: 30, max: 40, rest: 75 },
+      { id: 'B3S3E7', parts: ['Hanging Knee Raise'], sets: 3, min: 8, max: 12, rest: 60, note: 'Curl the pelvis up at the top; slow lowering, no swinging.' }
+    ]
+  }
+};
+
+const BLOCKS = [
+  { n: 1, name: 'Block 1', sessions: SESSIONS },
+  { n: 2, name: 'Block 2', sessions: BLOCK2 },
+  { n: 3, name: 'Block 3', sessions: BLOCK3 }
+];
+const BLOCK_WEEKS = 6;
+
+function ymdDiffDays(startYmd, todayYmd) {
+  const a = String(startYmd).split('-').map(Number), b = String(todayYmd).split('-').map(Number);
+  return Math.round((Date.UTC(b[0], b[1] - 1, b[2]) - Date.UTC(a[0], a[1] - 1, a[2])) / 86400000);
+}
+function blockProgress(startYmd, todayYmd, blockCount) {
+  const count = blockCount || (typeof BLOCKS !== 'undefined' ? BLOCKS.length : 3);
+  const days = Math.max(0, ymdDiffDays(startYmd, todayYmd));
+  const span = BLOCK_WEEKS * 7;
+  const idx = Math.floor(days / span) % count;
+  const week = Math.floor((days % span) / 7) + 1;
+  return { idx, block: idx + 1, week, days, label: 'Block ' + (idx + 1) + ' · Week ' + week + ' of 6' };
+}
+
+const BONUS = [
+  {
+    id: 'sprints',
+    title: 'Sprint-Maxxing — Field Sprints',
+    meta: '25–30 min · Grass or gentle hill',
+    blocks: [
+      { h: 'Warm-up (10 min)', lines: ['2 easy jog laps, leg swings 10 e/s (front/back + side-to-side), high knees 2×20 m, skips 2×20 m, pogo hops 2×20, build-up runs at 60%, 70%, 80%.'] },
+      { h: 'The Sprints', note: 'Full 3-min easy recovery — speed, not puffing.', lines: ['Weeks 1–3: 4 × 40 m @ 80% · 3 min rest', 'Weeks 4–6: 4–5 × 60 m @ 90% · 3 min rest', 'Week 7+: 4–6 × 80 m @ full send · 3 min rest'] },
+      { h: 'Cool-down', lines: ['1 easy lap.'] },
+      { h: 'Rules', lines: ['Sprint fresh on a Day Off (never after heavy legs). Start on grass or a gentle hill for Weeks 1–3. Stop immediately if a hamstring feels tight or grabby.'] }
+    ]
+  },
+  {
+    id: 'bike',
+    title: 'Sprint-Maxxing — 10-Min Bike',
+    meta: '10 min · Spin or air bike',
+    blocks: [
+      { h: 'The session', lines: ['3 min easy spin warm-up → 2–3 × 20 sec all-out (heavy resistance) with 2–3 min super-easy spin recovery between each → 2 min easy cool-down.'] },
+      { h: 'Note', lines: ['Best joint-friendly swap for rain, tired post-shift weeks, or heavy legs.'] }
+    ]
+  },
+  {
+    id: 'sand',
+    title: 'Beach / Sand Hill Sprints',
+    meta: '20–25 min · Gold Coast beach',
+    blocks: [
+      { h: 'The session', lines: ['8–10 min dynamic warm-up → 6–8 × 15–20 sec soft-sand or dune sprints (easy recovery back to the start, 90–120 s rest) → optional ocean plunge/swim.'] }
+    ]
+  },
+  {
+    id: 'mma',
+    title: 'MMA Bag / Shadowbox Rounds',
+    meta: '20–25 min · Combat conditioning',
+    blocks: [
+      { h: 'The session', lines: ['5 min shadowbox & shoulder/hip warm-up → 5 × 3-min rounds (heavy bag, pads, or shadowboxing; 1 min rest between rounds) → 2-min core finisher.'] }
+    ]
+  },
+  {
+    id: 'mates',
+    title: 'Mates / Social Sweat',
+    meta: '30–45 min · Wildcard',
+    blocks: [
+      { h: 'Coach Kyle’s Saturday wildcard', lines: ['Jump into a group fitness class, boxing/BJJ session, touch footy, or a social 5 km run with mates. Keep it fun, no pressure.'] }
+    ]
+  }
+];
 
 const SHIFT_GUIDE = {
   day: {
@@ -270,10 +435,38 @@ const MOBILITY = {
   holland: { name: 'Morning Slaps', mins: '13 min', sub: "Mike Holland's full 13-min routine · lymphatic hops, mobility & slaps", daily: true, follow: 'Morning Slaps follow-along', moves: [['Lymphatic Hops', 60], ['Body Waves', 60], ['Arm Swings', 60], ['Trunk Twists', 60], ['Dead Arms', 60], ['Golf Swings', 60], ['Marches', 60], ['Ballet Squats', 60], ['Horse Stance', 60], ['Body Slaps / Tapping', 180]] }
 };
 const MOB_ORDER = ['holland', 'surf', 'hips', 'shoulders', 'hams', 'flow', 'ankles', 'recover'];
+const MORNING = [
+  { id: 'holland', name: 'Morning Slaps', who: 'Mike Holland', mins: '13 min', sub: "Mike Holland's full 13-min routine · lymphatic hops, mobility & slaps", follow: 'Morning Slaps follow-along', def: true },
+  { id: 'koa', name: "Koa's Golden Stack", who: 'Koa Smith', mins: 'about 15–20 min', sub: 'Move, breath, then a short meditation.', follow: "Koa's Golden Stack",
+    parts: [
+      { h: 'Move', lines: ['Hops, arm swings front and side, hip hinges, floor rotations, gentle spine movement, 5 slow squats.'] },
+      { h: 'Breath', lines: ['Seated breathing rounds with short breath holds.'] },
+      { h: 'Meditation', lines: ['Hands on heart, forgiveness, then name five things you are grateful for. Optional journaling.'] }
+    ],
+    safety: 'Do breath holds seated or lying down, never in or near water or right before surfing.'
+  },
+  { id: 'brian', name: "Brian's Morning Flow", who: 'Brian Pruett', mins: '7 min', sub: 'Seven moves, 1 minute each.', follow: "Brian's Morning Flow",
+    moves: [
+      'Body bounces, like skipping with an invisible rope, with sharp nose exhales.',
+      'Trunk twists.',
+      'Downward dog to upward dog.',
+      'Straddle stretch with toe touches.',
+      '90/90 hip openers.',
+      'Cossack stretch.',
+      'Windshield wipers.'
+    ]
+  }
+];
+const MORNING_FINISH = [
+  '1 minute of slow, gentle nose breathing, seated.',
+  "1 minute to name 3 things you're grateful for.",
+  '1 minute to set one intention for the day. A short note or voice memo is fine.'
+];
 const NIGHTLY = { title: 'Foam roll before bed', mins: '5+ min', cue: MOB['Long foam roller chest opener'].cue };
 
 const RULES = [
-  'Three full-body gym sessions on days off. Rotate Session 1 → 2 → 3, then back to 1.',
+  'Three full-body gym sessions on days off. Rotate Session 1 → 2 → 3, then back to 1. Optional Saturday / Day-Off Bonus work never moves that rotation.',
+  'Every 6 weeks the exercises rotate to a new block. Same simple machines and cables, close to failure, about 45–60 min max.',
   'Push every working set close to failure. Drive the lift strongly, control the lowering.',
   'Never miss 2 gym sessions in a row.',
   'Surfing is your cardio.',
@@ -319,6 +512,25 @@ const VIDEO = {
   'Cable Curl': { id: 'AsAVbj7puKo', title: 'How To: Outside Grip Cable EZ-Curls (LF Cable)', ch: 'ScottHermanFitness' },
   'Rope Pushdown': { id: 'vB5OHsJ3EME', title: 'How To: Rope Push-Down', ch: 'ScottHermanFitness' },
   'Farmer Carry': { id: 'NH7Xv-7NQNQ', title: 'How To Perform Farmer Carry Exercise Tutorial', ch: 'Buff Dudes Workouts' },
+  'Hanging Knee Raise': { id: 'dPwg1E_ygjc', title: 'How To Do HANGING KNEE RAISES | Exercise Demonstration Video and Guide', ch: 'Live Lean TV Daily Exercises' },
+  'Machine High Row': { id: 'doXb_lcK93M', title: 'Hammer Strength High Row Full Demo', ch: 'nptitim1' },
+  'Pec Deck': { id: 'H4mVGHaK2f4', title: 'How to PERFECT The Pec Deck | (CHEST FLY MISTAKES & TIPS)', ch: 'Colossus Fitness' },
+  'Lying Leg Curl': { id: '1Tq3QdYUuHs', title: 'How To: Prone Leg Curl (Cybex)', ch: 'ScottHermanFitness' },
+  'Reverse Pec Deck': { id: 'n-9finiok2A', title: 'How To Do A Reverse Fly', ch: 'Red Dot Fitness' },
+  'Hammer Curl': { id: 'zC3nLlEvin4', title: 'How To: Dumbbell Hammer Curl', ch: 'ScottHermanFitness' },
+  'Overhead Cable Extension': { id: 'EfSIDiZ28Tw', title: 'Cable Rope Overhead Triceps Extension | FULL TUTORIAL |Techniques to get more growth! | Atlasthetics', ch: 'ATLASTHETICS' },
+  'Standing Calf Raise': { id: 'YMmgqO8Jo-k', title: 'How To: Standing Calf (BM)', ch: 'ScottHermanFitness' },
+  'Hip Thrust': { id: 'SEdqd1n0cvg', title: 'How To: Hip Thrust', ch: 'ScottHermanFitness' },
+  'Incline Dumbbell Curl': { id: 'soxrZlIl35U', title: 'How To: Seated Incline Dumbbell Bicep Curl', ch: 'ScottHermanFitness' },
+  'Decline Machine Press': { id: '4aciQfgJosM', title: 'How To: Hammerstrength Decline Chest Press', ch: 'Bodyplex Milledgeville' },
+  'Single-Arm Cable Row': { id: 'CrylzZHfO1c', title: 'Single Arm Seated Cable Row | How To Perform It Correctly', ch: 'KAGED' },
+  'Seated Calf Raise': { id: 'JbyjNymZOt0', title: 'How to Do Seated Calf Raises', ch: 'LIVESTRONG' },
+  'Cable Fly': { id: 'WEM9FCIPlxQ', title: 'How To: Middle Cable Chest Fly', ch: 'ScottHermanFitness' },
+  'Machine Lateral Raise': { id: 'FCt74ymPSTU', title: 'Machine Lateral Raise | COMPLETE GUIDE | Best technique and tips | Bodybuilding | Atlasthetics', ch: 'ATLASTHETICS' },
+  'Leaning Cable Lateral Raise': { id: 'DXPQTOV-s9g', title: 'How to: Single-Arm Cable Lateral Raise (Facing Away) | Improve Form & Grow Your Medial Delts', ch: 'Physique Development' },
+  'Straight-Arm Pulldown': { id: 'AjCCGN2tU3Q', title: 'How To: Standing Lat Pushdown (Cable Machine)', ch: 'ScottHermanFitness' },
+  'Cable Preacher Curl': { id: 'oZQK7UxwDJo', title: 'Cable Preacher Curls - Bigger Bicep Size Secret', ch: 'Health Hunt' },
+  'Machine Crunch': { id: '_O1xunCfYEM', title: 'How To: Abdominal Crunch (Hammer Strength)', ch: 'ScottHermanFitness' },
   'Cat-cow': { id: '1Y0YjXS9sKI', title: 'How to Do a Cat Cow Stretch: A Guide from Physical Therapists', ch: 'Hinge Health' },
   '90/90 hip switch': { id: 'm51AZSXMvEA', title: '90 90 Hip Switch', ch: 'The Active Life' },
   'Couch stretch': { id: 'Fg-lwNBzVV8', title: 'Couch Stretch', ch: "Men's Health" },
@@ -358,6 +570,8 @@ const VIDEO = {
   'Prone cobra hold': { id: '5YHUiyDcBjE', title: 'Prone Cobra Exercise', ch: 'Sevrin Baker' },
   'Long foam roller chest opener': { id: 'zB3LbbtJMcU', start: 66, title: 'The 10 minute foam roller spinal stretch | Feat. Tim Keeley | No.54 | Physio REHAB', ch: 'Physio REHAB' },
   'Morning Slaps follow-along': { id: '2cGkDnj7b6g', start: 0, title: 'MIND BODY ENERGY MOVEMENTS (FLOW 2 WITH TAPPING 3 MIN)', ch: 'Michael Holland' },
+  "Koa's Golden Stack": { id: 'FYXzdbhfUEQ', title: 'The 15-Minute Practice That Saved My Life: The Golden Stack', ch: 'Koa Smith' },
+  "Brian's Morning Flow": { id: 'zLpUWvt-ev8', title: '7 minute mobility flow (do this every day)', ch: 'Brian Pruett' },
   'Lymphatic Hops': { id: '2cGkDnj7b6g', start: 27, title: 'MIND BODY ENERGY MOVEMENTS (FLOW 2 WITH TAPPING 3 MIN)', ch: 'Michael Holland' },
   'Body Waves': { id: '2cGkDnj7b6g', start: 94, title: 'MIND BODY ENERGY MOVEMENTS (FLOW 2 WITH TAPPING 3 MIN)', ch: 'Michael Holland' },
   'Arm Swings': { id: '2cGkDnj7b6g', start: 158, title: 'MIND BODY ENERGY MOVEMENTS (FLOW 2 WITH TAPPING 3 MIN)', ch: 'Michael Holland' },

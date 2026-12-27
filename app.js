@@ -8,7 +8,8 @@ const LS = {
   timer: 'lockie.timer.v1',
   day: 'lockie.day.v1',
   rotation: 'lockie.rotation.v1',
-  nightly: 'lockie.nightly.v1'
+  nightly: 'lockie.nightly.v1',
+  blocks: 'lockie.blocks.v1'
 };
 try { ['lockie.gemini.key', 'lockie.ai.chat.v1', 'lockie.ai.speak.v1', 'lockie.ai.undo.v1', 'lockie.openai.key', 'lockie.openai.model'].forEach(k => localStorage.removeItem(k)); } catch (e) { /* storage blocked */ }
 
@@ -48,7 +49,8 @@ function dayState(ds = todayStr()) {
     posture: !!cur.posture,
     mobility: !!cur.mobility,
     basics: Object.assign({ water: false, electrolytes: false, creatine: false, magnesium: false }, cur.basics || {}),
-    holland: Object.assign({}, cur.holland || {})
+    holland: Object.assign({}, cur.holland || {}),
+    intention: typeof cur.intention === 'string' ? cur.intention : ''
   };
 }
 const nightlyDone = ds => !!load(LS.nightly, {})[ds];
@@ -72,7 +74,51 @@ function rotation() {
 function saveRotation(r) { save(LS.rotation, r); }
 function nextAfter(n) { return n === 3 ? 1 : n + 1; }
 
-const sessionOf = n => SESSIONS[n] || SESSIONS[1];
+function blockState() {
+  const st = load(LS.blocks, {});
+  if (!st.start || !/^\d{4}-\d{2}-\d{2}$/.test(st.start)) {
+    st.start = todayStr();
+    save(LS.blocks, st);
+  }
+  return st;
+}
+function workoutInProgress(ds = todayStr()) {
+  if (log.some(e => e.d === ds)) return true;
+  return Object.keys(draft).some(k => k.startsWith(ds + '|'));
+}
+function liveBlock() {
+  const st = blockState();
+  return blockProgress(st.start, todayStr(), BLOCKS.length);
+}
+function activeBlockIdx() {
+  const live = liveBlock();
+  const st = blockState();
+  if (workoutInProgress() && st.lockDate === todayStr() && Number.isInteger(st.lockIdx) && st.lockIdx >= 0 && st.lockIdx < BLOCKS.length) return st.lockIdx;
+  return live.idx;
+}
+function lockBlockForWorkout() {
+  const st = blockState();
+  if (st.lockDate === todayStr() && Number.isInteger(st.lockIdx)) return;
+  st.lockDate = todayStr();
+  st.lockIdx = liveBlock().idx;
+  save(LS.blocks, st);
+}
+function blockLabel() {
+  const live = liveBlock();
+  const idx = activeBlockIdx();
+  if (idx !== live.idx) return BLOCKS[idx].name + ' · Week 6 of 6';
+  return live.label;
+}
+function sessionsFor(idx = activeBlockIdx()) {
+  return (BLOCKS[idx] || BLOCKS[0]).sessions;
+}
+const sessionOf = (n, idx) => {
+  const S = sessionsFor(idx == null ? activeBlockIdx() : idx);
+  return S[n] || S[1];
+};
+function blockChip() {
+  return `<div class="chip blockchip">${esc(blockLabel())}</div>`;
+}
 const metricOf = m => (MOV[m] && MOV[m].metric) || 'reps';
 const unitLabel = m => ({ reps: 'reps', sec: 'sec', m: 'm' }[metricOf(m)]);
 function namesFor(m) {
@@ -275,11 +321,24 @@ function mobilityTick(st) {
 }
 function hollandTick() {
   const mo = MOBILITY.holland;
-  return `<div class="card hero"><b class="kicker">Morning · ${esc(mo.mins)}</b>
+  return `<div class="card hero"><b class="kicker">When you wake · ${esc(mo.mins)}</b>
     <div class="cardtitle" style="margin-top:4px">${esc(mo.name)}</div>
     <div class="muted small">${esc(mo.sub)}</div>
     <a class="btn" style="margin-top:14px" href="#/mobility/holland">Start Morning Slaps</a>
-    <div class="demorow">${demoBtn(mo.follow, 'Full Follow-Along Video')}${demoBtn('Body Slaps / Tapping', 'Body Slaps')}</div></div>`;
+    <div class="demorow">${demoBtn(mo.follow, 'Full Follow-Along Video')}${demoBtn('Body Slaps / Tapping', 'Body Slaps')}</div>
+    <a class="textlink" href="#/mobility/morning">Other morning routines</a></div>`;
+}
+function morningFinish(st) {
+  return `<details class="card fold"><summary>Optional · 3-minute finish</summary>
+    <ol class="bul small">${MORNING_FINISH.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
+    <label class="fld" style="display:block;margin-top:10px"><span class="muted small">Intention note, optional</span>
+      <textarea class="intent" data-act="intention" rows="2" placeholder="One intention for the day">${esc(st.intention || '')}</textarea></label>
+  </details>`;
+}
+function morningChoices() {
+  return `<div class="card"><b class="kicker">When you wake</b>
+    <div class="muted small" style="margin:4px 0 8px">Pick one morning routine. Morning Slaps stays the default.</div>
+    <ul class="list">${MORNING.map(r => `<li><a class="item" href="#/mobility/${r.id === 'holland' ? 'holland' : r.id}"><span><b>${esc(r.name)}</b>${r.def ? ' <span class="badge" style="margin-left:6px">Default</span>' : ''}<br><span class="muted small">${esc(r.who)} · ${esc(r.mins)}</span></span><span class="muted small">›</span></a></li>`).join('')}</ul></div>`;
 }
 function nightlyTick(ds) {
   const on = nightlyDone(ds);
@@ -313,12 +372,13 @@ function renderToday() {
   } else {
     body = `<div class="card hero"><div class="muted small">Day off · next up</div><h2 style="margin:4px 0 2px">${esc(sess.title)}</h2>
       <div class="subt">${esc(sess.focus)}</div>
-      <div class="muted small" style="margin-top:6px">6 exercises · about 35–45 min · ${prog.done}/${prog.total} sets done</div>
+      <div class="muted small" style="margin-top:6px">${sess.exercises.length} exercises · ${esc(sess.mins || 'about 45–55 min')} · ${prog.done}/${prog.total} sets done</div>
       ${doneToday ? `<div class="note" style="margin-top:12px">Session logged today. Next up is ${esc(sessionOf(rot.next).title)}.</div>` : ''}
       <a class="btn" style="margin-top:14px" href="#/workout/${rot.next}">${prog.done ? 'Continue ' + sess.title : 'Log ' + sess.title}</a>
       <button class="btn ghost" style="margin-top:10px" data-act="surf" data-v="1">Mark as Surf / Recovery Day</button></div>`;
   }
   view().innerHTML = `<div class="muted small">${esc(fmtLong(d))}</div><h1 class="apph">${esc(APP_HEADING)}</h1>
+    ${blockChip()}
     ${inductionNote()}
     ${modeToggle(st)}
     ${body}
@@ -329,19 +389,41 @@ function renderToday() {
     ${nightlyTick(ds)}`;
 }
 
-function renderTrain() {
+function bonusCards() {
+  return `<h2>Optional · Saturday / Day-Off Bonus</h2>
+    <div class="subt">Saturday or any Day Off. These never move Session 1 → 2 → 3.</div>
+    ${BONUS.map(w => `<details class="card fold bonus" id="bonus-${esc(w.id)}"><summary><span><b>${esc(w.title)}</b><div class="muted small">${esc(w.meta)}</div></span></summary>
+      ${w.blocks.map(b => `<div class="bonusblock"><b>${esc(b.h)}</b>${b.note ? `<div class="muted small">${esc(b.note)}</div>` : ''}<ul class="bul small">${b.lines.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}
+    </details>`).join('')}`;
+}
+
+function previewLinks() {
+  const cur = activeBlockIdx();
+  return `<div class="card"><b class="kicker">Preview blocks</b>
+    <div class="muted small" style="margin:4px 0 8px">Look ahead without changing this week’s training.</div>
+    <div class="seg three">${BLOCKS.map((b, i) => `<a class="${i === cur ? 'on' : ''}" href="#/train/preview/${b.n}">${esc(b.name)}</a>`).join('')}</div></div>`;
+}
+function renderTrain(preview) {
   const rot = rotation(), ds = todayStr(), st = dayState(ds);
+  const previewN = Number(preview);
+  const previewing = [1, 2, 3].includes(previewN);
+  const idx = previewing ? previewN - 1 : activeBlockIdx();
   const cards = [1, 2, 3].map(n => {
-    const p = sessionOf(n), prog = sessionProgress(n, ds);
-    return `<div class="card${n === rot.next ? ' hero' : ''}"><div class="row between"><div><h3>${esc(p.title)}</h3><div class="subt">${esc(p.focus)}</div></div>${n === rot.next ? '<span class="badge" style="margin:0">Next</span>' : ''}</div>
+    const p = sessionOf(n, idx), prog = sessionProgress(n, ds);
+    const open = previewing ? `#/preview/${previewN}/${n}` : `#/workout/${n}`;
+    return `<div class="card${!previewing && n === rot.next ? ' hero' : ''}"><div class="row between"><div><h3>${esc(p.title)}</h3><div class="subt">${esc(p.focus)}</div></div>${!previewing && n === rot.next ? '<span class="badge" style="margin:0">Next</span>' : ''}</div>
       <ol class="bul small">${p.exercises.map(ex => `<li>${esc(ex.parts.join(' + '))} · ${esc(target(ex).text)}</li>`).join('')}</ol>
-      <div class="muted small">${prog.done}/${prog.total} sets today</div>
-      <a class="btn" style="margin-top:12px" href="#/workout/${n}">Open ${esc(p.title)}</a></div>`;
+      ${previewing ? '' : `<div class="muted small">${prog.done}/${prog.total} sets today · ${esc(p.mins || '')}</div>`}
+      <a class="btn" style="margin-top:12px" href="${open}">${previewing ? 'View ' : 'Open '}${esc(p.title)}</a></div>`;
   }).join('');
   view().innerHTML = `<h1>Train</h1>
-    <div class="subt">Rotating full-body programme. Machine- and cable-heavy. About 35–45 min.</div>
-    ${st.mode === 'shift' ? '<div class="note">You’re on a shift today. Log a session only if you actually trained.</div>' : ''}
-    ${cards}`;
+    ${blockChip()}
+    <div class="subt">Rotating full-body programme. Machine- and cable-heavy. About 45–60 min max. Blocks change every 6 weeks.</div>
+    ${previewing ? `<div class="note">Previewing ${esc(BLOCKS[idx].name)}. Logging stays on ${esc(BLOCKS[activeBlockIdx()].name)}.</div>` : ''}
+    ${st.mode === 'shift' && !previewing ? '<div class="note">You’re on a shift today. Log a session only if you actually trained.</div>' : ''}
+    ${cards}
+    ${previewLinks()}
+    ${previewing ? '' : bonusCards()}`;
 }
 
 function stillHtml(m) {
@@ -389,19 +471,41 @@ function exerciseCard(ex, ds) {
 }
 
 function findEx(id) {
-  for (const n of [1, 2, 3]) { const ex = SESSIONS[n].exercises.find(x => x.id === id); if (ex) return ex; }
+  for (const block of BLOCKS) {
+    for (const n of [1, 2, 3]) {
+      const ex = block.sessions[n].exercises.find(x => x.id === id);
+      if (ex) return ex;
+    }
+  }
   return null;
 }
 
-function renderWorkout(n) {
-  const p = sessionOf(Number(n)); if (!SESSIONS[n]) return go('#/train');
+function renderWorkout(n, previewBlock) {
+  const previewN = Number(previewBlock);
+  const previewing = [1, 2, 3].includes(previewN);
+  const idx = previewing ? previewN - 1 : activeBlockIdx();
+  const sessions = sessionsFor(idx);
+  const p = sessions[Number(n)]; if (!p) return go('#/train');
   const ds = todayStr();
-  view().innerHTML = `<div class="topbar"><a class="back" href="#/train" aria-label="Back">‹</a><div style="flex:1"><div class="muted small">About 35–45 min</div><h1 style="font-size:22px;margin:0">${esc(p.title)}</h1><div class="subt">${esc(p.focus)}</div></div></div>
-    <div class="note">Six exercises. Drive the lift strongly, control the lowering. Breathe, sip water, no phone scrolling between sets.</div>
-    ${p.exercises.map(ex => exerciseCard(ex, ds)).join('')}
+  const back = previewing ? `#/train/preview/${previewN}` : '#/train';
+  view().innerHTML = `<div class="topbar"><a class="back" href="${back}" aria-label="Back">‹</a><div style="flex:1"><div class="muted small">${esc(previewing ? BLOCKS[idx].name + ' preview' : blockLabel())} · ${esc(p.mins || 'About 45–55 min')}</div><h1 style="font-size:22px;margin:0">${esc(p.title)}</h1><div class="subt">${esc(p.focus)}</div></div></div>
+    <div class="note">${p.exercises.length} exercises. Drive the lift strongly, control the lowering. Breathe, sip water, no phone scrolling between sets.</div>
+    ${previewing ? `<div class="note">Preview only. Open the current block from Train to log sets.</div>${p.exercises.map(ex => previewCard(ex)).join('')}` : `${p.exercises.map(ex => exerciseCard(ex, ds)).join('')}
     <button class="btn" style="margin-top:16px" data-act="finish" data-v="${p.n}">Finish ${esc(p.title)}</button>
-    <p class="muted small" style="text-align:center">Every ticked set is saved on this phone straight away. Finishing moves the rotation on.</p>`;
+    <p class="muted small" style="text-align:center">Every ticked set is saved on this phone straight away. Finishing moves the rotation on.</p>`}`;
   view().dataset.session = String(p.n);
+}
+function previewCard(ex) {
+  const t = target(ex), parts = ex.parts, two = parts.length > 1;
+  return `<section class="ex" id="ex-${ex.id}">
+    <h3>${esc(parts.join(' + '))}${two ? '<span class="badge ss">Superset</span>' : ''}</h3>
+    <div class="target big">${esc(t.text)}</div>
+    <div class="muted small">Rest ${ex.rest} s${two ? ' after both' : ''}</div>
+    ${demoRow(parts, two)}
+    ${ex.note ? `<div class="note small">${esc(ex.note)}</div>` : ''}
+    <p class="cue">${esc(MOV[parts[0]].cue)}</p>
+    <details class="fold"><summary>Form</summary><div class="parts${two ? ' two' : ''}">${parts.map(stillHtml).join('')}</div></details>
+  </section>`;
 }
 
 function servesNow() { return [1, 2, 3, 4].includes(Number(settings.serves)) ? Number(settings.serves) : 1; }
@@ -456,6 +560,25 @@ function hollandMove(x, done) {
     </div></li>`;
 }
 function renderMobility(key) {
+  if (key === 'morning') {
+    view().innerHTML = `<div class="topbar"><a class="back" href="#/mobility" aria-label="Back">‹</a><div style="flex:1"><h1 style="font-size:22px;margin:0">Morning routines</h1><div class="subt">When you wake, including after a shift.</div></div></div>
+      ${morningChoices()}`;
+    return;
+  }
+  if (key === 'koa' || key === 'brian') {
+    const r = MORNING.find(x => x.id === key);
+    const st = dayState();
+    const body = key === 'koa'
+      ? `${r.parts.map(p => `<div class="card"><b>${esc(p.h)}</b><ul class="bul small">${p.lines.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}
+         <div class="note">${esc(r.safety)}</div>`
+      : `<div class="card"><ol class="bul">${r.moves.map(x => `<li>${esc(x)} <span class="muted small">1 min</span></li>`).join('')}</ol></div>`;
+    view().innerHTML = `<div class="topbar"><a class="back" href="#/mobility/morning" aria-label="Back">‹</a><div style="flex:1"><h1 style="font-size:22px;margin:0">${esc(r.name)}</h1><div class="subt">${esc(r.who)} · ${esc(r.mins)}</div></div></div>
+      <div class="note">When you wake. Follow the video.</div>
+      <button type="button" class="btn" data-act="demo" data-v="${esc(r.follow)}">${PLAY_ICON}Full Follow-Along Video</button>
+      ${body}
+      ${morningFinish(st)}`;
+    return;
+  }
   if (key) {
     const mo = MOBILITY[key]; if (!mo) return go('#/mobility');
     if (key === 'holland') {
@@ -463,7 +586,8 @@ function renderMobility(key) {
       view().innerHTML = `<div class="topbar"><a class="back" href="#/mobility" aria-label="Back">‹</a><div style="flex:1"><h1 style="font-size:22px;margin:0">${esc(mo.name)}</h1><div class="subt">${esc(mo.sub)}</div></div></div>
         <div class="note">One minute each, then 3 min body slaps and tapping. Stay loose, breathe, and follow Mike Holland’s video.</div>
         <button type="button" class="btn" data-act="demo" data-v="${esc(mo.follow)}">${PLAY_ICON}Full Follow-Along Video</button>
-        <div class="card"><ol class="moblist hollandlist">${mo.moves.map(x => hollandMove(x, done)).join('')}</ol></div>`;
+        <div class="card"><ol class="moblist hollandlist">${mo.moves.map(x => hollandMove(x, done)).join('')}</ol></div>
+        ${morningFinish(dayState())}`;
       return;
     }
     view().innerHTML = `<div class="topbar"><a class="back" href="#/mobility" aria-label="Back">‹</a><div style="flex:1"><h1 style="font-size:22px;margin:0">${esc(mo.name)}</h1><div class="subt">${esc(mo.mins)} · follow the list</div></div></div>
@@ -476,6 +600,7 @@ function renderMobility(key) {
   view().innerHTML = `<h1>Mobility</h1>
     <div class="subt">Short daily work, plus a routine when you want more.</div>
     ${hollandTick()}
+    ${morningChoices()}
     ${mobilityTick(st)}
     ${postureTick(st, false)}
     ${nightlyTick(ds)}
@@ -574,7 +699,7 @@ function importLog() {
 function resetAll() {
   if (!confirm('Reset logs, ticks and rotation on this phone?')) return;
   log = []; draft = {}; saveLog(); save(LS.draft, draft);
-  localStorage.removeItem(LS.day); localStorage.removeItem(LS.rotation); localStorage.removeItem(LS.timer);
+  localStorage.removeItem(LS.day); localStorage.removeItem(LS.rotation); localStorage.removeItem(LS.timer); localStorage.removeItem(LS.blocks);
   toast('Reset done'); route();
 }
 
@@ -591,8 +716,11 @@ function finishSession(n) {
 }
 
 document.addEventListener('input', e => {
-  const t = e.target; if (!t.dataset || !t.dataset.f) return;
+  const t = e.target;
+  if (t.dataset && t.dataset.act === 'intention') { saveDay({ intention: t.value }); return; }
+  if (!t.dataset || !t.dataset.f) return;
   const row = t.closest('.setrow'); const ds = todayStr(), s = Number(row.dataset.set), m = t.dataset.m;
+  lockBlockForWorkout();
   const k = keyOf(ds, m, s); draft[k] = Object.assign({}, draft[k], { [t.dataset.f]: t.value }); save(LS.draft, draft);
   const ent = findEntry(ds, m, s);
   if (ent) { const v = t.value === '' ? null : Number(t.value); ent[t.dataset.f === 'kg' ? 'kg' : 'r'] = v; saveLog(); }
@@ -608,6 +736,9 @@ document.addEventListener('change', e => {
   if (t.dataset && t.dataset.act === 'holland') {
     const st = dayState(); st.holland[t.dataset.v] = t.checked; saveDay({ holland: st.holland }); routeKeep();
   }
+  if (t.dataset && t.dataset.act === 'intention') {
+    saveDay({ intention: t.value });
+  }
 });
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b) return;
@@ -616,6 +747,7 @@ document.addEventListener('click', e => {
     unlockAudio();
     const row = b.closest('.setrow'), ex = findEx(row.dataset.ex); if (!ex) return;
     const ds = todayStr(), s = Number(row.dataset.set), parts = ex.parts;
+    lockBlockForWorkout();
     if (row.classList.contains('done')) {
       log = log.filter(x => !(x.d === ds && x.s === s && parts.includes(x.m))); saveLog(); row.classList.remove('done');
       $('#ex-' + ex.id).classList.remove('complete'); return;
@@ -654,10 +786,11 @@ function route() {
   closeDemo();
   const h = location.hash.replace(/^#\/?/, '') || 'today';
   const [p, a, b] = h.split('/');
-  const tab = { today: 'today', home: 'today', train: 'train', program: 'train', workout: 'train', mobility: 'mobility', food: 'food', more: 'more', history: 'more', rules: 'more' }[p] || 'today';
+  const tab = { today: 'today', home: 'today', train: 'train', program: 'train', workout: 'train', preview: 'train', mobility: 'mobility', food: 'food', more: 'more', history: 'more', rules: 'more' }[p] || 'today';
   document.querySelectorAll('.tabs a').forEach(el => el.classList.toggle('on', el.dataset.tab === tab));
   if (p === 'workout') renderWorkout(a);
-  else if (p === 'train' || p === 'program') renderTrain();
+  else if (p === 'preview') renderWorkout(b, a);
+  else if (p === 'train' || p === 'program') renderTrain(a === 'preview' ? b : null);
   else if (p === 'mobility') renderMobility(a);
   else if (p === 'food') renderFood();
   else if (p === 'more') renderMore(a, b);
